@@ -1,0 +1,1 @@
+scenario_id,season,date_utc8,day_type,weather_source,grid_mapping,alibaba_window_id,alibaba_window_start_utc8,time_shift_h,line_limit_case,forecast_case,budget_reduction,cost_cap_multiplier,seed,config_path,notes

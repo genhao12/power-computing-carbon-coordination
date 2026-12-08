@@ -1,0 +1,24 @@
+2026-12-07 18:51:22,796 | INFO    | v70 LCC study | config=liu_ieee14_lcc_stress_stress | output=results\v70_lcc\stress_run1
+2026-12-07 18:51:22,800 | INFO    | Stage 0/4: validation (AC PF + carbon flow)
+2026-12-07 18:51:22,820 | INFO    | AC PF reference check: True
+2026-12-07 18:51:22,820 | INFO    | CEF conservation rel. error: 1.06e-15
+2026-12-07 18:51:22,820 | INFO    | Stage 1/4: Liu-style IEEE14 benchmark (OPF + CEF, conventional DC load)
+2026-12-07 18:51:22,932 | ERROR   | benchmark slot 8: conventional OPF infeasible
+2026-12-07 18:51:23,123 | INFO    | Benchmark: curtail 239.9 MWh (8.30%), emissions 2967.8 t, cost 152488.1 CNY
+2026-12-07 18:51:23,123 | INFO    | ==============================================================================
+2026-12-07 18:51:23,123 | INFO    | ARM no_carbon_budget | carbon_budget=False cap=None | line_feedback=True
+2026-12-07 18:51:23,198 | ERROR   | DA infeasible for arm no_carbon_budget (iteration 1)
+2026-12-07 18:51:23,198 | ERROR   | arm no_carbon_budget failed: day-ahead infeasible
+2026-12-07 18:51:23,198 | WARNING | carbon cap not calibrated (no-budget arm missing); using a default of 0.97 x benchmark emissions
+2026-12-07 18:51:23,198 | INFO    | ==============================================================================
+2026-12-07 18:51:23,198 | INFO    | ARM linked | carbon_budget=True cap=2878.8 | line_feedback=True
+2026-12-07 18:51:23,269 | ERROR   | DA infeasible for arm linked (iteration 1)
+2026-12-07 18:51:23,269 | ERROR   | arm linked failed: day-ahead infeasible
+2026-12-07 18:51:23,269 | WARNING | carbon cap not calibrated (no-budget arm missing); using a default of 0.97 x benchmark emissions
+2026-12-07 18:51:23,269 | INFO    | ==============================================================================
+2026-12-07 18:51:23,269 | INFO    | ARM no_line_feedback | carbon_budget=True cap=2878.8 | line_feedback=False
+2026-12-07 18:51:23,339 | ERROR   | DA infeasible for arm no_line_feedback (iteration 1)
+2026-12-07 18:51:23,339 | ERROR   | arm no_line_feedback failed: day-ahead infeasible
+2026-12-07 18:51:23,339 | INFO    | Stage 3/4: paired ablations
+2026-12-07 18:51:23,341 | INFO    | Stage 4/4: report + manifest
+2026-12-07 18:51:23,345 | INFO    | study finished in 0.5 s -> results\v70_lcc\stress_run1

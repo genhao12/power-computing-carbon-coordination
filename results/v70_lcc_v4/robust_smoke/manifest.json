@@ -1,0 +1,31 @@
+{
+  "batch": "robust_reserve_v4",
+  "runs": 16,
+  "dates": [
+    "2023-01-04"
+  ],
+  "settings": [
+    [
+      "deterministic",
+      0.0,
+      0.0
+    ],
+    [
+      "robust_a10_e00",
+      0.1,
+      0.0
+    ],
+    [
+      "robust_a10_e05",
+      0.1,
+      0.05
+    ],
+    [
+      "robust_a20_e10",
+      0.2,
+      0.1
+    ]
+  ],
+  "note": "one-sided reserve, not full two-stage DRO",
+  "profiles": "empirical"
+}

@@ -1,0 +1,52 @@
+{
+  "package_version": "v70_lcc_v3",
+  "_comment": "v70 LCC congested-line stress case: only the four corridors that feed the south data centre (7-8, 7-9, 12-13, 13-14) are tightened; the case is AC/DC feasible for the conventional benchmark but forces proactive re-scheduling. All values are [SUBSTITUTE] inputs.",
+  "case_name": "liu_ieee14_lcc_stress",
+  "seed": 20261207,
+  "experiment": {
+    "modes": ["benchmark", "linked", "no_line_feedback", "no_carbon_budget"],
+    "run_stress_case": true
+  },
+  "network": {
+    "branch_rating_mva": [200.0, 120.0, 110.0, 95.0, 85.0, 45.0, 85.0, 55.0, 30.0, 75.0, 45.0, 45.0, 40.0, 40.0, 40.0, 45.0, 45.0, 25.0, 24.0, 26.0],
+    "vg_cap": 1.03,
+    "v_min": 0.94,
+    "v_max": 1.06
+  },
+  "load": {
+    "scale": 1.0
+  },
+  "workload": {
+    "task_count_override": 7,
+    "batch_energy_mwh_range": [6.0, 14.0],
+    "batch_arrival_range": [8, 14],
+    "batch_delay_range": [3, 8]
+  },
+  "carbon": {
+    "budget_reduction": 0.03
+  },
+  "objective": {
+    "w_curtail": 1.0,
+    "w_cost": 1.0e-6,
+    "w_emissions": 2.0e-6,
+    "w_nodal": 2.0e-4,
+    "w_drop": 5.0e-3
+  },
+  "solver": {
+    "da_time_limit": 120,
+    "id_time_limit": 45,
+    "mip_gap": 5.0e-4
+  },
+  "ac_feedback": {
+    "enabled": true,
+    "max_iterations": 4,
+    "violation_tolerance": 0.005,
+    "loading_margin": 0.01,
+    "voltage_margin": 0.003,
+    "derate_factor": 0.02,
+    "fallback_enabled": true
+  }
+}
+
+
+

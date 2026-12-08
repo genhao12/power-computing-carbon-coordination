@@ -1,0 +1,17 @@
+{
+  "batch": "C_congestion",
+  "runs": 30,
+  "line_scales": [
+    1.1,
+    1.0,
+    0.95,
+    0.9,
+    0.85
+  ],
+  "strategies": [
+    "fixed_task_same_objective",
+    "no_line_feedback",
+    "linked"
+  ],
+  "note": "AC/line rating scan; A2 + one ERA5 day; cap=0.97*fixed-task Eref"
+}

@@ -1,0 +1,10 @@
+{
+  "scales": [
+    0.5,
+    1.0,
+    2.0,
+    5.0
+  ],
+  "date": "2023-01-04",
+  "note": "single-date scale sensitivity"
+}

@@ -1,0 +1,9 @@
+﻿scenario,arm,curtailment_mwh,emissions_t,batch_completion_rate,ac_feasible
+a2_interface,fixed_task_same_objective,258.7641763126619,1562.192882954981,1.0,True
+a2_interface,no_line_feedback,497.1526874384284,3007.9989742270927,0.702222845125685,True
+a2_interface,linked,290.5922549323409,1565.5048897261963,1.0,True
+a2_interface,no_carbon_budget,270.13592993412846,1611.4175472706456,1.0,True
+v2_curve_interface,fixed_task_same_objective,8.566880025419955,1446.7259766773982,1.0,True
+v2_curve_interface,no_line_feedback,199.2770098922597,1602.502321559865,1.0,True
+v2_curve_interface,linked,8.550834341429685,1370.248645127716,1.0,True
+v2_curve_interface,no_carbon_budget,8.425175318212418,1310.1672664804526,1.0,True

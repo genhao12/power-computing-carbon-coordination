@@ -1,0 +1,5 @@
+﻿stress,gan_index,arm,failed,curtailment_mwh,emissions_t,total_cost_cny,batch_completion_rate,ac_feasible,carbon_cap_status
+0,127,fixed_task_same_objective,False,155.59889840265652,2882.4257509501836,244423.73159270172,1.0,True,over
+0,127,no_line_feedback,False,193.4821397217776,5509.225224860188,205529.48474267215,0.4380272112910862,True,over
+0,127,linked,False,162.29200689100088,2876.7737928459146,242146.87913869903,1.0,True,over
+0,127,no_carbon_budget,False,162.3597255759788,3036.8987967000526,239841.9702394287,1.0,True,not_applicable

@@ -1,0 +1,10 @@
+{
+  "batch": "heat_sensitivity",
+  "runs": 9,
+  "caps": [
+    0,
+    12,
+    24
+  ],
+  "note": "A2 one-day; substitute heat parameters"
+}

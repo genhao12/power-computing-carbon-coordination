@@ -1,0 +1,46 @@
+[
+  {
+    "channel": "wind_mps",
+    "empirical_mean": 5.8708,
+    "scenario_mean": 5.2634,
+    "empirical_std": 2.9331,
+    "scenario_std": 2.7087,
+    "wasserstein": 0.6097,
+    "ks_stat": 0.099,
+    "ks_p": 0.0,
+    "mmd_rbf": 0.020476
+  },
+  {
+    "channel": "ghi_system_kw_m2",
+    "empirical_mean": 0.1831,
+    "scenario_mean": 0.1681,
+    "empirical_std": 0.2525,
+    "scenario_std": 0.2364,
+    "wasserstein": 0.0151,
+    "ks_stat": 0.2746,
+    "ks_p": 0.0,
+    "mmd_rbf": 0.001477
+  },
+  {
+    "channel": "ghi_idc_kw_m2",
+    "empirical_mean": 0.1683,
+    "scenario_mean": 0.1583,
+    "empirical_std": 0.2278,
+    "scenario_std": 0.2157,
+    "wasserstein": 0.01,
+    "ks_stat": 0.3591,
+    "ks_p": 0.0,
+    "mmd_rbf": 0.00196
+  },
+  {
+    "channel": "temp_c",
+    "empirical_mean": 8.5858,
+    "scenario_mean": 7.8557,
+    "empirical_std": 12.0318,
+    "scenario_std": 11.9904,
+    "wasserstein": 0.7487,
+    "ks_stat": 0.0383,
+    "ks_p": 0.0,
+    "mmd_rbf": 0.003645
+  }
+]

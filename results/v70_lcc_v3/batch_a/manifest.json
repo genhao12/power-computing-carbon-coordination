@@ -1,0 +1,17 @@
+{
+  "package_version": "v70_lcc_v3",
+  "batch": "A_interface_validation",
+  "runs": 8,
+  "scenarios": [
+    "a2_interface",
+    "v2_curve_interface"
+  ],
+  "arms": [
+    "fixed_task_same_objective",
+    "no_line_feedback",
+    "linked",
+    "no_carbon_budget"
+  ],
+  "energy_scale": 1.0,
+  "note": "A2 digitized curves are an approximation; ERA5 is not used in this batch. Eref is fixed-task no-budget emissions; cap=0.97*Eref."
+}

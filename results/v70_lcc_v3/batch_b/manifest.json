@@ -1,0 +1,9 @@
+{
+  "batch": "B_main_50_days",
+  "runs": 200,
+  "dates": 50,
+  "failed_rows": 0,
+  "data_source": "ERA5 via Open-Meteo archive (ERA5/ERA5-Land reanalysis)",
+  "note": "not raw CDS NetCDF; A2/ERA5 interface still approximate; fixed-task no-budget Eref and cap=0.97*Eref",
+  "energy_scale": 1.0
+}

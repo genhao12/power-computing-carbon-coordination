@@ -1,0 +1,12 @@
+{
+  "curtailment_mwh": 229.60287872414318,
+  "curtailment_rate": 0.07940528513170102,
+  "emissions_t": 3047.46748869566,
+  "generation_and_dispatch_cost_cny": 151321.25743213788,
+  "dc_energy_mwh": 703.4805785229619,
+  "dc_green_energy_mwh": 226.30148500875055,
+  "dc_green_matching_rate": 0.3216883193618457,
+  "renewable_available_mwh": 2891.5314433204985,
+  "ac_violation_slots": 16,
+  "ac_max_loading": 1.1652794473706671
+}

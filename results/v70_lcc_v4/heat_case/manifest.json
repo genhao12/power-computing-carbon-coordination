@@ -1,0 +1,17 @@
+{
+  "batch": "heat_case",
+  "runs": 16,
+  "heat_params": {
+    "eta_heat": 0.9,
+    "cop_abs": 0.7,
+    "energy_mwh": 12.0,
+    "power_mw": 3.0,
+    "eta_ch": 0.9,
+    "eta_dis": 0.9,
+    "soc_init": 0.5,
+    "soc_min": 0.05,
+    "soc_max": 0.95,
+    "enabled": true
+  },
+  "note": "heat recovery + absorption chiller + thermal storage prototype"
+}

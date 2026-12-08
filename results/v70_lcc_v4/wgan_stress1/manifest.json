@@ -1,0 +1,8 @@
+{
+  "batch": "wgan_stress",
+  "runs": 4,
+  "note": "WGAN stress test, not DRO",
+  "picks": [
+    127
+  ]
+}

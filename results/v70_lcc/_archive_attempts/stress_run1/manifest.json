@@ -1,0 +1,31 @@
+{
+  "run_id": "stress_run1",
+  "started": "2026-12-07 18:51:22",
+  "finished": "2026-12-07 18:51:23",
+  "runtime_s": 0.546069860458374,
+  "config_path": "v70_lcc\\configs\\stress.json",
+  "modes": [
+    "no_carbon_budget",
+    "linked",
+    "no_line_feedback"
+  ],
+  "seed": 20261207,
+  "outputs": [
+    "benchmark\\dispatch.csv",
+    "benchmark\\metrics.json",
+    "comparison_carbon_budget.csv",
+    "comparison_line_feedback.csv",
+    "config_used.json",
+    "logs\\gurobi.log",
+    "logs\\run.log",
+    "parameter_registry.csv",
+    "report.md",
+    "scenario_metadata.json",
+    "summary.csv",
+    "validation_checks.json"
+  ],
+  "command": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\v70_lcc\\runner.py --config v70_lcc\\configs\\stress.json --stress --out results\\v70_lcc\\stress_run1 --run-id stress_run1",
+  "gurobi_version": "10.0.1",
+  "python": "3.9.13 (main, Aug 25 2022, 23:51:50) [MSC v.1916 64 bit (AMD64)]",
+  "status": "completed"
+}

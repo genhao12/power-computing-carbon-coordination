@@ -1,0 +1,5 @@
+﻿arm,ac_feasible,ac_final_insecure_slots,ac_max_loading_after,carbon_cap_t,executed_emissions_t,carbon_budget_overrun_t,carbon_cap_status,batch_completion_rate,sla_status,fallback_count,external_purchase_mwh
+benchmark_fixed_load_secure,True,0,0.9998209752245035,,3265.4623672028633,,,1.0,,8,0.0
+no_carbon_budget,True,0,0.9999993563474534,,2983.8103840094736,0.0,not_applicable,1.0,met,1,0.0
+linked,True,0,0.9998097337639251,2894.2960724891896,2879.931083591586,0.0,within,1.0,met,1,0.0
+no_line_feedback,True,0,0.9998165639307677,2894.2960724891896,3004.843801889956,110.54772940076646,over,1.0,met,20,0.0

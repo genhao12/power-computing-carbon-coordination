@@ -1,0 +1,7 @@
+batch_id,batch_name,scenario_set,strategies,runs,config,primary_output,acceptance
+A,input interface validation,"v2 synthetic curve + Liu A2; 2 wind/solar sets",4,8,v70_lcc_v3/configs/public_base.json,results/v70_lcc_v3/batch_a,"only wind/solar inputs differ; 24h weather/output tables, logs and summary traceable"
+B,public-data main experiment,"50 ERA5 days x Alibaba task windows; 4 seasons",4,200,v70_lcc_v3/configs/public_base.json,results/v70_lcc_v3/batch_b,"all-sample AC/budget/SLA pass rates; paired deltas; seasonal/day-type stats"
+C,congestion mechanism,"Liu A2 + one fixed ERA5 day; 5 line limits (110/100/95/90/85%); 3 strategies",3,30,v70_lcc_v3/configs/congestion.json,results/v70_lcc_v3/batch_c,"threshold interval; AC/fallback/SLA status; constrained branch IDs"
+D,forecast-error experiment,"10 fixed validation days x 4 error cases (zero/grid/compute/both) x 4 strategies",4,160,v70_lcc_v3/configs/public_base.json,results/v70_lcc_v3/batch_d,"candidate violations; final AC pass rate; unfinished MWh; SLA penalty"
+E,flexibility and carbon boundary,"wait 0/1/2/4 h x budget reduction 0/3/6% (full linkage)",1,12,v70_lcc_v3/configs/public_base.json,results/v70_lcc_v3/batch_e,"curtailment-emission-cost trade-off; boundary cases; optional migration-only/deferral-only"
+F,historical replay (optional),"slot 96 branch 1 + original S0-S4 / 50 scenarios",4,,v70_lcc_v3/configs/public_base.json,results/v70_lcc_v3/batch_f,"original slot/seed recomputation; independent registration"

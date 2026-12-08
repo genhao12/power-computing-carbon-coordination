@@ -1,0 +1,74 @@
+[
+  {
+    "alpha": 0.05,
+    "epsilon": 0.0,
+    "wind_mean_factor": 0.0,
+    "pv_mean_factor": 0.1264,
+    "wind_min_factor": 0.0,
+    "pv_min_factor": 0.0
+  },
+  {
+    "alpha": 0.05,
+    "epsilon": 0.05,
+    "wind_mean_factor": 0.0,
+    "pv_mean_factor": 0.1172,
+    "wind_min_factor": 0.0,
+    "pv_min_factor": 0.0
+  },
+  {
+    "alpha": 0.05,
+    "epsilon": 0.1,
+    "wind_mean_factor": 0.0,
+    "pv_mean_factor": 0.1085,
+    "wind_min_factor": 0.0,
+    "pv_min_factor": 0.0
+  },
+  {
+    "alpha": 0.1,
+    "epsilon": 0.0,
+    "wind_mean_factor": 0.0017,
+    "pv_mean_factor": 0.1895,
+    "wind_min_factor": 0.0,
+    "pv_min_factor": 0.0
+  },
+  {
+    "alpha": 0.1,
+    "epsilon": 0.05,
+    "wind_mean_factor": 0.0,
+    "pv_mean_factor": 0.1797,
+    "wind_min_factor": 0.0,
+    "pv_min_factor": 0.0
+  },
+  {
+    "alpha": 0.1,
+    "epsilon": 0.1,
+    "wind_mean_factor": 0.0,
+    "pv_mean_factor": 0.171,
+    "wind_min_factor": 0.0,
+    "pv_min_factor": 0.0
+  },
+  {
+    "alpha": 0.2,
+    "epsilon": 0.0,
+    "wind_mean_factor": 0.0255,
+    "pv_mean_factor": 0.2607,
+    "wind_min_factor": 0.0,
+    "pv_min_factor": 0.0
+  },
+  {
+    "alpha": 0.2,
+    "epsilon": 0.05,
+    "wind_mean_factor": 0.0097,
+    "pv_mean_factor": 0.249,
+    "wind_min_factor": 0.0,
+    "pv_min_factor": 0.0
+  },
+  {
+    "alpha": 0.2,
+    "epsilon": 0.1,
+    "wind_mean_factor": 0.0028,
+    "pv_mean_factor": 0.2393,
+    "wind_min_factor": 0.0,
+    "pv_min_factor": 0.0
+  }
+]

@@ -1,0 +1,5 @@
+﻿arm,n,curtail_mean,curtail_median,curtail_sd,emissions_mean,emissions_sd,cost_mean,completion_mean,fallback_mean,cap_over_n
+fixed_task_same_objective,50,57.6015,30.7372,66.4529,2300.8461,397.373,215271.5132,1.0,0.0,47
+linked,50,61.4624,28.8199,72.4728,2268.3283,389.1184,213586.8189,1.0,0.0,36
+no_carbon_budget,50,153.0004,134.1128,69.5026,3196.522,1038.2284,200908.4891,0.8213,16.44,0
+no_line_feedback,50,61.4624,28.8199,72.4728,2268.3283,389.1184,213586.8189,1.0,0.0,36

@@ -1,0 +1,5 @@
+﻿arm,curtailment_mwh,curtailment_rate,emissions_t,total_cost_cny,dc_green_matching_rate,batch_completion_rate,batch_dropped_mwh,fallback_count,ac_violation_slots_before,ac_violation_slots_after
+benchmark_conventional,239.90883141025645,0.08296947002407709,2967.795378388272,152488.05715469824,0.294258900022226,1.0,0.0,0,,
+no_carbon_budget,,,,,,,,,,
+linked,,,,,,,,,,
+no_line_feedback,,,,,,,,,,

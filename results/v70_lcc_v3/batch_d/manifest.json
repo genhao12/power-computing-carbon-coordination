@@ -1,0 +1,29 @@
+{
+  "batch": "D_forecast_deviation",
+  "runs": 160,
+  "dates": [
+    "2023-01-04",
+    "2023-01-11",
+    "2023-01-14",
+    "2023-01-19",
+    "2023-01-20",
+    "2023-02-08",
+    "2023-02-09",
+    "2023-02-12",
+    "2023-12-17",
+    "2023-12-19"
+  ],
+  "cases": [
+    "zero",
+    "grid",
+    "compute",
+    "both"
+  ],
+  "arms": [
+    "fixed_task_same_objective",
+    "no_line_feedback",
+    "linked",
+    "no_carbon_budget"
+  ],
+  "note": "compute case is a task-energy deviation proxy; ERA5 via Open-Meteo"
+}

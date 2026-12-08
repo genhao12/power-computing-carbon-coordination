@@ -1,0 +1,17 @@
+{
+  "package_version": "v70_lcc_v3",
+  "generated_at": "2026-12-07",
+  "batches": {
+    "A": 8,
+    "B": 200,
+    "C": 30,
+    "D": 160,
+    "E": 12
+  },
+  "acceptance_passed": true,
+  "data_dependencies": {
+    "alibaba": "official v2020 seven tables, verified",
+    "liu_a2": "supplementary mmc1.docx; IDC curves approximated",
+    "era5": "Open-Meteo archive (ERA5/ERA5-Land); raw CDS absent"
+  }
+}

@@ -1,0 +1,13 @@
+﻿left,right,metric,n,median_diff,mean_diff,ci_low,ci_high,wilcoxon_p,wins,losses,ties
+linked,no_carbon_budget,curtailment_mwh,50,-87.1073,-91.538,-105.2339,-70.3918,0.0,50,0,0
+linked,no_carbon_budget,emissions_t,50,-741.7908,-928.1936,-1058.1046,-373.6006,0.0,50,0,0
+linked,no_carbon_budget,total_cost_cny,50,7822.1012,12678.3298,3588.684,16629.4065,0.0,5,45,0
+linked,no_carbon_budget,batch_completion_rate,50,0.0,0.1787,0.0,0.2796,6e-05,0,21,29
+fixed_task_same_objective,linked,curtailment_mwh,50,-0.1136,-3.8609,-0.2977,-0.068,0.000156,37,13,0
+fixed_task_same_objective,linked,emissions_t,50,2.8241,32.5178,0.2497,8.679,0.000399,18,32,0
+fixed_task_same_objective,linked,total_cost_cny,50,1771.0744,1684.6943,1525.1203,2109.7705,0.0,6,44,0
+fixed_task_same_objective,linked,batch_completion_rate,50,0.0,0.0,0.0,0.0,,0,0,50
+no_line_feedback,linked,curtailment_mwh,50,0.0,0.0,0.0,0.0,,0,0,50
+no_line_feedback,linked,emissions_t,50,0.0,0.0,0.0,0.0,,0,0,50
+no_line_feedback,linked,total_cost_cny,50,0.0,0.0,0.0,0.0,,0,0,50
+no_line_feedback,linked,batch_completion_rate,50,0.0,0.0,0.0,0.0,,0,0,50

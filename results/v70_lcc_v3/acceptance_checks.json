@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "data_manifest",
+      "passed": true,
+      "evidence": "data_processed\\data_manifest.csv"
+    },
+    {
+      "id": "alibaba_v2020_tables",
+      "passed": true,
+      "evidence": "9 ALI rows in data_manifest"
+    },
+    {
+      "id": "liu_a2_supplementary",
+      "passed": true,
+      "evidence": "LIU_RE_A2_SUPPLEMENTARY row"
+    },
+    {
+      "id": "unit_tests",
+      "passed": true,
+      "evidence": [
+        "Ran 24 tests in 3.744s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "id": "batch_A_rows",
+      "status": "passed",
+      "passed": true,
+      "evidence": "8 summary rows"
+    },
+    {
+      "id": "batch_B_rows",
+      "status": "passed",
+      "passed": true,
+      "evidence": "200 summary rows; 50 date dirs"
+    },
+    {
+      "id": "batch_C_rows",
+      "status": "passed",
+      "passed": true,
+      "evidence": "30 summary rows"
+    },
+    {
+      "id": "batch_D_rows",
+      "status": "passed",
+      "passed": true,
+      "evidence": "160 summary rows"
+    },
+    {
+      "id": "batch_E_rows",
+      "status": "passed",
+      "passed": true,
+      "evidence": "12 summary rows"
+    },
+    {
+      "id": "doc_公开数据驱动算例实施计划.md",
+      "passed": true,
+      "evidence": "docs_v3\\公开数据驱动算例实施计划.md"
+    },
+    {
+      "id": "doc_实施进展_20261207.md",
+      "passed": true,
+      "evidence": "docs_v3\\实施进展_20261207.md"
+    },
+    {
+      "id": "doc_report_v3.md",
+      "passed": true,
+      "evidence": "docs_v3\\report_v3.md"
+    }
+  ]
+}

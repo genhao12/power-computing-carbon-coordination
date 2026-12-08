@@ -1,0 +1,48 @@
+==============================================================================
+Reproduction of Liu et al., Renewable Energy 256 (2026) 124626
+python 3.12.10 on Windows-11-10.0.26200-SP0
+key parameters: lambda_eff=7,000 req/server/h, data scale=0.93, carbon price=150.0 Yuan/t, line rating=13.0 MW
+==============================================================================
+
+[1/3] eight cases (Tab. 5 -> Tab. 6 / Tab. 7)
+ case  cost_repro  cost_paper  cost_err  resp_repro  resp_paper  resp_err  curt_repro  curt_paper  comp_repro  comp_paper
+    1   99015.424  100870.913    -1.839      39.470      40.896    -3.487       7.483       5.996       0.453       0.449
+    2   98968.985  100750.548    -1.768      39.160      39.963    -2.009       7.350       5.858       0.452       0.450
+    3   98734.653   99203.689    -0.473      39.348      40.612    -3.112       7.508       6.007       0.455       0.449
+    4   98701.320   99062.340    -0.364      39.027      39.884    -2.150       7.412       5.858       0.453       0.450
+    5   74103.168   83927.310   -11.706      30.947      31.670    -2.283       3.140       5.874       0.460       0.459
+    6   71425.542   81649.433   -12.522      12.035      11.247     7.009       0.661       0.926       0.494       0.466
+    7   73746.816   83551.529   -11.735      31.185      33.451    -6.773       3.329       5.779       0.458       0.454
+    8   70928.287   80921.043   -12.349      11.375      11.448    -0.636       0.676       1.210       0.481       0.465
+
+  cost reduction Case 1 -> 8 : 28.366 % (paper (100870.913-80921.043)/100870.913 = 19.778 %)
+  carbon responsibility      : 39.470 -> 11.375 tCO2 (paper 40.896 -> 11.448)
+  renewable curtailment      : 7.483 -> 0.676 % (paper 5.996 -> 1.210)
+  complementarity metric     : 0.4530 -> 0.4813 (paper 0.449 -> 0.465)
+  done in 5.1 s
+
+[2/3] sensitivity studies (Fig. 16-19)
+  carbon_price: 6 points -> results/tables/sensitivity_carbon_price.csv
+  delay       : 6 points -> results/tables/sensitivity_delay.csv
+  interactive : 11 points -> results/tables/sensitivity_interactive.csv
+  penetration : 9 points -> results/tables/sensitivity_penetration.csv
+  done in 60.8 s
+
+[3/3] figures
+  results\figures\fig05_energy_balance.png
+  results\figures\fig06_data_servers.png
+  results\figures\fig07_idc1_energy.png
+  results\figures\fig08_servers_dist.png
+  results\figures\fig09_complementarity.png
+  results\figures\fig10_carbon_emissions.png
+  results\figures\fig11_curtailment.png
+  results\figures\fig12_two_stage_idc234.png
+  results\figures\fig13_purchase_carbon.png
+  results\figures\fig14_servers_per_idc.png
+  results\figures\fig15_power_transfer.png
+  results\figures\fig16_carbon_price.png
+  results\figures\fig17_delay.png
+  results\figures\fig18_interactive.png
+  results\figures\fig19_penetration.png
+
+all done in 69.6 s

@@ -1,0 +1,768 @@
+{
+  "openb_node_list": {
+    "rows": 1523,
+    "cols": 5,
+    "columns": [
+      "sn",
+      "cpu_milli",
+      "memory_mib",
+      "gpu",
+      "model"
+    ],
+    "missing_share": 0.0407,
+    "gpu_model_counts": {
+      "8": 617,
+      "2": 518,
+      "0": 310,
+      "4": 54,
+      "1": 24
+    }
+  },
+  "openb_pod_list": {
+    "rows": 8152,
+    "cols": 11,
+    "columns": [
+      "name",
+      "cpu_milli",
+      "memory_mib",
+      "num_gpu",
+      "gpu_milli",
+      "gpu_spec",
+      "qos",
+      "pod_phase",
+      "creation_time",
+      "deletion_time",
+      "scheduled_time"
+    ],
+    "missing_share": 0.1009,
+    "creation_time": {
+      "min": 0.0,
+      "max": 12901761.0,
+      "hours": 3583.8
+    },
+    "deletion_time": {
+      "min": 9964972.0,
+      "max": 12902960.0,
+      "hours": 816.1
+    },
+    "scheduled_time": {
+      "min": 0.0,
+      "max": 12901762.0,
+      "hours": 3583.8
+    }
+  },
+  "mlperf_power": {
+    "rows": 80930,
+    "cols": 54,
+    "columns": [
+      "Public ID",
+      "Organization",
+      "Availability",
+      "Division",
+      "SystemType",
+      "SystemName",
+      "Platform",
+      "Model",
+      "Model MLC",
+      "Scenario",
+      "Result",
+      "Accuracy",
+      "number_of_nodes",
+      "host_processor_model_name",
+      "host_processors_per_node",
+      "host_processor_core_count",
+      "accelerator_model_name",
+      "accelerators_per_node",
+      "Location",
+      "Software",
+      "operating_system",
+      "notes",
+      "compliance",
+      "errors",
+      "version",
+      "date",
+      "vdate",
+      "inferred",
+      "has_power",
+      "Units",
+      "Code",
+      "Total Accelerators",
+      "Benchmark",
+      "Usable_capacity",
+      "Hardware&Number_storage_controllers&Device_Type",
+      "Board_Name",
+      "Host_Processor_Frequency",
+      "Networking(Server - Client)",
+      "Simulated_Accelerator_Type",
+      "is_network"
+    ],
+    "missing_share": 0.5755,
+    "models_with_power": 186,
+    "rows_with_power": 80930,
+    "total_models": 186
+  },
+  "it_load_by_node": {
+    "rows": 672,
+    "cols": 14,
+    "columns": [
+      "_slot",
+      "_day",
+      "_hour",
+      "_time",
+      "DC-A_it_kw",
+      "DC-A_util",
+      "DC-B_it_kw",
+      "DC-B_util",
+      "DC-C_it_kw",
+      "DC-C_util",
+      "DC-D_it_kw",
+      "DC-D_util",
+      "DC-E_it_kw",
+      "DC-E_util"
+    ],
+    "missing_share": 0.0,
+    "numeric": {
+      "DC-A_it_kw": {
+        "n": 672,
+        "min": 90.18,
+        "p50": 150.56,
+        "mean": 162.414,
+        "max": 396.98
+      },
+      "DC-B_it_kw": {
+        "n": 672,
+        "min": 18.39,
+        "p50": 40.67,
+        "mean": 41.2004,
+        "max": 75.96
+      },
+      "DC-C_it_kw": {
+        "n": 672,
+        "min": 28.43,
+        "p50": 54.315,
+        "mean": 59.4561,
+        "max": 136.36
+      },
+      "DC-D_it_kw": {
+        "n": 672,
+        "min": 16.33,
+        "p50": 19.02,
+        "mean": 20.0856,
+        "max": 39.42
+      },
+      "DC-E_it_kw": {
+        "n": 672,
+        "min": 15.18,
+        "p50": 22.315,
+        "mean": 23.3014,
+        "max": 69.57
+      }
+    }
+  },
+  "it_load_hourly": {
+    "rows": 168,
+    "cols": 8,
+    "columns": [
+      "DC-A_it_kw",
+      "DC-B_it_kw",
+      "DC-C_it_kw",
+      "DC-D_it_kw",
+      "DC-E_it_kw",
+      "_slot",
+      "_day",
+      "_hour"
+    ],
+    "missing_share": 0.0
+  },
+  "boundary_quantiles": {
+    "rows": 672,
+    "cols": 11,
+    "columns": [
+      "_slot",
+      "_day",
+      "_hour",
+      "_time",
+      "P_cluster_plus",
+      "P_cluster_minus",
+      "P_cluster_plus_uncapped",
+      "P_cluster_minus_uncapped",
+      "P_cluster_mean",
+      "P_cluster_p50",
+      "it_cluster_kw"
+    ],
+    "missing_share": 0.0
+  },
+  "rolling_boundary": {
+    "rows": 168,
+    "cols": 9,
+    "columns": [
+      "_slot",
+      "_day",
+      "_hour",
+      "_time",
+      "raw_plus",
+      "raw_minus",
+      "declared_plus",
+      "declared_minus",
+      "margin_pct"
+    ],
+    "missing_share": 0.0
+  },
+  "gpu_power_calibration": {
+    "rows": 7,
+    "columns": [
+      "alias",
+      "ml_model",
+      "n_rows",
+      "sys_w",
+      "acc_cfg",
+      "per_card_w",
+      "per_card_p10",
+      "per_card_p90",
+      "source"
+    ],
+    "table": [
+      {
+        "alias": "T4",
+        "ml_model": "NVIDIA T4",
+        "n_rows": 13,
+        "sys_w": 820.4,
+        "acc_cfg": 4.0,
+        "per_card_w": 205.1,
+        "per_card_p10": 198.2,
+        "per_card_p90": 214.2,
+        "source": "MLPerf实测 (System Power / accelerators_per_node)"
+      },
+      {
+        "alias": "A10",
+        "ml_model": "NVIDIA A10",
+        "n_rows": 22,
+        "sys_w": 521.7,
+        "acc_cfg": 2.0,
+        "per_card_w": 315.4,
+        "per_card_p10": 271.4,
+        "per_card_p90": 399.8,
+        "source": "MLPerf实测 (System Power / accelerators_per_node)"
+      },
+      {
+        "alias": "P100",
+        "ml_model": "NVIDIA P100-PCIE-16GB",
+        "n_rows": 0,
+        "sys_w": NaN,
+        "acc_cfg": NaN,
+        "per_card_w": 319.8,
+        "per_card_p10": 294.2,
+        "per_card_p90": 345.4,
+        "source": "类比估算: MLPerf中有该型号行(5行)但has_power全为False, 无功率测量; 按TDP比例类比; 基准=A100-PCIe-40GB实测266.5W/卡 与其TDP 250W 之比 1.066 x TDP 300W"
+      },
+      {
+        "alias": "V100M16",
+        "ml_model": "NVIDIA V100-SXM2-16GB",
+        "n_rows": 0,
+        "sys_w": NaN,
+        "acc_cfg": NaN,
+        "per_card_w": 319.8,
+        "per_card_p10": 294.2,
+        "per_card_p90": 345.4,
+        "source": "类比估算: MLPerf列名'V100-SXM2-16GB (300W)'佐证TDP, 无功率测量; 按TDP比例类比; 基准=A100-PCIe-40GB实测266.5W/卡 与其TDP 250W 之比 1.066 x TDP 300W"
+      },
+      {
+        "alias": "V100M32",
+        "ml_model": "NVIDIA V100-SXM2-32GB",
+        "n_rows": 0,
+        "sys_w": NaN,
+        "acc_cfg": NaN,
+        "per_card_w": 319.8,
+        "per_card_p10": 294.2,
+        "per_card_p90": 345.4,
+        "source": "类比估算: MLPerf无32GB功率测量(仅SXM3-450W列名); 按SXM2-32GB 300W TDP类比; 基准=A100-PCIe-40GB实测266.5W/卡 与其TDP 250W 之比 1.066 x TDP 300W"
+      },
+      {
+        "alias": "G2",
+        "ml_model": "NVIDIA V100-SXM2-16GB",
+        "n_rows": 0,
+        "sys_w": NaN,
+        "acc_cfg": NaN,
+        "per_card_w": 319.8,
+        "per_card_p10": 294.2,
+        "per_card_p90": 345.4,
+        "source": "类比估算: 阿里内部代号未公开; 交接方案建议按T4/V100量级类比, 8卡/节点主力机型对应V100-SXM2; 基准=A100-PCIe-40GB实测266.5W/卡 与其TDP 250W 之比 1.066 x TDP 300W"
+      },
+      {
+        "alias": "G3",
+        "ml_model": "NVIDIA A100-SXM4-40GB",
+        "n_rows": 0,
+        "sys_w": NaN,
+        "acc_cfg": NaN,
+        "per_card_w": 426.4,
+        "per_card_p10": 392.3,
+        "per_card_p90": 460.5,
+        "source": "类比估算: 阿里内部代号未公开; 8卡新代际配置, 按A100-SXM4 TDP类比; 基准=A100-PCIe-40GB实测266.5W/卡 与其TDP 250W 之比 1.066 x TDP 400W"
+      }
+    ]
+  },
+  "scenario_no_aggregation": {
+    "rows": 672,
+    "cols": 20,
+    "columns": [
+      "_slot",
+      "_day",
+      "_hour",
+      "_time",
+      "P_cluster_mean",
+      "DC-A_room_mean",
+      "DC-A_ups_mean",
+      "DC-A_tes_mean",
+      "DC-B_room_mean",
+      "DC-B_ups_mean",
+      "DC-B_tes_mean",
+      "DC-C_room_mean",
+      "DC-C_ups_mean",
+      "DC-C_tes_mean",
+      "DC-D_room_mean",
+      "DC-D_ups_mean",
+      "DC-D_tes_mean",
+      "DC-E_room_mean",
+      "DC-E_ups_mean",
+      "DC-E_tes_mean"
+    ],
+    "missing_share": 0.0
+  },
+  "scenario_ups_only": {
+    "rows": 672,
+    "cols": 17,
+    "columns": [
+      "_slot",
+      "_day",
+      "_hour",
+      "_time",
+      "P_cluster_plus",
+      "P_cluster_minus",
+      "P_cluster_mean",
+      "DC-A_ups_plus",
+      "DC-A_ups_minus",
+      "DC-B_ups_plus",
+      "DC-B_ups_minus",
+      "DC-C_ups_plus",
+      "DC-C_ups_minus",
+      "DC-D_ups_plus",
+      "DC-D_ups_minus",
+      "DC-E_ups_plus",
+      "DC-E_ups_minus"
+    ],
+    "missing_share": 0.0
+  },
+  "scenario_tes_only": {
+    "rows": 672,
+    "cols": 17,
+    "columns": [
+      "_slot",
+      "_day",
+      "_hour",
+      "_time",
+      "P_cluster_plus",
+      "P_cluster_minus",
+      "P_cluster_mean",
+      "DC-A_tes_plus",
+      "DC-A_tes_minus",
+      "DC-B_tes_plus",
+      "DC-B_tes_minus",
+      "DC-C_tes_plus",
+      "DC-C_tes_minus",
+      "DC-D_tes_plus",
+      "DC-D_tes_minus",
+      "DC-E_tes_plus",
+      "DC-E_tes_minus"
+    ],
+    "missing_share": 0.0
+  },
+  "scenario_joint_aggregation": {
+    "rows": 672,
+    "cols": 17,
+    "columns": [
+      "_slot",
+      "_day",
+      "_hour",
+      "_time",
+      "P_cluster_plus",
+      "P_cluster_minus",
+      "P_cluster_mean",
+      "DC-A_room_plus",
+      "DC-A_room_minus",
+      "DC-B_room_plus",
+      "DC-B_room_minus",
+      "DC-C_room_plus",
+      "DC-C_room_minus",
+      "DC-D_room_plus",
+      "DC-D_room_minus",
+      "DC-E_room_plus",
+      "DC-E_room_minus"
+    ],
+    "missing_share": 0.0
+  },
+  "price_panel_hourly": {
+    "rows": 8784,
+    "cols": 25,
+    "columns": [
+      "time_utc",
+      "lmp_NP15",
+      "energy_NP15",
+      "congestion_NP15",
+      "loss_NP15",
+      "ghg_NP15",
+      "lmp_SP15",
+      "energy_SP15",
+      "congestion_SP15",
+      "loss_SP15",
+      "ghg_SP15",
+      "lmp_ZP26",
+      "energy_ZP26",
+      "congestion_ZP26",
+      "loss_ZP26",
+      "ghg_ZP26",
+      "as_RU",
+      "as_RD",
+      "as_SR",
+      "as_NR",
+      "carbon_cny_per_t",
+      "carbon_source_date",
+      "ef_t_per_mwh",
+      "fx_cny_per_usd",
+      "carbon_usd_per_t"
+    ],
+    "missing_share": 0.0,
+    "lmp": {
+      "lmp_NP15": {
+        "n": 8784,
+        "min": -31.7076,
+        "p50": 38.6296,
+        "mean": 40.6685,
+        "max": 582.636
+      },
+      "lmp_SP15": {
+        "n": 8784,
+        "min": -67.0821,
+        "p50": 35.7748,
+        "mean": 32.6762,
+        "max": 614.421
+      },
+      "lmp_ZP26": {
+        "n": 8784,
+        "min": -68.009,
+        "p50": 35.374,
+        "mean": 32.092,
+        "max": 510.666
+      }
+    }
+  },
+  "carbon_shanghai_daily": {
+    "rows": 1768,
+    "cols": 4,
+    "columns": [
+      "date",
+      "city",
+      "price_cny_per_t",
+      "volume_t_inferred"
+    ],
+    "missing_share": 0.0,
+    "numeric": {
+      "price_cny_per_t": {
+        "n": 1768,
+        "min": 4.2,
+        "p50": 40.35,
+        "mean": 44.7657,
+        "max": 91.34
+      },
+      "volume_t_inferred": {
+        "n": 1768,
+        "min": 1.0,
+        "p50": 3128.5,
+        "mean": 14338.6736,
+        "max": 610065.0
+      }
+    },
+    "date_range": [
+      "2013-12-19",
+      "2025-09-25"
+    ]
+  },
+  "topology_abilene": {
+    "keys": [
+      "source",
+      "url",
+      "sha256",
+      "n_nodes",
+      "n_edges",
+      "nodes",
+      "links",
+      "arcs",
+      "link_type_map",
+      "paths",
+      "hub_bus"
+    ],
+    "n_nodes": 11,
+    "n_links": 14
+  },
+  "topology_geant": {
+    "keys": [
+      "source",
+      "url",
+      "sha256",
+      "n_nodes",
+      "n_edges",
+      "nodes",
+      "links",
+      "arcs",
+      "link_type_map",
+      "bps_assumption",
+      "paths",
+      "hub_bus",
+      "coord_fix_note"
+    ],
+    "n_nodes": 40,
+    "n_links": 61
+  },
+  "workload_cohorts": {
+    "rows": 1025,
+    "cols": 9,
+    "columns": [
+      "t",
+      "s",
+      "hub",
+      "n_tasks",
+      "W_milli_gpu_h",
+      "V_gib",
+      "task_h",
+      "mean_dur_h",
+      "mean_gmilli"
+    ],
+    "missing_share": 0.0
+  },
+  "workload_cohorts_geant": {
+    "rows": 1556,
+    "cols": 9,
+    "columns": [
+      "t",
+      "s",
+      "hub",
+      "n_tasks",
+      "W_milli_gpu_h",
+      "V_gib",
+      "task_h",
+      "mean_dur_h",
+      "mean_gmilli"
+    ],
+    "missing_share": 0.0
+  },
+  "std_alibaba2018_batch_task_existing": {
+    "rows": 4000,
+    "cols": 16,
+    "columns": [
+      "source_id",
+      "dataset_name",
+      "dataset_version",
+      "source_record_id",
+      "source_timestamp",
+      "source_timezone_or_time_semantics",
+      "simulation_time_index",
+      "entity_id",
+      "field_name",
+      "value",
+      "unit",
+      "transformation",
+      "missing_flag",
+      "quality_flag",
+      "evidence_type",
+      "source_file_hash"
+    ],
+    "missing_share": 0.0005
+  },
+  "std_alibaba2018_machine_usage_existing": {
+    "rows": 4000,
+    "cols": 16,
+    "columns": [
+      "source_id",
+      "dataset_name",
+      "dataset_version",
+      "source_record_id",
+      "source_timestamp",
+      "source_timezone_or_time_semantics",
+      "simulation_time_index",
+      "entity_id",
+      "field_name",
+      "value",
+      "unit",
+      "transformation",
+      "missing_flag",
+      "quality_flag",
+      "evidence_type",
+      "source_file_hash"
+    ],
+    "missing_share": 0.0
+  },
+  "std_alibaba2018_machine_meta_existing": {
+    "rows": 2000,
+    "cols": 16,
+    "columns": [
+      "source_id",
+      "dataset_name",
+      "dataset_version",
+      "source_record_id",
+      "source_timestamp",
+      "source_timezone_or_time_semantics",
+      "simulation_time_index",
+      "entity_id",
+      "field_name",
+      "value",
+      "unit",
+      "transformation",
+      "missing_flag",
+      "quality_flag",
+      "evidence_type",
+      "source_file_hash"
+    ],
+    "missing_share": 0.0625
+  },
+  "std_ieee33_case33bw_official": {
+    "rows": 350,
+    "cols": 16,
+    "columns": [
+      "source_id",
+      "dataset_name",
+      "dataset_version",
+      "source_record_id",
+      "source_timestamp",
+      "source_timezone_or_time_semantics",
+      "simulation_time_index",
+      "entity_id",
+      "field_name",
+      "value",
+      "unit",
+      "transformation",
+      "missing_flag",
+      "quality_flag",
+      "evidence_type",
+      "source_file_hash"
+    ],
+    "missing_share": 0.0691
+  },
+  "std_ercot_dam_existing_2026": {
+    "rows": 3000,
+    "cols": 16,
+    "columns": [
+      "source_id",
+      "dataset_name",
+      "dataset_version",
+      "source_record_id",
+      "source_timestamp",
+      "source_timezone_or_time_semantics",
+      "simulation_time_index",
+      "entity_id",
+      "field_name",
+      "value",
+      "unit",
+      "transformation",
+      "missing_flag",
+      "quality_flag",
+      "evidence_type",
+      "source_file_hash"
+    ],
+    "missing_share": 0.0
+  },
+  "std_ercot_rt_existing_2026": {
+    "rows": 5000,
+    "cols": 16,
+    "columns": [
+      "source_id",
+      "dataset_name",
+      "dataset_version",
+      "source_record_id",
+      "source_timestamp",
+      "source_timezone_or_time_semantics",
+      "simulation_time_index",
+      "entity_id",
+      "field_name",
+      "value",
+      "unit",
+      "transformation",
+      "missing_flag",
+      "quality_flag",
+      "evidence_type",
+      "source_file_hash"
+    ],
+    "missing_share": 0.0
+  },
+  "v22_model_inputs": {
+    "V22_A_day01_dam_medium": {
+      "market_input.csv": 96,
+      "resource_input.csv": 864,
+      "task_input.csv": 864,
+      "task_catalog.csv": 36
+    },
+    "V22_A_day08_rt_medium": {
+      "market_input.csv": 96,
+      "resource_input.csv": 864,
+      "task_input.csv": 864,
+      "task_catalog.csv": 36
+    },
+    "V22_B_day01_dam_medium": {
+      "market_input.csv": 96,
+      "resource_input.csv": 864,
+      "task_input.csv": 864,
+      "task_catalog.csv": 36
+    },
+    "V22_B_day08_dam_medium": {
+      "market_input.csv": 96,
+      "resource_input.csv": 864,
+      "task_input.csv": 864,
+      "task_catalog.csv": 36
+    },
+    "V22_C_day01_dam_medium": {
+      "market_input.csv": 96,
+      "resource_input.csv": 864,
+      "task_input.csv": 864,
+      "task_catalog.csv": 36
+    },
+    "V22_C_day08_dam_medium": {
+      "market_input.csv": 96,
+      "resource_input.csv": 864,
+      "task_input.csv": 864,
+      "task_catalog.csv": 36
+    },
+    "V22_D_day01_dam_medium": {
+      "market_input.csv": 96,
+      "resource_input.csv": 864,
+      "task_input.csv": 864,
+      "task_catalog.csv": 36
+    },
+    "V22_D_day05_dam_high": {
+      "market_input.csv": 96,
+      "resource_input.csv": 864,
+      "task_input.csv": 864,
+      "task_catalog.csv": 36
+    },
+    "V22_D_day08_dam_medium": {
+      "market_input.csv": 96,
+      "resource_input.csv": 864,
+      "task_input.csv": 864,
+      "task_catalog.csv": 36
+    }
+  },
+  "emission_factors_cn": {
+    "rows": 120,
+    "years": [
+      2021,
+      2022,
+      2023
+    ],
+    "levels": {
+      "省级": 90,
+      "区域": 21,
+      "全国": 3,
+      "全国(不含市场化交易的非化石能源电量)": 3,
+      "全国化石能源电力": 3
+    },
+    "factor_min": 0.1073,
+    "factor_max": 0.8426
+  }
+}

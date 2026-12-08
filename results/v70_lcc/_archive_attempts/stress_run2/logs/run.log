@@ -1,0 +1,18 @@
+2026-12-07 18:52:43,446 | INFO    | v70 LCC study | config=liu_ieee14_lcc_stress_stress | output=results\v70_lcc\stress_run2
+2026-12-07 18:52:43,451 | INFO    | Stage 0/4: validation (AC PF + carbon flow)
+2026-12-07 18:52:43,470 | INFO    | AC PF reference check: True
+2026-12-07 18:52:43,470 | INFO    | CEF conservation rel. error: 2.01e-16
+2026-12-07 18:52:43,470 | INFO    | Stage 1/4: Liu-style IEEE14 benchmark (OPF + CEF, conventional DC load)
+2026-12-07 18:52:43,756 | INFO    | Benchmark: curtail 229.6 MWh (7.94%), emissions 3047.5 t, cost 151321.3 CNY
+2026-12-07 18:52:43,756 | INFO    | ==============================================================================
+2026-12-07 18:52:43,756 | INFO    | ARM no_carbon_budget | carbon_budget=False cap=None | line_feedback=True
+2026-12-07 18:52:43,953 | INFO    | DA iteration 1: OPTIMAL obj=80.340 curtail=80.2 MWh emissions=2676.9 t signal_change=0.8973 tCO2/MWh
+2026-12-07 18:52:44,163 | INFO    | DA iteration 2: OPTIMAL obj=80.376 curtail=80.2 MWh emissions=2591.2 t signal_change=0.4655 tCO2/MWh
+2026-12-07 18:52:44,349 | INFO    | DA iteration 3: OPTIMAL obj=80.392 curtail=80.2 MWh emissions=2578.7 t signal_change=0.2374 tCO2/MWh
+2026-12-07 18:53:38,912 | INFO    | slot 0 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-07 18:55:06,331 | INFO    | slot 00 executed | load 0.0 MW | curtail 0.00 MWh | emis 75.3 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left None
+2026-12-07 18:56:00,948 | INFO    | slot 1 iter 1: 2 violation slot(s); feedback bounds: load=0 ren=0 derated=2
+2026-12-07 18:56:52,303 | INFO    | slot 1: strict AC adjustment required (renewable 2.43 MWh, site 0.00 MWh, steps=1, final max loading 0.9931)
+2026-12-07 18:56:52,305 | INFO    | slot 01 executed | load 6.3 MW | curtail 3.75 MWh | emis 62.5 t | AC before(maxL 1.001) after(maxL 0.993) | iters 2 | budget left None
+2026-12-07 18:57:27,238 | INFO    | slot 2 iter 1: 2 violation slot(s); feedback bounds: load=0 ren=0 derated=2
+2026-12-07 18:57:56,106 | INFO    | slot 2 iter 2: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1

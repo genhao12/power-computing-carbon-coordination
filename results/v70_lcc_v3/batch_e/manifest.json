@@ -1,0 +1,16 @@
+{
+  "batch": "E_flexibility_carbon_boundary",
+  "runs": 12,
+  "waits_h": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "budget_reductions": [
+    0.0,
+    0.03,
+    0.06
+  ],
+  "note": "A2 + Alibaba; linked strategy; Eref=fixed-task no-budget"
+}

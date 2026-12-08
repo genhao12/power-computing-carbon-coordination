@@ -1,0 +1,140 @@
+{
+  "benchmark": {
+    "batch_planned_mwh": 206.9283,
+    "batch_executed_mwh": 206.9283,
+    "batch_unfinished_mwh": 0.0,
+    "curtail_mwh": 54.95896317501102,
+    "emissions_t": 3107.3506854310267,
+    "max_loading_before": 1.0614866946108121,
+    "max_loading_after": 0.9984195193914479,
+    "slots_before_violation": 6,
+    "slots_after_infeasible": 0,
+    "fallback_slots": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "fallback_count": 6,
+    "rebound_mwh": 0.0,
+    "rebound_slots": [],
+    "batch_completion_rate": 1.0
+  },
+  "linked": {
+    "batch_planned_mwh": 206.9283,
+    "batch_executed_mwh": 205.84604074356545,
+    "batch_unfinished_mwh": 1.0822592564345541,
+    "batch_completion_rate": 0.9947698828220473,
+    "curtail_mwh": 138.3836056303776,
+    "emissions_t": 2975.2034066994165,
+    "max_loading_before": 1.0689137137667708,
+    "max_loading_after": 0.9991232373670712,
+    "slots_before_violation": 7,
+    "slots_after_infeasible": 0,
+    "fallback_slots": [
+      15,
+      16,
+      17
+    ],
+    "rebound_mwh": 0.03285914434339521,
+    "rebound_slots": [
+      14,
+      20
+    ],
+    "batch_shed_mwh": 0.6276966282172762,
+    "batch_shed_slots": [
+      17
+    ],
+    "first_fallback_slot": 15,
+    "last_batch_shed_slot": 17,
+    "early_schedule_mwh": 47.51108770975399,
+    "post_fallback_above_plan_mwh": 1.2303222160299105,
+    "post_fallback_below_plan_mwh": 1.2095736552263447,
+    "during_fallback_exec_mwh": 90.13156280919512,
+    "post_after_last_shed_exec_mwh": 5.159497700206364,
+    "deferred_into_fallback_mwh": 20.624939382398395,
+    "post_fallback_makeup_mwh": 0.0
+  },
+  "no_carbon_budget": {
+    "batch_planned_mwh": 206.9283,
+    "batch_executed_mwh": 204.7841606620271,
+    "batch_unfinished_mwh": 2.1441393379729163,
+    "batch_completion_rate": 0.9896382498770206,
+    "curtail_mwh": 91.4171814836293,
+    "emissions_t": 3067.4929027762014,
+    "max_loading_before": 1.0480659048762975,
+    "max_loading_after": 0.9999520338392388,
+    "slots_before_violation": 4,
+    "slots_after_infeasible": 0,
+    "fallback_slots": [
+      15,
+      16,
+      17
+    ],
+    "rebound_mwh": 0.023209002434219972,
+    "rebound_slots": [
+      14,
+      20
+    ],
+    "batch_shed_mwh": 1.1671209352744876,
+    "batch_shed_slots": [
+      17
+    ],
+    "first_fallback_slot": 15,
+    "last_batch_shed_slot": 17,
+    "early_schedule_mwh": 65.77468387981918,
+    "post_fallback_above_plan_mwh": 1.1301921327500088,
+    "post_fallback_below_plan_mwh": 1.116585571946433,
+    "during_fallback_exec_mwh": 88.87456072765677,
+    "post_after_last_shed_exec_mwh": 5.136997700206362,
+    "deferred_into_fallback_mwh": 25.75554074179905,
+    "post_fallback_makeup_mwh": 0.0
+  },
+  "no_line_feedback": {
+    "batch_planned_mwh": 206.9283,
+    "batch_executed_mwh": 204.68368364202112,
+    "batch_unfinished_mwh": 2.2446163579788845,
+    "batch_completion_rate": 0.9891526854568521,
+    "curtail_mwh": 402.5741936925531,
+    "emissions_t": 3109.0831167441306,
+    "max_loading_before": 1.1038585681829702,
+    "max_loading_after": 0.9991738321224647,
+    "slots_before_violation": 15,
+    "slots_after_infeasible": 0,
+    "fallback_slots": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22
+    ],
+    "rebound_mwh": 0.032859144343403646,
+    "rebound_slots": [
+      14,
+      20
+    ],
+    "batch_shed_mwh": 1.2088751789894427,
+    "batch_shed_slots": [
+      16
+    ],
+    "first_fallback_slot": 9,
+    "last_batch_shed_slot": 16,
+    "early_schedule_mwh": 0.0,
+    "post_fallback_above_plan_mwh": 24.82719644059006,
+    "post_fallback_below_plan_mwh": 24.8064478797865,
+    "during_fallback_exec_mwh": 163.89005833238664,
+    "post_after_last_shed_exec_mwh": 35.288014303992156,
+    "deferred_into_fallback_mwh": 0.0,
+    "post_fallback_makeup_mwh": 0.0
+  }
+}

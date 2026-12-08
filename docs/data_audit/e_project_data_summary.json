@@ -1,0 +1,97 @@
+{
+  "root": "E:\\算电协同\\考虑算力网拓扑与带宽约束的电—算—碳多市场协同出清模型研究",
+  "total": {
+    "files": 760,
+    "bytes": 112193753,
+    "by_ext": {
+      ".zip": 395,
+      ".json": 167,
+      ".csv": 144,
+      ".md": 14,
+      ".svg": 7,
+      ".png": 6,
+      ".html": 5,
+      ".py": 4,
+      ".xlsx": 4,
+      ".pdf": 3,
+      ".txt": 3,
+      ".npz": 2,
+      ".gml": 2,
+      ".pyc": 2,
+      ".m": 1,
+      "": 1
+    }
+  },
+  "by_dataset_dir": {
+    "01_资源聚合与可调容量边界\\算例数据": {
+      "files": 31,
+      "bytes": 69427556,
+      "csv_rows": 97892,
+      "zips": 0,
+      "csv_files": 16
+    },
+    "01_资源聚合与可调容量边界\\V2.2_RealData_Calibration\\03_calibrated_parameters": {
+      "files": 7,
+      "bytes": 33630,
+      "csv_rows": 0,
+      "zips": 0,
+      "csv_files": 0
+    },
+    "01_资源聚合与可调容量边界\\V2.2_RealData_Calibration\\04_model_inputs": {
+      "files": 81,
+      "bytes": 2622965,
+      "csv_rows": 16740,
+      "zips": 0,
+      "csv_files": 36
+    },
+    "01_资源聚合与可调容量边界\\V2.2_RealData_Calibration\\06_verification": {
+      "files": 47,
+      "bytes": 185201,
+      "csv_rows": 27,
+      "zips": 0,
+      "csv_files": 2
+    },
+    "02_市场耦合机理\\data": {
+      "files": 417,
+      "bytes": 7876617,
+      "csv_rows": 42874,
+      "zips": 395,
+      "csv_files": 12
+    },
+    "03_电算碳协同出清\\算例数据": {
+      "files": 29,
+      "bytes": 11995536,
+      "csv_rows": 12263,
+      "zips": 0,
+      "csv_files": 5
+    },
+    "07_公开数据接入与验证\\03_standardized_data": {
+      "files": 16,
+      "bytes": 8184106,
+      "csv_rows": 26234,
+      "zips": 0,
+      "csv_files": 16
+    },
+    "07_公开数据接入与验证\\04_data_quality": {
+      "files": 76,
+      "bytes": 11373093,
+      "csv_rows": 26343,
+      "zips": 0,
+      "csv_files": 30
+    },
+    "07_公开数据接入与验证\\02_数据清单与样本": {
+      "files": 23,
+      "bytes": 34804,
+      "csv_rows": 99,
+      "zips": 0,
+      "csv_files": 21
+    },
+    "07_公开数据接入与验证\\01_数据来源与审计": {
+      "files": 33,
+      "bytes": 460245,
+      "csv_rows": 441,
+      "zips": 0,
+      "csv_files": 6
+    }
+  }
+}

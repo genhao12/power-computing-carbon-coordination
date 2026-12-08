@@ -1,0 +1,10 @@
+{
+  "batch": "era5_interface_smoke",
+  "date": "2023-01-04",
+  "energy_scale": 1.0,
+  "runs": 4,
+  "data_source": "ERA5 via Open-Meteo archive (ERA5/ERA5-Land reanalysis)",
+  "note": "one-date interface smoke; not the 50-day main experiment",
+  "Eref_t": 2529.797172806851,
+  "cap_t": 2453.9032576226455
+}

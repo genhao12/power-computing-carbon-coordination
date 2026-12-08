@@ -1,0 +1,31 @@
+{
+  "ac_power_flow_vs_matpower": {
+    "converged": true,
+    "iterations": 5,
+    "reference": "PYPOWER runpf(case14), 1e-6 tolerances",
+    "max_vm_error": 5.479616760339923e-12,
+    "max_va_error_deg": 2.6197888303158834e-10,
+    "max_pg_error_mw": 4.640327233573771e-09,
+    "max_qg_error_mvar": 5.983665118947101e-09,
+    "total_loss_mw": 13.393272357898702,
+    "reference_total_loss_mw": 13.393272357431824,
+    "max_loading_placeholder": 1.1506640975680542,
+    "cdf_state_max_vm_error": 0.0013291463082349964,
+    "cdf_state_max_va_error_deg": 0.01709890766839095,
+    "cdf_state_max_qg_error_mvar": 1.6753484991221157,
+    "tol_ok": true
+  },
+  "carbon_flow_conservation": {
+    "slot": 12,
+    "total_emissions_t_per_h": 133.47248637129434,
+    "load_carbon_t_per_h": 129.6328099358798,
+    "loss_carbon_t_per_h": 3.8396764354143906,
+    "conservation_rel_error": 1.0580485354822303e-15,
+    "matrix_condition": 21.437620622908753,
+    "converged": true
+  },
+  "notes": [
+    "AC PF is validated against a PYPOWER (MATPOWER port) run of the same case14 data; the Vm/Va columns embedded in case14.m are a rounded CDF state and differ by up to 1.3e-3 pu / 0.017 deg.",
+    "Carbon flow follows the C-OPF proportional-sharing formulation; the conservation residual is checked per slot."
+  ]
+}

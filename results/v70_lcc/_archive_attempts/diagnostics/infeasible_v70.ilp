@@ -1,0 +1,178 @@
+\ Model v70_lcc_da_copy
+\ LP format - for model browsing. Use MPS format to capture full model detail.
+Minimize
+ 
+Subject To
+ R328: 0.016076 y_DC-C-B02[1] + x_DC-C-B02_0_2 + x_DC-C-B02_0_3
+   + x_DC-C-B02_0_4 + x_DC-C-B02_1_2 + x_DC-C-B02_1_3 + x_DC-C-B02_1_4
+   + x_DC-C-B02_2_2 + x_DC-C-B02_2_3 + x_DC-C-B02_2_4 = 17.029076
+ R343: 0.048406 y_DC-C-B07[1] + x_DC-C-B07_0_2 + x_DC-C-B07_0_3
+   + x_DC-C-B07_0_4 + x_DC-C-B07_0_5 + x_DC-C-B07_1_2 + x_DC-C-B07_1_3
+   + x_DC-C-B07_1_4 + x_DC-C-B07_1_5 + x_DC-C-B07_2_2 + x_DC-C-B07_2_3
+   + x_DC-C-B07_2_4 + x_DC-C-B07_2_5 = 10.218806
+ R361: 0.018152 y_DC-S-B02[2] + x_DC-S-B02_0_2 + x_DC-S-B02_0_3
+   + x_DC-S-B02_0_4 + x_DC-S-B02_0_5 + x_DC-S-B02_1_2 + x_DC-S-B02_1_3
+   + x_DC-S-B02_1_4 + x_DC-S-B02_1_5 + x_DC-S-B02_2_2 + x_DC-S-B02_2_3
+   + x_DC-S-B02_2_4 + x_DC-S-B02_2_5 = 11.128152
+ R379: 0.034724 y_DC-S-B09[2] + x_DC-S-B09_0_2 + x_DC-S-B09_0_3
+   + x_DC-S-B09_0_4 + x_DC-S-B09_0_5 + x_DC-S-B09_1_2 + x_DC-S-B09_1_3
+   + x_DC-S-B09_1_4 + x_DC-S-B09_1_5 + x_DC-S-B09_2_2 + x_DC-S-B09_2_3
+   + x_DC-S-B09_2_4 + x_DC-S-B09_2_5 = 16.558124
+ R397: 0.012306 y_DC-C-B08[1] + x_DC-C-B08_0_3 + x_DC-C-B08_0_4
+   + x_DC-C-B08_0_5 + x_DC-C-B08_1_3 + x_DC-C-B08_1_4 + x_DC-C-B08_1_5
+   + x_DC-C-B08_2_3 + x_DC-C-B08_2_4 + x_DC-C-B08_2_5 = 16.412806
+ R412: 0.018432 y_DC-N-B08[0] + x_DC-N-B08_0_3 + x_DC-N-B08_0_4
+   + x_DC-N-B08_0_5 + x_DC-N-B08_1_3 + x_DC-N-B08_1_4 + x_DC-N-B08_1_5
+   + x_DC-N-B08_2_3 + x_DC-N-B08_2_4 + x_DC-N-B08_2_5 = 10.923232
+ R427: 0.024136 y_DC-C-B00[1] + x_DC-C-B00_0_4 + x_DC-C-B00_0_5
+   + x_DC-C-B00_1_4 + x_DC-C-B00_1_5 + x_DC-C-B00_2_4 + x_DC-C-B00_2_5
+   = 10.025436
+ R442: 0.026574 y_DC-C-B03[1] + x_DC-C-B03_0_5 + x_DC-C-B03_1_5
+   + x_DC-C-B03_2_5 = 8.041774
+ R453: 0.03587 y_DC-S-B04[2] + x_DC-S-B04_0_5 + x_DC-S-B04_1_5
+   + x_DC-S-B04_2_5 = 14.82587
+ R460: xbat_0_2 - x_DC-N-B01_0_2 - x_DC-S-B06_0_2 - x_DC-C-B02_0_2
+   - x_DC-C-B07_0_2 - x_DC-S-B02_0_2 - x_DC-S-B09_0_2 = 0
+ R461: xbat_0_3 - x_DC-N-B01_0_3 - x_DC-S-B06_0_3 - x_DC-C-B02_0_3
+   - x_DC-C-B07_0_3 - x_DC-S-B02_0_3 - x_DC-S-B09_0_3 - x_DC-C-B08_0_3
+   - x_DC-N-B08_0_3 = 0
+ R462: xbat_0_4 - x_DC-N-B01_0_4 - x_DC-S-B06_0_4 - x_DC-C-B02_0_4
+   - x_DC-C-B07_0_4 - x_DC-S-B02_0_4 - x_DC-S-B09_0_4 - x_DC-C-B08_0_4
+   - x_DC-N-B08_0_4 - x_DC-C-B00_0_4 = 0
+ R463: xbat_0_5 - x_DC-N-B01_0_5 - x_DC-S-B06_0_5 - x_DC-C-B07_0_5
+   - x_DC-S-B02_0_5 - x_DC-S-B09_0_5 - x_DC-C-B08_0_5 - x_DC-N-B08_0_5
+   - x_DC-C-B00_0_5 - x_DC-C-B03_0_5 - x_DC-N-B06_0_5 - x_DC-S-B04_0_5 = 0
+ R466: xbat_1_2 - x_DC-N-B01_1_2 - x_DC-S-B06_1_2 - x_DC-C-B02_1_2
+   - x_DC-C-B07_1_2 - x_DC-S-B02_1_2 - x_DC-S-B09_1_2 = 0
+ R467: xbat_1_3 - x_DC-N-B01_1_3 - x_DC-S-B06_1_3 - x_DC-C-B02_1_3
+   - x_DC-C-B07_1_3 - x_DC-S-B02_1_3 - x_DC-S-B09_1_3 - x_DC-C-B08_1_3
+   - x_DC-N-B08_1_3 = 0
+ R468: xbat_1_4 - x_DC-N-B01_1_4 - x_DC-S-B06_1_4 - x_DC-C-B02_1_4
+   - x_DC-C-B07_1_4 - x_DC-S-B02_1_4 - x_DC-S-B09_1_4 - x_DC-C-B08_1_4
+   - x_DC-N-B08_1_4 - x_DC-C-B00_1_4 = 0
+ R469: xbat_1_5 - x_DC-N-B01_1_5 - x_DC-S-B06_1_5 - x_DC-C-B07_1_5
+   - x_DC-S-B02_1_5 - x_DC-S-B09_1_5 - x_DC-C-B08_1_5 - x_DC-N-B08_1_5
+   - x_DC-C-B00_1_5 - x_DC-C-B03_1_5 - x_DC-S-B04_1_5 = 0
+ R472: xbat_2_2 - x_DC-N-B01_2_2 - x_DC-S-B06_2_2 - x_DC-C-B02_2_2
+   - x_DC-C-B07_2_2 - x_DC-S-B02_2_2 - x_DC-S-B09_2_2 = 0
+ R473: xbat_2_3 - x_DC-N-B01_2_3 - x_DC-S-B06_2_3 - x_DC-C-B02_2_3
+   - x_DC-C-B07_2_3 - x_DC-S-B02_2_3 - x_DC-S-B09_2_3 - x_DC-C-B08_2_3
+   - x_DC-N-B08_2_3 = 0
+ R474: xbat_2_4 - x_DC-N-B01_2_4 - x_DC-S-B06_2_4 - x_DC-C-B02_2_4
+   - x_DC-C-B07_2_4 - x_DC-S-B02_2_4 - x_DC-S-B09_2_4 - x_DC-C-B08_2_4
+   - x_DC-N-B08_2_4 - x_DC-C-B00_2_4 - x_DC-S-B05_2_4 = 0
+ R475: xbat_2_5 - x_DC-N-B01_2_5 - x_DC-S-B06_2_5 - x_DC-C-B07_2_5
+   - x_DC-S-B02_2_5 - x_DC-S-B09_2_5 - x_DC-C-B08_2_5 - x_DC-N-B08_2_5
+   - x_DC-C-B00_2_5 - x_DC-S-B05_2_5 - x_DC-C-B03_2_5 - x_DC-S-B04_2_5 = 0
+ R478: - 0.0075 S_0_0 + xbat_0_2 <= -9.687606782122591
+ R479: - 0.0075 S_0_1 + xbat_0_3 <= -8.766183649434787
+ R480: - 0.0075 S_0_1 + xbat_0_4 <= -8.83210936258067
+ R481: - 0.0075 S_0_1 + xbat_0_5 <= -9.717176107942315
+ R484: - 0.0075 S_1_0 + xbat_1_2 <= -8.20376113784347
+ R485: - 0.0075 S_1_1 + xbat_1_3 <= -7.036046960373486
+ R486: - 0.0075 S_1_1 + xbat_1_4 <= -7.450595679991627
+ R487: - 0.0075 S_1_1 + xbat_1_5 <= -7.822846452596695
+ R490: - 0.0075 S_2_0 + xbat_2_2 <= -6.42180747927228
+ R491: - 0.0075 S_2_1 + xbat_2_3 <= -5.928909803008199
+ R492: - 0.0075 S_2_1 + xbat_2_4 <= -5.620656195629421
+ R493: - 0.0075 S_2_1 + xbat_2_5 <= -6.335502152350819
+Bounds
+ -infinity <= S_0_0 <= 2400
+ -infinity <= S_0_1 <= 2400
+ -infinity <= S_1_0 <= 2200
+ -infinity <= S_1_1 <= 2200
+ -infinity <= S_2_0 <= 1800
+ -infinity <= S_2_1 <= 1800
+ xbat_0_2 free
+ xbat_0_3 free
+ xbat_0_4 free
+ xbat_0_5 free
+ xbat_1_2 free
+ xbat_1_3 free
+ xbat_1_4 free
+ xbat_1_5 free
+ xbat_2_2 free
+ xbat_2_3 free
+ xbat_2_4 free
+ xbat_2_5 free
+ x_DC-C-B02_0_2 free
+ x_DC-C-B02_0_3 free
+ x_DC-C-B02_0_4 free
+ x_DC-C-B02_1_2 free
+ x_DC-C-B02_1_3 free
+ x_DC-C-B02_1_4 free
+ x_DC-C-B02_2_2 free
+ x_DC-C-B02_2_3 free
+ x_DC-C-B02_2_4 free
+ x_DC-C-B07_0_2 free
+ x_DC-C-B07_0_3 free
+ x_DC-C-B07_0_4 free
+ x_DC-C-B07_0_5 free
+ x_DC-C-B07_1_2 free
+ x_DC-C-B07_1_3 free
+ x_DC-C-B07_1_4 free
+ x_DC-C-B07_1_5 free
+ x_DC-C-B07_2_2 free
+ x_DC-C-B07_2_3 free
+ x_DC-C-B07_2_4 free
+ x_DC-C-B07_2_5 free
+ x_DC-S-B02_0_2 free
+ x_DC-S-B02_0_3 free
+ x_DC-S-B02_0_4 free
+ x_DC-S-B02_0_5 free
+ x_DC-S-B02_1_2 free
+ x_DC-S-B02_1_3 free
+ x_DC-S-B02_1_4 free
+ x_DC-S-B02_1_5 free
+ x_DC-S-B02_2_2 free
+ x_DC-S-B02_2_3 free
+ x_DC-S-B02_2_4 free
+ x_DC-S-B02_2_5 free
+ x_DC-S-B09_0_2 free
+ x_DC-S-B09_0_3 free
+ x_DC-S-B09_0_4 free
+ x_DC-S-B09_0_5 free
+ x_DC-S-B09_1_2 free
+ x_DC-S-B09_1_3 free
+ x_DC-S-B09_1_4 free
+ x_DC-S-B09_1_5 free
+ x_DC-S-B09_2_2 free
+ x_DC-S-B09_2_3 free
+ x_DC-S-B09_2_4 free
+ x_DC-S-B09_2_5 free
+ x_DC-C-B08_0_3 free
+ x_DC-C-B08_0_4 free
+ x_DC-C-B08_0_5 free
+ x_DC-C-B08_1_3 free
+ x_DC-C-B08_1_4 free
+ x_DC-C-B08_1_5 free
+ x_DC-C-B08_2_3 free
+ x_DC-C-B08_2_4 free
+ x_DC-C-B08_2_5 free
+ x_DC-N-B08_0_3 free
+ x_DC-N-B08_0_4 free
+ x_DC-N-B08_0_5 free
+ x_DC-N-B08_1_3 free
+ x_DC-N-B08_1_4 free
+ x_DC-N-B08_1_5 free
+ x_DC-N-B08_2_3 free
+ x_DC-N-B08_2_4 free
+ x_DC-N-B08_2_5 free
+ x_DC-C-B00_0_4 free
+ x_DC-C-B00_0_5 free
+ x_DC-C-B00_1_4 free
+ x_DC-C-B00_1_5 free
+ x_DC-C-B00_2_4 free
+ x_DC-C-B00_2_5 free
+ x_DC-C-B03_0_5 free
+ x_DC-C-B03_1_5 free
+ x_DC-C-B03_2_5 free
+ x_DC-S-B04_0_5 free
+ x_DC-S-B04_1_5 free
+ x_DC-S-B04_2_5 free
+Binaries
+ y_DC-C-B02[1] y_DC-C-B07[1] y_DC-S-B02[2] y_DC-S-B09[2] y_DC-C-B08[1]
+ y_DC-N-B08[0] y_DC-C-B00[1] y_DC-C-B03[1] y_DC-S-B04[2]
+Generals
+ S_0_0 S_0_1 S_1_0 S_1_1 S_2_0 S_2_1
+End
