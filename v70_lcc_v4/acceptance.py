@@ -1,18 +1,23 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Acceptance checks for a v70_lcc_v4 result directory.
 
 The checker re-derives delivered quantities from the persisted per-slot /
 per-task tables and compares them with ``metrics.json`` / ``summary.csv``:
 
-* every arm and the fixed-load benchmark must pass the strict final AC check;
+* every M0–M5 mode declared in ``manifest.json`` must pass the strict final AC
+  check (the benchmark lives in ``benchmark/``, the arms in ``<mode>/``);
 * executed emissions must equal the sum of per-slot executed emissions
   (which use the final AC power-flow generation, external purchase = 0);
-* the carbon-budget overrun must equal max(0, executed emissions - cap);
+* the carbon-cap overrun must equal max(0, executed emissions - cap) whenever a
+  cap is present (``exogenous_cap``); ``price_driven`` arms have no cap and are
+  reported as not_applicable;
 * task completion / SLA status must match the per-task table;
+* ``runtime_metrics.json`` must cover all modes with MILP time, day-ahead time,
+  intraday time, AC-feedback rounds and fallback counts;
 * the output inventory and version fields must be consistent.
 
 Usage:
-    python -m v70_lcc_v4.acceptance results/v70_lcc_v4/base_v2 [...]
+    python -m v70_lcc_v4.acceptance results/paper_final/m1_smoke [...]
 Exit code 0 only if all checks pass.
 """
 from __future__ import annotations
@@ -23,6 +28,8 @@ import sys
 from pathlib import Path
 
 import numpy as np
+
+from .config import MODE_SEQUENCE, normalize_mode
 
 PKG = "v70_lcc_v4"
 TOL = 1e-4
@@ -168,6 +175,21 @@ def check_arm(out, name, errors, warnings):
     for key in ("batt_soc_end_init", "batt_soc_end_final", "ice_soc_end_init", "ice_soc_end_final"):
         if metrics.get(key) is None:
             warnings.append("%s: %s missing" % (name, key))
+    # ---- runtime / convergence statistics
+    runtime_path = arm_dir / "runtime_metrics.json"
+    if not runtime_path.exists():
+        errors.append("%s: runtime_metrics.json missing" % name)
+    else:
+        try:
+            runtime = json.loads(runtime_path.read_text(encoding="utf-8"))
+        except Exception as exc:  # pragma: no cover - malformed artifact
+            runtime = None
+            errors.append("%s: runtime_metrics.json unreadable (%s)" % (name, exc))
+        if isinstance(runtime, dict):
+            for key in ("milp_time_s", "day_ahead_time_s", "intraday_time_s",
+                        "ac_feedback_rounds", "fallback_count"):
+                if runtime.get(key) is None:
+                    errors.append("%s: runtime_metrics.%s missing" % (name, key))
     return metrics
 
 
@@ -180,6 +202,7 @@ def check_benchmark(out, errors, warnings):
         errors.append("benchmark: metrics.json missing")
         return None
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+
     slots = _read_csv(slots_path)
     tasks = _read_csv(tasks_path)
     acs = _read_csv(ac_path)
@@ -220,6 +243,20 @@ def check_benchmark(out, errors, warnings):
     infeasible = _read_csv(out / "benchmark" / "infeasible_slots.csv")
     _check(len(infeasible) == int(metrics.get("infeasible_slots", 0) or 0), "benchmark",
            "infeasible_slots.csv rows != metrics.infeasible_slots", errors)
+    benchmark_runtime = out / "benchmark" / "runtime_metrics.json"
+    if not benchmark_runtime.exists():
+        errors.append("benchmark: runtime_metrics.json missing")
+    else:
+        try:
+            rt = json.loads(benchmark_runtime.read_text(encoding="utf-8"))
+        except Exception as exc:  # pragma: no cover
+            rt = None
+            errors.append("benchmark: runtime_metrics.json unreadable (%s)" % exc)
+        if isinstance(rt, dict):
+            for key in ("milp_time_s", "day_ahead_time_s", "intraday_time_s",
+                        "ac_feedback_rounds", "fallback_count"):
+                if rt.get(key) is None:
+                    errors.append("benchmark: runtime_metrics.%s missing" % key)
     return metrics
 
 
@@ -245,7 +282,8 @@ def verify(out_dir):
         _check(_metric(manifest, "seed", -1) == 20261207, "manifest",
                "seed=%r" % manifest.get("seed"), errors)
         for rel in ("summary.csv", "constraint_status.csv", "report.md",
-                    "logs/run.log", "logs/gurobi.log", "config_used.json"):
+                    "runtime_metrics.json", "logs/run.log", "logs/gurobi.log",
+                    "config_used.json"):
             _check((out / rel).exists(), "manifest", "missing output %s" % rel, errors)
         cfg_path = out / "config_used.json"
         if cfg_path.exists():
@@ -255,18 +293,56 @@ def verify(out_dir):
                    % (cfg_used.get("package_version"), PKG), errors)
             _check(cfg_used.get("seed") == manifest.get("seed"), "config_used",
                    "seed differs from manifest", errors)
-        report["benchmark"] = check_benchmark(out, errors, warnings)
-        reports = []
-        for arm in ("linked", "no_carbon_budget", "no_line_feedback"):
-            reports.append(check_arm(out, arm, errors, warnings))
-        report["arms"] = {name: m for name, m in
-                          zip(("linked", "no_carbon_budget", "no_line_feedback"), reports)
+        # ---------------------------------------------------------- M0–M5 modes
+        modes = []
+        for raw in manifest.get("modes", []):
+            try:
+                modes.append(normalize_mode(raw))
+            except ValueError:
+                warnings.append("manifest: unknown mode %r ignored" % (raw,))
+        if not modes:
+            modes = ["M0_benchmark", "M1_fixed_task", "M2_no_carbon",
+                     "M3_no_ac_fb", "M4_linked", "M5_risk_aware"]
+        has_benchmark = (out / "benchmark" / "metrics.json").exists()
+        if has_benchmark:
+            report["benchmark"] = check_benchmark(out, errors, warnings)
+        elif "M0_benchmark" in modes:
+            errors.append("benchmark: metrics.json missing for M0_benchmark")
+        arm_names = [m for m in modes if m != "M0_benchmark"]
+        reports = [check_arm(out, name, errors, warnings) for name in arm_names]
+        report["arms"] = {name: m for name, m in zip(arm_names, reports)
                           if m is not None}
+        expected_rows = len(arm_names) + (1 if has_benchmark else 0)
         status = _read_csv(out / "constraint_status.csv")
-        _check(len(status) == 4, "summary",
-               "constraint_status.csv has %d rows (expected 4)" % len(status), errors)
+        _check(len(status) == expected_rows, "summary",
+               "constraint_status.csv has %d rows (expected %d: %s)"
+               % (len(status), expected_rows, ", ".join(modes)), errors)
         summary = _read_csv(out / "summary.csv")
-        _check(len(summary) >= 4, "summary", "summary.csv has too few rows", errors)
+        _check(len(summary) >= expected_rows, "summary",
+               "summary.csv has %d rows (expected >= %d)"
+               % (len(summary), expected_rows), errors)
+        summary_modes = {row.get("mode") or row.get("arm") for row in summary}
+        for mode in modes:
+            _check(mode in summary_modes, "summary",
+                   "summary.csv has no row for %s" % mode, errors)
+        # ------------------------------------------- runtime_metrics coverage
+        runtime_path = out / "runtime_metrics.json"
+        if runtime_path.exists():
+            try:
+                runtime = json.loads(runtime_path.read_text(encoding="utf-8"))
+            except Exception as exc:  # pragma: no cover
+                runtime = None
+                errors.append("runtime_metrics.json unreadable (%s)" % exc)
+            if isinstance(runtime, dict):
+                covered = {row.get("mode") for row in runtime.get("table", [])}
+                for mode in modes:
+                    _check(mode in covered, "runtime_metrics",
+                           "runtime_metrics.json has no row for %s" % mode, errors)
+                for key in ("milp_time_s", "day_ahead_time_s", "intraday_time_s",
+                            "ac_feedback_rounds", "fallback_count"):
+                    _check(any(row.get(key) is not None
+                               for row in runtime.get("table", [])),
+                           "runtime_metrics", "no mode reports %s" % key, errors)
     report["passed"] = not errors
     (out / "acceptance_checks.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -276,7 +352,7 @@ def verify(out_dir):
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     if not args:
-        args = ["results/v70_lcc_v4/base_v2"]
+        args = ["results/paper_final/m1_smoke"]
     all_ok = True
     for path in args:
         report = verify(path)

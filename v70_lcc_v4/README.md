@@ -1,14 +1,40 @@
-# v70_lcc_v4 — 电–算–碳协同联动模型（IEEE 14 节点机制复建，修订版）
+# v70_lcc_v4 — 电–算–碳协同联动模型（IEEE 14 节点机制复建，论文版）
 
-本目录是 `v70_lcc` 的独立修订版本（包版本 `v70_lcc_v4`），对应 2026-12-07 验收任务。
-与 `v70_lcc` 的主要差异：
+本目录是 `v70_lcc` 的独立修订版本（包版本 `v70_lcc_v4`）。与 `v70_lcc` 的主要差异：
 
-1. **固定负荷基准改为满足最终 AC 约束**：保留“数据中心负荷不可调、任务在原站点到达–截止窗内摊平、不迁移、不调度储能”的固定策略；使用与完整联动相同的风光输入、电网安全限值、最终 AC 严格校核与回退规则。回退只允许电网侧动作（发电机电压设定值、支路降额重调度、可再生削减），**不削减算力负荷**；若仍无可行解，记录受限节点/支路、负载率和求解状态到 `benchmark/infeasible_slots.csv`。
-2. **统一成本/任务/储能口径**：基准成本 = 发电 + 服务器 + 储能(0) + 迁移(0)；基准不调度储能，SOC 保持初值 0.5；任务完成量按固定策略实际服务量计（不再一律记 100%）。完整联动等方案的成本口径不变。
-3. **最终执行结果校核**：每个方案按最终执行出力（含 AC 回退后的机组、电压调整、储能动作；外购电=0）重新计算排放；新增 `constraint_status.csv`，逐方案记录 AC 可行性、碳预算是否超额、SLA 是否达成。
-4. **回退后的任务执行**：应急回退削减的批任务电量现在会真实减少当时执行量；若期限内可行则在后续时隙补回，否则到期未完成（压力算例中削减量没有在回退后补回，最终未完成 1.082 MWh）。不再出现“回退削减但任务仍记为完成”的口径不一致；新增逐时 `batch_exec_mwh / batch_deficit_mwh / batch_shed_mwh / batch_plan_da_mwh`，并按任务/时隙输出 `task_schedule.csv`、`da_task_schedule.csv`、`task_rebound_audit.csv`，用于区分提前调度与回退后补做。
-5. **版本与验收脚本**：`v70_lcc_v4` 包、`results/v70_lcc_v4` 结果根目录、`run_all.ps1`、报告和 manifest 统一版本号；新增 `acceptance.py`（逐项校核结果文件）与 `analysis.py`（逐时弃电/任务未完成/线路越限/负荷回补）。
-6. **交付版本确认**：旧 `v70_lcc` 的 `base_run6`、`stress_run6`（归档）、`stress_run7` 仅作为历史证据保留；v2 交付以 `results/v70_lcc_v4/base_v2` 与 `results/v70_lcc_v4/stress_v2` 为准。旧交付说明中 `stress_run6` 与 `stress_run7` 混用的问题已在新版交付说明中修正。
+0. **M0–M5 论文对照协议**（2026-12 论文重构新增）：`config.MODE_SPECS` 是六组模式的唯一事实来源，`runner.py` 不再硬编码方案行为：
+   - `M0_benchmark`：纯成本最小、固定任务、不调度储能、严格 AC 校核（固定负荷基准）；
+   - `M1_fixed_task`：与主模型同目标函数、同储能调度、固定任务、开 AC 反馈；
+   - `M2_no_carbon`：开算力时空迁移，关动态节点碳信号与碳约束，开 AC 反馈；
+   - `M3_no_ac_fb`：开迁移与碳信号，关 AC 灵敏度反馈（仅保留执行期安全回退）；
+   - `M4_linked`：完整确定性联动（迁移 + 动态碳信号 + AC 反馈）；
+   - `M5_risk_aware`：M4 + `dro_reserve.py` 的 WGAN-guided risk-aware reserve（**不是** full two-stage Wasserstein DRO，统一命名 `risk_aware`）。
+   旧方案名（`benchmark`/`linked`/`no_line_feedback`/`no_carbon_budget`/`fixed_task_same_objective`）自动映射到 M0–M5，旧脚本仍可运行。
+
+1. **碳机制显式化**：新增 `carbon_mechanism`（顶层，同时保留 `carbon.mechanism` 镜像）与 `carbon_scope`：
+   - `price_driven`（默认）：`lambda_c ×` 碳排放在**目标函数中事前定价**，默认 `lambda_c = 150 CNY/t`（对标 Liu et al. 2026）；`carbon_scope` 决定作用域：
+     - `system_plus_dc`（默认）：全网发电排放按 `lambda_c` 计价，同时保留 CEF 节点碳强度对 DC 负荷碳责任的计价与引导；
+     - `dc_only`：仅对 DC 消费侧节点碳责任计价（Milestone 1 旧口径，保留用于对比）。
+   - `exogenous_cap`：以 `carbon.exogenous_cap_reduction` 相对 **M0 基准排放** 施加硬上限 `(1-r)×E_M0`，日前/日内按剩余预算滚动扣减，碳价为 0。
+   - 删除“无预算方案排放 ×97%”的事后标定。
+
+2. **主实验剥离电–算–热支线**：`heat.enabled=false`（`configs/base.json` 强制），热回收/吸收式制冷代码保留在 `model.py`，仅由 `run_heat_case.py` 等附录脚本显式开启（站点级 `heat.enabled` 优先于全局开关）。
+
+3. **运行耗时与收敛统计**：每次运行输出 `runtime_metrics.json`（根目录 + 每个方案目录），含 MILP 耗时、Gurobi 耗时、日前/日内耗时、AC 反馈轮次、求解次数、求解器状态分布、回退次数；`acceptance.py` 会校核该文件覆盖全部模式。
+
+4. **AC 反馈与回退的零容差对齐**：规划期 AC 灵敏度反馈使用与最终交付相同的零容差判据（`ac_feedback.violation_tolerance=0.0`、`max_iterations=10`）；执行期统一安全回退按“电池/蓄冰充电 → 批任务（可延后）→ 交互负荷 → 可再生削减”的顺序最小化削减量。若严格校核仍不可行，如实标记 `failure_fallback_slots` 并计入 `ac_final_insecure_slots`，**绝不以清零数据中心负荷的方式伪造通过**。
+
+5. **固定负荷基准改为满足最终 AC 约束**：保留“数据中心负荷不可调、任务在原站点到达–截止窗内摊平、不迁移、不调度储能”的固定策略；使用与完整联动相同的风光输入、电网安全限值、最终 AC 严格校核与回退规则。回退只允许电网侧动作（发电机电压设定值、支路降额重调度、可再生削减），**不削减算力负荷**；若仍无可行解，记录受限节点/支路、负载率和求解状态到 `benchmark/infeasible_slots.csv`。
+
+6. **统一成本/任务/储能口径**：基准成本 = 发电 + 服务器 + 储能(0) + 迁移(0)；基准不调度储能，SOC 保持初值 0.5；任务完成量按固定策略实际服务量计（不再一律记 100%）。完整联动等方案的成本口径不变。
+
+7. **最终执行结果校核**：每个方案按最终执行出力（含 AC 回退后的机组、电压调整、储能动作；外购电=0）重新计算排放；`constraint_status.csv` 逐方案记录 AC 可行性、碳机制状态、SLA 是否达成。
+
+8. **回退后的任务执行**：应急回退削减的批任务电量会真实减少当时执行量；若期限内可行则在后续时隙补回，否则到期未完成。`batch_executed_mwh` 按任务计划封顶，迁移数据搬运的额外 IT 能耗单列 `migration_overhead_mwh`，避免“执行量超过计划量”的口径不一致。
+
+9. **版本与验收脚本**：`v70_lcc_v4` 包、`results/paper_final` 新实验结果目录、`run_all.ps1`、报告和 manifest 统一版本号；`acceptance.py` 逐项校核结果文件，`analysis.py` 做逐时弃电/任务未完成/线路越限/负荷回补分析。
+
+10. **交付版本确认**：旧 `v70_lcc` 的 `base_run6`、`stress_run6`（归档）、`stress_run7` 仅作为历史证据保留；`results/v70_lcc_v2/` 为冻结的历史基线，新论文实验一律写入 `results/paper_final/`，不覆盖也不混用旧结果。
 
 ## 1. 环境与依赖
 
@@ -23,65 +49,66 @@
 cd "R:\支撑绿电消纳的电-算-碳协同联动机制"
 $py = "D:\Anaconda\python.exe"
 
-# 单元测试（21 项）
-& $py -m unittest discover -s v70_lcc_v4/tests -v
+# 单元测试（24 项原有 + 18 项 M0–M5/碳机制/碳价作用域新增 = 42 项）
+& $py -m pytest v70_lcc_v4/tests -q
 
-# 主算例：固定负荷基准 + linked + no_line_feedback + no_carbon_budget
+# 主算例：M0–M5 六模式（M0 写入 benchmark/，M1–M5 写入同名目录）
 & $py -m v70_lcc_v4.runner --config v70_lcc_v4\configs\base.json `
-    --out results\v70_lcc_v4\base_v2 --run-id base_v2
+    --out results\paper_final\m1_smoke --run-id m1_smoke
+
+# 只跑指定模式（旧方案名会自动映射）
+& $py -m v70_lcc_v4.runner --config v70_lcc_v4\configs\base.json `
+    --modes M0_benchmark,M4_linked,M5_risk_aware `
+    --out results\paper_final\smoke_subset --run-id smoke_subset
 
 # 受限线路压力算例
 & $py -m v70_lcc_v4.runner --config v70_lcc_v4\configs\stress.json --stress `
-    --out results\v70_lcc_v4\stress_v2 --run-id stress_v2
+    --out results\paper_final\stress_smoke --run-id stress_smoke
 
 # 验收校核（写 acceptance_checks.json，失败返回非 0）
-& $py -m v70_lcc_v4.acceptance results\v70_lcc_v4\base_v2 results\v70_lcc_v4\stress_v2
-
-# 逐时权衡/负荷回补分析（写 tradeoff_hourly.csv / tradeoff_analysis.md）
-& $py -m v70_lcc_v4.analysis results\v70_lcc_v4\base_v2 results\v70_lcc_v4\stress_v2
-
-# 或一键执行以上全部
-.\run_all.ps1
+& $py -m v70_lcc_v4.acceptance results\paper_final\m1_smoke
 ```
 
 ## 3. 文件与职责
 
 | 文件 | 职责 |
 |---|---|
-| `config.py` | 默认配置、`PACKAGE_VERSION="v70_lcc_v4"`、参数来源登记；`RESULTS_ROOT=results/v70_lcc_v4` |
+| `config.py` | 默认配置、`PACKAGE_VERSION="v70_lcc_v4"`、`MODE_SPECS`（M0–M5 唯一事实来源）、碳机制、参数来源登记 |
 | `network14.py` | MATPOWER case14 网架、Newton–Raphson AC 潮流、与 PYPOWER 的校核 |
 | `carbon.py` | 碳排放流、节点碳强度、绿电归属、负荷碳责任 |
-| `scenario.py` | 负荷/风光/任务/站点/储能/冰蓄冷场景生成（种子固定） |
-| `model.py` | 日前服务器容量 MILP、日内滚动 MILP、常规成本最小 OPF、碳预算与 AC 松弛约束 |
+| `scenario.py` | 负荷/风光/任务/站点/储能/冰蓄冷场景生成（种子固定）；全局 `heat.enabled` 开关 |
+| `model.py` | 日前服务器容量 MILP、日内滚动 MILP、常规成本最小 OPF、`lambda_c × 节点碳强度` 事前碳价项、碳上限与 AC 松弛约束；热回收代码保留 |
 | `ac_feedback.py` | AC 校核、越限灵敏度、反馈上界、统一安全回退 |
-| `runner.py` | 唯一运行入口；固定负荷 AC 安全基准、日内滚动、回退、指标、报告与清单 |
+| `runner.py` | 唯一运行入口；M0–M5 编排、日内滚动、零容差回退、`runtime_metrics.json`、报告与清单 |
+| `dro_reserve.py` | M5 的 WGAN-guided risk-aware reserve（每日能量分位数降额）；明确不是 full two-stage Wasserstein DRO |
 | `report.py` | 自动 `report.md`：基准、主结果、约束状态、两组消融、机制明细、复现边界 |
-| `acceptance.py` | 验收校核：按持久化逐时/逐任务表重算弃电、排放、成本、AC、碳预算、SLA |
+| `acceptance.py` | 验收校核：按持久化逐时/逐任务表重算弃电、排放、成本、AC、碳机制、SLA、`runtime_metrics.json` 覆盖 |
 | `analysis.py` | 逐时弃电/任务未完成/线路越限/后续负荷回补分析；按任务 ID 与时隙比较日前计划与实际执行，区分“提前调度”和“回退后补做” |
 | `rebuild_report.py` | 从已有结果目录重建 `report.md`（不重新求解） |
-| `tests/` | 21 个单元测试（AC 潮流、CEF、场景、MILP、反馈/回退、固定负荷 AC 安全基准） |
-| `configs/base.json`、`configs/stress.json` | 主算例与压力算例配置 |
+| `tests/` | 42 个单元测试（AC 潮流、CEF、场景、MILP、反馈/回退、固定负荷 AC 安全基准、M0–M5/碳机制/碳价作用域） |
+| `configs/base.json`、`configs/stress.json` | 主算例与压力算例配置（均强制 `heat.enabled=false`、`carbon.mechanism=price_driven`） |
 
 ## 4. 模型要点
 
-- **日前**：MILP 联合优化服务器容量整数变量、批任务站点/时段分配、可迁移任务、带宽、电池/蓄冰、风光消纳与碳预算；节点碳信号迭代更新。
-- **日内**：滚动时隙重优化剩余任务与储能，接收 AC 校核反馈（站点负荷上限、支路降额因子、新能源上限），预算按剩余量滚动扣减。
+- **日前**：MILP 联合优化服务器容量整数变量、批任务站点/时段分配、可迁移任务、带宽、电池/蓄冰、风光消纳与碳机制（`price_driven` 的 `lambda_c ×` 节点碳强度碳价项，或 `exogenous_cap` 的硬上限）；节点碳信号迭代更新。
+- **日内**：滚动时隙重优化剩余任务与储能，接收 AC 校核反馈（站点负荷上限、支路降额因子、新能源上限），碳机制按剩余预算/碳价滚动施加。
 - **AC 反馈**：AC 潮流校核 → 越限支路/母线灵敏度 → 线性规划给出负荷/新能源调整量 → 回送 MILP；最多 4 轮。
-- **统一回退**：反馈不收敛时按固定顺序使用电压设定值、电池/蓄冰、批任务、交互负荷、可再生削减、成本最小 OPF 重调度；最终再做零容差 AC 调整；批任务被削减的电量会延后执行（期限内）或到期未完成。
-- **固定负荷基准**：任务在原站点按窗口摊平、不迁移、不调度储能；只允许电网侧安全回退；最终 AC 严格可行（若不可行则记录受限元件与状态）。
+- **统一回退**：执行期以**零容差严格 AC 判据**触发回退，按固定顺序使用电压设定值、电池/蓄冰、批任务、交互负荷、可再生削减、成本最小 OPF 重调度；最终再做零容差 AC 调整；批任务被削减的电量会延后执行（期限内）或到期未完成。
+- **固定负荷基准（M0）**：任务在原站点按窗口摊平、不迁移、不调度储能；只允许电网侧安全回退；最终 AC 严格可行（若不可行则记录受限元件与状态）。
 
 ## 5. 输出文件
 
-`results/v70_lcc_v4/<run_id>/` 下：
+`results/paper_final/<run_id>/` 下：
 
-- `manifest.json`：包版本、run_id、命令、种子、Gurobi 版本、运行时间、输出清单
+- `manifest.json`：包版本、run_id、模式列表、碳机制、`heat.enabled`、命令、种子、Gurobi 版本、运行时间、输出清单
 - `config_used.json`、`scenario_metadata.json`、`parameter_registry.csv`
 - `validation_checks.json`：AC 潮流 vs PYPOWER、CEF 守恒
-- `benchmark/`：`metrics.json`、`slots.csv`、`dispatch.csv`、`ac_checks.csv`、`tasks.csv`、`infeasible_slots.csv`
-- `linked/`、`no_carbon_budget/`、`no_line_feedback/`：`metrics.json`、`da_plan.json`、`slots.csv`、`dispatch.csv`、`tasks.csv`、`ac_checks.csv`、`nodal_ci.csv`、`iterations.csv`、`task_schedule.csv`（实际任务执行）、`da_task_schedule.csv`（日前任务计划）
+- `runtime_metrics.json`：全模式 MILP 耗时、Gurobi 耗时、日前/日内耗时、AC 反馈轮次、求解次数、求解器状态分布、回退次数
+- `benchmark/`（M0）：`metrics.json`、`runtime_metrics.json`、`slots.csv`、`dispatch.csv`、`ac_checks.csv`、`tasks.csv`、`infeasible_slots.csv`
+- `M1_fixed_task/`、`M2_no_carbon/`、`M3_no_ac_fb/`、`M4_linked/`、`M5_risk_aware/`：`metrics.json`、`runtime_metrics.json`、`scenario_metadata.json`、`da_plan.json`、`slots.csv`、`dispatch.csv`、`tasks.csv`、`ac_checks.csv`、`nodal_ci.csv`、`iterations.csv`、`task_schedule.csv`（实际任务执行）、`da_task_schedule.csv`（日前任务计划）
 - `summary.csv`、`constraint_status.csv`、`comparison_line_feedback.csv`、`comparison_carbon_budget.csv`
 - `logs/run.log`（编排/逐时隙/回退/AC 校核）与 `logs/gurobi.log`（求解器原始日志）
-- `report.md`、`acceptance_checks.json`（验收后）、`tradeoff_hourly.csv`、`task_rebound_audit.csv`、`tradeoff_analysis.md`（分析后）
+- `report.md`、`acceptance_checks.json`（验收后）、`tradeoff_hourly.csv`、`tradeoff_analysis.md`（分析后）
 
 ## 6. 绿电匹配率与碳责任口径
 

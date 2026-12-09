@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Joint electricity-computing-carbon optimisation model (Gurobi MILP).
 
 The model combines, in one optimisation problem:
@@ -49,6 +49,8 @@ class SolveInputs:
     soc_terminal: dict = None                  # (site, "battery"/"ice") -> end-of-horizon SOC
     carbon_budget_remaining: float = None      # tCO2, None = no budget
     carbon_signal: np.ndarray = None           # (n_sites, T) tCO2/MWh signal
+    carbon_price_cny_per_t: float = 0.0        # lambda_c, ex-ante price on the signal
+    carbon_scope: str = "dc_only"              # system_plus_dc | dc_only
     site_load_upper: dict = None               # (site, slot) -> MW
     ren_upper: dict = None                     # (ren_index, slot) -> MW
     branch_limit_factor: np.ndarray = None     # (nbranch, T) multiplier, default 1
@@ -67,6 +69,7 @@ class SolveResult:
     status: str
     objective: float = 0.0
     runtime: float = 0.0
+    gurobi_runtime: float = 0.0
     feasible: bool = False
     pg: np.ndarray = None
     ren: np.ndarray = None
@@ -491,11 +494,32 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
                 storage_cost_expr += c_i * dt * (ice_ch[s, t] + ice_dis[s, t])
     nodal_expr = gp.quicksum(float(carbon_signal[s, t]) * site_net[s, t] * dt
                              for s in range(nsites) for t in range(T))
+    # Ex-ante carbon price (price_driven mechanism).  The scope decides whether
+    # lambda_c prices the whole-system generation emissions, the data-centre
+    # consumption-side nodal carbon, or both:
+    #   system_plus_dc : lambda_c * (system emissions + DC nodal carbon); the
+    #                    system term closes the "intra-network carbon leakage"
+    #                    of migration, the DC term keeps the CEF nodal guidance;
+    #   dc_only        : legacy lambda_c * DC nodal carbon only.
+    carbon_price = float(inp.carbon_price_cny_per_t or 0.0)
+    carbon_scope = str(inp.carbon_scope or "dc_only").strip().lower()
+    if carbon_scope == "system_plus_dc":
+        carbon_system_cost_cny = carbon_price * emissions_expr
+        carbon_dc_cost_cny = carbon_price * nodal_expr
+        carbon_price_cny_expr = carbon_system_cost_cny + carbon_dc_cost_cny
+    elif carbon_scope == "dc_only":
+        carbon_system_cost_cny = gp.LinExpr()
+        carbon_dc_cost_cny = carbon_price * nodal_expr
+        carbon_price_cny_expr = carbon_dc_cost_cny
+    else:
+        raise ValueError("unknown carbon scope %r (expected system_plus_dc|dc_only)"
+                         % (inp.carbon_scope,))
     ac_slack_expr = gp.quicksum(ac_slack) if ac_slack else gp.LinExpr()
     drop_mwh_expr = gp.quicksum(task_drop_vars.values()) if task_drop_vars else gp.LinExpr()
     objective = (float(objw["w_curtail"]) * curtail_expr
                  + float(objw["w_cost"]) * (gen_cost_expr + server_cost_expr
-                                            + storage_cost_expr + mig_cost_expr)
+                                            + storage_cost_expr + mig_cost_expr
+                                            + carbon_price_cny_expr)
                  + float(objw["w_emissions"]) * emissions_expr
                  + float(objw["w_nodal"]) * nodal_expr
                  + PENALTY_CARBON_PER_T * carbon_slack
@@ -505,7 +529,8 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
     m.update()
     m.optimize()
 
-    res = SolveResult(status="", runtime=time.time() - t_start)
+    res = SolveResult(status="", runtime=time.time() - t_start,
+                      gurobi_runtime=float(m.Runtime))
     if m.SolCount == 0:
         res.status = ("INFEASIBLE" if m.Status == GRB.INFEASIBLE
                       else "NO_SOLUTION_%d" % m.Status)
@@ -579,6 +604,11 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
         "drop_mwh": float(drop_mwh_expr.getValue()),
         "emissions_t": float(emissions_expr.getValue()),
         "nodal_signal_t": float(nodal_expr.getValue()),
+        "carbon_price_cny_per_t": carbon_price,
+        "carbon_scope": carbon_scope,
+        "carbon_price_cost_cny": float(carbon_price_cny_expr.getValue()),
+        "carbon_price_system_cost_cny": float(carbon_system_cost_cny.getValue()),
+        "carbon_price_dc_cost_cny": float(carbon_dc_cost_cny.getValue()),
         "carbon_slack_t": float(carbon_slack.X),
         "ac_slack_mw": res.ac_slack_mw,
         "objective": float(m.ObjVal),

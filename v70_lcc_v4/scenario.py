@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Scenario construction for the v70 integrated electricity-computing-carbon model.
 
 A scenario is a fully deterministic, seeded set of exogenous inputs:
@@ -15,6 +15,7 @@ identical inputs.
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
 import numpy as np
 
@@ -155,7 +156,17 @@ def build_scenario(cfg: dict, name: str = "base", seed: int = None) -> Scenario:
                                     available_mw=actual, forecast_mw=fc))
 
     # --------------------------------------------------------- interactive load
-    sites_cfg = cfg["sites"]
+    # Global heat switch: main experiments set ``heat.enabled = false`` so that the
+    # electricity-computing-carbon protocol is single-energy-carrier.  A per-site
+    # ``heat.enabled`` value written by the appendix scripts always wins, so the
+    # heat-recovery code in ``model.py`` stays reachable without being deleted.
+    global_heat = cfg.get("heat", {}).get("enabled")
+    sites_cfg = copy.deepcopy(cfg["sites"])
+    for site in sites_cfg:
+        heat = dict(site.get("heat") or {})
+        if "enabled" not in heat:
+            heat["enabled"] = bool(global_heat) if global_heat is not None else True
+        site["heat"] = heat
     int_shape = _norm_profile(np.asarray(cfg["workload"]["interactive_shape"])[:T])
     interactive = np.zeros((len(sites_cfg), T))
     for s, site in enumerate(sites_cfg):
@@ -213,6 +224,8 @@ def build_scenario(cfg: dict, name: str = "base", seed: int = None) -> Scenario:
         "total_batch_mwh": float(sum(task.energy_mwh for task in tasks)),
         "n_tasks": len(tasks),
         "n_sites": len(sites_cfg),
+        "heat_enabled": [bool(site["heat"].get("enabled", True)) for site in sites_cfg],
+        "heat_global_switch": None if global_heat is None else bool(global_heat),
     }
     return Scenario(name=name, cfg=cfg, net=net, slots=T, dt=dt,
                     base_load_mw=base, base_load_forecast_mw=forecast,

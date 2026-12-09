@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """AC power-flow audit and line-feedback generation for the v70 LCC model.
 
 Workflow
@@ -42,18 +42,21 @@ def _prepare_loads(scenario: Scenario, slot: int, site_net_mw, ren_mw):
 
 
 def ac_audit(cfg: dict, scenario: Scenario, slot: int, pg, ren_mw, site_net_mw,
-             vset=None):
+             vset=None, violation_tol=None):
     """Solve one AC power flow and return security metrics.
 
     ``vset`` optionally overrides the generator voltage set-points (used as a
     grid-side emergency lever when a voltage violation is not caused by load).
+    ``violation_tol`` optionally overrides the feedback tolerance; the execution
+    fallback passes 0.0 so that it targets the strict final acceptance criterion.
     """
     net = scenario.net
     pd, qd = _prepare_loads(scenario, slot, site_net_mw, ren_mw)
     res = net.ac_power_flow(np.asarray(pg, float), pd=pd, qd=qd, vset=vset,
                             tol=float(cfg["ac_feedback"]["pf_tol"]),
                             max_iter=int(cfg["ac_feedback"]["pf_max_iter"]))
-    tol = float(cfg["ac_feedback"]["violation_tolerance"])
+    tol = (float(cfg["ac_feedback"]["violation_tolerance"]) if violation_tol is None
+           else float(violation_tol))
     loading = res["branch_loading"]
     branch_over = loading - 1.0
     v_lo = net.vmin - res["vm"]
@@ -92,9 +95,10 @@ def ac_audit(cfg: dict, scenario: Scenario, slot: int, pg, ren_mw, site_net_mw,
 
 
 def ac_sensitivities(cfg: dict, scenario: Scenario, slot: int, pg, ren_mw,
-                     site_net_mw):
+                     site_net_mw, violation_tol=None):
     """Numerical sensitivities of branch loading / bus voltage to site load."""
-    base = ac_audit(cfg, scenario, slot, pg, ren_mw, site_net_mw)
+    base = ac_audit(cfg, scenario, slot, pg, ren_mw, site_net_mw,
+                    violation_tol=violation_tol)
     net = scenario.net
     nsites = scenario.n_sites
     delta_p = float(cfg["ac_feedback"]["sensitivity_perturbation"])
@@ -124,7 +128,7 @@ def ac_sensitivities(cfg: dict, scenario: Scenario, slot: int, pg, ren_mw,
 
 def required_reductions(cfg: dict, scenario: Scenario, slot: int, pg, ren_mw,
                         site_net_mw, load_weight: float = 1.0,
-                        ren_weight: float = 20.0):
+                        ren_weight: float = 20.0, violation_tol=None):
     """Find minimum site-load reductions (and renewable curtailment) to clear AC violations.
 
     Returns dict with ``load_reduction`` (n_sites,), ``new_upper``
@@ -140,7 +144,8 @@ def required_reductions(cfg: dict, scenario: Scenario, slot: int, pg, ren_mw,
     margin_v = float(cfg["ac_feedback"]["voltage_margin"])
     site_net_mw = np.asarray(site_net_mw, float)
     ren_mw = np.asarray(ren_mw, float)
-    sens = ac_sensitivities(cfg, scenario, slot, pg, ren_mw, site_net_mw)
+    sens = ac_sensitivities(cfg, scenario, slot, pg, ren_mw, site_net_mw,
+                            violation_tol=violation_tol)
     audit = sens["base"]
     dload = sens["dload"]
     dload_ren = sens["dload_ren"]
@@ -155,7 +160,10 @@ def required_reductions(cfg: dict, scenario: Scenario, slot: int, pg, ren_mw,
     rows = []
     rhs = []
     for l in audit["branches_bad"]:
-        over = float(audit["loading"][l]) - 1.0 - margin_l
+        # target loading = 1.0 - margin_l, so the required reduction is
+        # loading - (1.0 - margin_l); the margin sign matters: a marginal
+        # overload of 0.2% still needs a small positive reduction.
+        over = float(audit["loading"][l]) - 1.0 + margin_l
         if over <= 0:
             continue
         coeff = np.zeros(n_var)
@@ -253,6 +261,15 @@ def feedback_from_audits(cfg: dict, scenario: Scenario, audits, dispatch_by_slot
             "derated": derated, "rows": rows}
 
 
+def strict_secure(cfg: dict, scenario: Scenario, audit) -> bool:
+    """Zero-tolerance AC acceptance (the final per-slot delivered criterion)."""
+    net = scenario.net
+    return bool(audit["converged"]
+                and float(audit["max_loading"]) <= 1.0 + 1e-9
+                and float(audit["min_vm"]) >= float(net.vmin.min()) - 1e-9
+                and float(audit["max_vm"]) <= float(net.vmax.max()) + 1e-9)
+
+
 def security_fallback(cfg: dict, scenario: Scenario, slot: int, pg, ren_mw,
                       site_net_mw, batt_ch=None, ice_ch=None,
                       batch_energy_by_task=None, interactive_mw=None,
@@ -280,26 +297,26 @@ def security_fallback(cfg: dict, scenario: Scenario, slot: int, pg, ren_mw,
     shed_ren = np.zeros(len(ren))
     steps = 0
     vset_cap = None
-    audit = ac_audit(cfg, scenario, slot, pg, ren, site_net)
+    audit = ac_audit(cfg, scenario, slot, pg, ren, site_net, violation_tol=0.0)
     # grid-side emergency first: adjust generator voltage set-points (this also
     # relieves reactive-power-driven branch loading) before shedding any load
-    if audit["has_violation"]:
+    if not strict_secure(cfg, scenario, audit):
         for cap in (1.02, 1.01, 1.00, 0.99, 0.98, 1.04, 1.05):
             vset_try = (np.minimum(net.vset, cap) if cap <= 1.03
                         else np.maximum(net.vset, cap))
-            audit_try = ac_audit(cfg, scenario, slot, pg, ren, site_net, vset=vset_try)
-            if (audit_try["converged"] and audit_try["max_loading"] <= 1.0 + 1e-9
-                    and audit_try["min_vm"] >= float(net.vmin.min()) - 1e-9
-                    and audit_try["max_vm"] <= float(net.vmax.max()) + 1e-9):
+            audit_try = ac_audit(cfg, scenario, slot, pg, ren, site_net,
+                                 vset=vset_try, violation_tol=0.0)
+            if strict_secure(cfg, scenario, audit_try):
                 audit = audit_try
                 vset_cap = cap
                 break
-    while (not audit["converged"] or audit["has_violation"]) and steps < max_steps:
+    while (not strict_secure(cfg, scenario, audit)) and steps < max_steps:
         if vset_cap is not None:
             break
         steps += 1
         red = required_reductions(cfg, scenario, slot, audit["pg"], ren, site_net,
-                                   load_weight=10.0, ren_weight=1.0)
+                                   load_weight=1.0, ren_weight=10.0,
+                                   violation_tol=0.0)
         ren_cut = np.asarray(red.get("ren_reduction", np.zeros(len(ren))), float)
         if ren_cut.sum() > 1e-9:
             ren_cut = np.minimum(ren_cut, ren)
@@ -312,7 +329,8 @@ def security_fallback(cfg: dict, scenario: Scenario, slot: int, pg, ren_mw,
                 cut = np.maximum(ren * 0.10, 0.0)
                 ren -= cut
                 shed_ren += cut
-                audit = ac_audit(cfg, scenario, slot, audit["pg"], ren, site_net)
+                audit = ac_audit(cfg, scenario, slot, audit["pg"], ren, site_net,
+                                 violation_tol=0.0)
                 continue
             break
         for s in range(scenario.n_sites):
@@ -352,7 +370,8 @@ def security_fallback(cfg: dict, scenario: Scenario, slot: int, pg, ren_mw,
                 shed_interactive[s] += cut
                 need[s] -= cut
         site_net = np.maximum(site_net, 0.0)
-        audit = ac_audit(cfg, scenario, slot, audit["pg"], ren, site_net)
+        audit = ac_audit(cfg, scenario, slot, audit["pg"], ren, site_net,
+                         violation_tol=0.0)
     record = {
         "slot": int(slot),
         "steps": int(steps),

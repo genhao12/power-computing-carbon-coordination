@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Markdown report builder for the v70 LCC study."""
 from __future__ import annotations
 
@@ -48,14 +48,43 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
     out = Path(output_dir)
     validation = results.get("validation", {})
     benchmark = results.get("benchmark")
+
+    def _primary():
+        """Return (name, arm) of the primary linked arm, mode-name agnostic."""
+        for name in ("M4_linked", "linked", "full_linkage"):
+            arm = arms.get(name)
+            if arm and not arm.get("failed"):
+                return name, arm
+        for name, arm in arms.items():
+            if not arm.get("failed"):
+                return name, arm
+        return None, None
+
+    primary_name, primary_arm = _primary()
+
+    def _cmp_arms(rows, left_default, right_default):
+        if rows:
+            keys = [k for k in rows[0] if k not in ("metric", "delta", "relative_delta")]
+            if len(keys) == 2:
+                return keys[0], keys[1]
+        return left_default, right_default
+
+    line_left, line_right = _cmp_arms(line_cmp, "M4_linked", "M3_no_ac_fb")
+    carbon_left, carbon_right = _cmp_arms(carbon_cmp, "M4_linked", "M2_no_carbon")
+    carbon_cfg = cfg.get("carbon", {})
+    mechanism = str(cfg.get("carbon_mechanism")
+                    or carbon_cfg.get("mechanism", "price_driven"))
+    carbon_scope = str(cfg.get("carbon_scope")
+                       or carbon_cfg.get("scope", "system_plus_dc"))
+    case_label = str((cfg.get("network", {}) or {}).get("case_label", "IEEE 14 节点"))
     lines = []
-    lines.append("# 电–算–碳协同联动 IEEE 14 节点机制复建：运行报告\n")
-    lines.append("> 本报告由 `python -m v70_lcc.runner` 自动生成。模型按照 Liu et al. "
+    lines.append("# 电–算–碳协同联动 %s 机制复建：运行报告\n" % case_label)
+    lines.append("> 本报告由 `python -m v70_lcc_v4.runner` 自动生成。模型按照 Liu et al. "
                  "(2026, *Renewable Energy* 256:124626) 的公开机制骨架（IEEE 14 节点、"
                  "动态碳强度、交互/批处理负载、电储能与冰蓄冷、跨区负荷迁移）与 "
                  "Song et al. (2026, *Applied Energy* 426:128602) 的确定性双时间尺度"
-                 "架构（日前服务器容量 + 日内滚动调度）重建；交流潮流与安全性校核、"
-                 "系统碳排预算为任务书要求的扩展。**Liu 原文闭源、Song 无参数表，所有"
+                 "架构（日前服务器容量 + 日内滚动调度）重建；碳定价/外生碳上限、"
+                 "AC 闭环反馈与安全性校核为任务书要求的扩展。**Liu 原文闭源、Song 无参数表，所有"
                  "替代输入均在 `parameter_registry.csv` 中以 `[SUBSTITUTE]` 标注，"
                  "本报告数值不可与原文数字直接对标。**\n")
     lines.append("## 1. 运行信息\n")
@@ -73,7 +102,7 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
         {"item": "case", "value": cfg.get("case_name")},
         {"item": "seed", "value": cfg.get("seed")},
         {"item": "slots / dt", "value": "%d / %.2f h" % (cfg["time"]["slots"], cfg["time"]["dt_hours"])},
-        {"item": "modes", "value": ", ".join(a for a in arms)},
+        {"item": "modes", "value": ", ".join(["M0_benchmark"] + list(arms))},
         {"item": "python", "value": results.get("meta", {}).get("python", "").split("\n")[0]},
         {"item": "started", "value": meta.get("started")},
         {"item": "outputs", "value": str(out)},
@@ -105,7 +134,7 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
                  % cef.get("conservation_rel_error", float("nan")))
     if benchmark:
         bm = benchmark["metrics"]
-        lines.append("**固定负荷基准（本次 v2 修正版）**：保留“数据中心负荷不可调、任务在到达–"
+        lines.append("**M0 固定负荷基准（成本最小 + 严格 AC）**：保留“数据中心负荷不可调、任务在到达–"
                      "截止窗内按原站点摊平、不迁移、不调度储能”的固定策略，但使用与完整联动**相同**"
                      "的风光输入、电网安全限值、最终 AC 校核和回退规则；回退仅使用电网侧能力"
                      "（发电机电压设定值、支路降额重调度、可再生削减），不削减算力负荷。"
@@ -127,15 +156,15 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
         lines.append("> 文献参照（不可对标）：Liu et al. 摘要报告 IDC 运行成本下降 19.778%、"
                      "弃可再生率 5.996%→1.210%、碳排责任 40.896→11.448 tCO2、风光互补指标 "
                      "0.449→0.465。原文参数未公开，本项目只对机制与优化方向负责。\n")
-        if "linked" in arms and not arms["linked"].get("failed"):
-            lm = arms["linked"]["metrics"]
-            lines.append("> **成本口径警示（重要）**：基准与联动方案已统一任务完成量、储能初末状态"
+        if primary_arm is not None:
+            lm = primary_arm["metrics"]
+            lines.append("> **成本口径警示（重要）**：M0 基准与联动方案已统一任务完成量、储能初末状态"
                          "（基准不调度储能，SOC 保持 0.5）和成本口径（发电+服务器+储能+迁移），"
                          "并均通过最终 AC 严格校核。但基准仍是“纯成本最小 + 固定算力负荷 + 不迁移 + "
-                         "不调度储能”，联动是“弃电首要 + 碳预算 + 节点碳信号 + 算力/储能灵活”。"
+                         "不调度储能”，联动是“弃电首要 + 碳定价/碳约束 + 节点碳信号 + 算力/储能灵活”。"
                          "因此成本差应解释为目标优先级和灵活性差异：基准服务算力 %.1f MWh、"
                          "联动 %.1f MWh，基准成本低而弃电/排放高；同目标口径的因果对照看 "
-                         "linked / no_carbon_budget / no_line_feedback 三列。\n"
+                         "M1_fixed_task / M2_no_carbon / M3_no_ac_fb 三列。\n"
                          % (bm.get("dc_energy_mwh", 0.0), lm.get("dc_energy_mwh", 0.0)))
 
     # --------------------------------------------------------- main results
@@ -144,7 +173,7 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
     if benchmark:
         bm = benchmark["metrics"]
         rows.append({
-            "arm": "benchmark（固定负荷+AC 安全）",
+            "arm": "M0_benchmark（固定负荷+AC 安全）",
             "curtail_mwh": bm["curtailment_mwh"],
             "curtail_pct": 100 * bm["curtailment_rate"],
             "emissions_t": bm["emissions_t"],
@@ -186,8 +215,8 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
                          "DC 绿电匹配 %", "总成本 CNY", "批任务完成 %", "SLA 罚金 CNY",
                          "回退次数", "候选 AC 越限时隙", "最终 AC 越限时隙",
                          "严格校核未通过"]))
-    if benchmark and "linked" in arms and not arms["linked"].get("failed"):
-        m = arms["linked"]["metrics"]
+    if benchmark and primary_arm is not None:
+        m = primary_arm["metrics"]
         bm = benchmark["metrics"]
         base = float(bm["total_cost_cny"])
 
@@ -222,12 +251,12 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
                         float(bm.get("total_cost_incl_sla_cny", base))))
 
     # ------------------------------------------ final constraint status table
-    lines.append("\n### 3.1 最终执行结果的约束状态（AC / 碳预算 / SLA）\n")
+    lines.append("\n### 3.1 最终执行结果的约束状态（AC / 碳机制 / SLA）\n")
     status_rows = []
     if benchmark:
         bm = benchmark["metrics"]
         status_rows.append({
-            "arm": "benchmark_fixed_load_secure",
+            "arm": "M0_benchmark",
             "ac": "pass" if bm.get("ac_feasible") else "fail",
             "ac_bad": bm.get("ac_final_insecure_slots"),
             "max_loading": bm.get("ac_max_loading_after"),
@@ -261,25 +290,38 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
     lines.append(_table(status_rows,
                         ["arm", "ac", "ac_bad", "max_loading", "carbon", "cap", "emission",
                          "overrun", "completion", "sla", "fallbacks"],
-                        ["方案", "AC 最终", "AC 未过时隙", "最大负载率", "碳预算",
-                         "预算 t", "执行排放 t", "超预算 t", "任务完成 %", "SLA", "回退次数"]))
+                        ["方案", "AC 最终", "AC 未过时隙", "最大负载率", "碳机制",
+                         "上限 t", "执行排放 t", "超上限 t", "任务完成 %", "SLA", "回退次数"]))
+    if mechanism == "price_driven":
+        carbon_note = ("碳机制为 `price_driven`，`scope=%s`：`lambda_c = %.2f CNY/t` "
+                       "在**目标函数中事前定价**%s，不存在系统碳排硬上限，也不再用"
+                       "“无预算方案排放 ×97%%”的事后标定。碳预算状态列记为 "
+                       "not_applicable 表示该机制没有硬上限。\n"
+                       % (carbon_scope, float(carbon_cfg.get("carbon_price_cny_per_t", 150.0)),
+                          "（全网发电排放 + DC 节点碳责任）"
+                          if carbon_scope == "system_plus_dc" else "（仅 DC 节点碳责任）"))
+    elif mechanism == "exogenous_cap":
+        carbon_note = ("碳机制为 `exogenous_cap`：系统碳排硬上限 = (1 − %.4f) × M0 基准执行排放，"
+                       "减排比例是外生给定输入（`carbon.exogenous_cap_reduction`），"
+                       "日前与日内按剩余预算滚动扣减，碳价为 0。\n"
+                       % float(carbon_cfg.get("exogenous_cap_reduction", 0.03)))
+    else:
+        carbon_note = "碳机制：%s。\n" % mechanism
     lines.append("\n> 口径：排放按**最终执行出力**（含 AC 回退后的机组与电压调整、"
                  "外购电=0）重新计算；SLA 达成 = 全部任务按期完成且期末无未完成电量；"
-                 "碳预算由同场景“无碳预算”方案的实际执行排放按 3% 减排比例**离线标定**"
-                 "（属于事后对照，不是日前已知参数），日内按剩余预算滚动扣减；"
-                 "无碳预算方案的碳预算状态记为 not_applicable。\n")
+                 + carbon_note)
 
     # ------------------------------------------------------------- ablations
     for row in line_cmp:
         if row.get("metric") in ("ac_max_loading_after",):
-            for key in ("linked", "no_line_feedback", "delta"):
+            for key in (line_left, line_right, "delta"):
                 if row.get(key) is not None:
                     row[key] = "%.4f" % float(row[key])
     lines.append("## 4. 有无线路反馈对照（相同输入、相同最终 AC 校核与回退规则）\n")
-    lines.append(_table(line_cmp, ["metric", "linked", "no_line_feedback", "delta"],
-                        ["指标", "启用线路反馈", "关闭线路反馈", "差值"]))
+    lines.append(_table(line_cmp, ["metric", line_left, line_right, "delta"],
+                        ["指标", "%s（启用线路反馈）" % line_left,
+                         "%s（关闭线路反馈）" % line_right, "差值"]))
     if line_cmp:
-        by = {r["metric"]: r for r in line_cmp}
         lines.append("\n解读：关闭线路反馈后，日内调度不再接收 AC 校核返回的受限线路/可调负荷"
                      "约束，最终校核出现越限时只能依赖统一的应急回退（削减可调负荷、回退批任务）。"
                      "启用反馈时通过节点负荷上限、受限支路降额与重调度提前消除越限。"
@@ -288,23 +330,24 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
 
     for row in carbon_cmp:
         if row.get("metric") in ("ac_max_loading_after",):
-            for key in ("linked", "no_carbon_budget", "delta"):
+            for key in (carbon_left, carbon_right, "delta"):
                 if row.get(key) is not None:
                     row[key] = "%.4f" % float(row[key])
-    lines.append("## 5. 有无系统碳排预算对照\n")
-    lines.append(_table(carbon_cmp, ["metric", "linked", "no_carbon_budget", "delta"],
-                        ["指标", "含碳预算", "解除碳预算", "差值"]))
+    lines.append("## 5. 有无碳机制对照\n")
+    lines.append(_table(carbon_cmp, ["metric", carbon_left, carbon_right, "delta"],
+                        ["指标", "%s（含碳机制）" % carbon_left,
+                         "%s（关闭碳机制）" % carbon_right, "差值"]))
     cap = None
-    for name in ("linked", "no_line_feedback"):
-        arm = arms.get(name)
+    for name in (primary_name, "M3_no_ac_fb", "linked", "no_line_feedback"):
+        arm = arms.get(name) if name else None
         if arm and not arm.get("failed") and arm["metrics"].get("carbon_cap_t") is not None:
             cap = arm["metrics"]["carbon_cap_t"]
             break
     if cap is not None:
-        lines.append("\n系统碳排预算 `cap = %.2f tCO2`，由“无碳预算”方案的实际排放按 "
-                     "%.1f%% 减排比例标定（`carbon.budget_reduction`），"
-                     "并在日前与日内剩余预算中滚动施加。\n" % (
-                         cap, 100 * cfg["carbon"]["budget_reduction"]))
+        lines.append("\n系统碳排硬上限 `cap = %.2f tCO2`，由外生减排比例 %.1f%% 相对 M0 基准"
+                     "排放施加（`carbon.exogenous_cap_reduction`），并在日前与日内剩余预算中"
+                     "滚动施加。\n" % (
+                         cap, 100 * float(carbon_cfg.get("exogenous_cap_reduction", 0.03))))
     overruns = []
     for name, arm in arms.items():
         if arm.get("failed"):
@@ -317,8 +360,8 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
         lines.append("\n> **预算超限记录**：" + "；".join(
             "%s 实际排放超出预算 %.1f tCO2（回退 %d 次，应急可再生削减改变了实际发电结构）"
             % (name, over, fb) for name, over, fb in overruns) + "。")
-    lines.append("> 说明：解除预算时仍保留节点碳强度信号、弃电目标、线路反馈与全部运行约束；"
-                 "两者唯一差异是系统排放上限。这样可把排放差归因于碳预算本身。\n")
+    lines.append("> 说明：关闭碳机制时仍保留弃电目标、线路反馈与全部运行约束；"
+                 "这样可把排放/成本差归因于碳机制本身。\n")
 
     # --------------------------------------------------- mechanism details
     lines.append("## 6. 机制明细\n")
@@ -350,7 +393,7 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
                          m.get("sla_penalty_cny", 0.0)))
     lines.append("\n### 6.2 逐时绿电匹配与碳责任\n")
     import csv
-    slots_csv = out / "linked" / "slots.csv"
+    slots_csv = out / (primary_name or "M4_linked") / "slots.csv"
     green_rows = []
     if slots_csv.exists():
         with open(slots_csv, "r", encoding="utf-8-sig") as handle:
@@ -394,17 +437,17 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
 
     lines.append("## 8. 文件与复现\n")
     lines.append("```text\n")
-    lines.append("v70_lcc/                    模型代码（network14, carbon, scenario, model, ac_feedback, runner, report）\n")
-    lines.append("v70_lcc/configs/            可复跑配置（base.json / stress.json）\n")
-    lines.append("results/v70_lcc/<run>/      本次运行输出（summary, slots, tasks, dispatch, ac_checks, iterations, report, manifest）\n")
+    lines.append("v70_lcc_v4/                    模型代码（network14, carbon, scenario, model, ac_feedback, runner, report）\n")
+    lines.append("v70_lcc_v4/configs/            可复跑配置（base.json / stress.json）\n")
+    lines.append("results/paper_final/<run>/    本次运行输出（summary, runtime_metrics, slots, tasks, dispatch, ac_checks, iterations, report, manifest）\n")
     lines.append("```\n")
     lines.append("```bash\n")
-    lines.append("# 主算例（基准 + 完整联动 + 两组消融）\n")
-    lines.append("python -m v70_lcc.runner --config v70_lcc/configs/v70_lcc/base.json --out results/v70_lcc/base\n")
+    lines.append("# 主算例（M0–M5 六模式消融）\n")
+    lines.append("python -m v70_lcc_v4.runner --config v70_lcc_v4/configs/base.json --out results/paper_final/m1_smoke --run-id m1_smoke\n")
     lines.append("# 受限线路压力算例\n")
-    lines.append("python -m v70_lcc.runner --config v70_lcc/configs/v70_lcc/stress.json --stress --out results/v70_lcc/stress\n")
+    lines.append("python -m v70_lcc_v4.runner --config v70_lcc_v4/configs/stress.json --stress --out results/paper_final/stress --run-id stress\n")
     lines.append("# 单元测试\n")
-    lines.append("python -m unittest discover -s v70_lcc/tests -v\n")
+    lines.append("python -m pytest v70_lcc_v4/tests -q\n")
     lines.append("```\n")
     lines.append("求解器日志：`logs/run.log`（Python 编排、迭代、AC 校核）与各阶段 Gurobi 返回状态；"
                  "每次运行的求解状态、目标值、约束规模均可从 `*.json` / `iterations.csv` 追溯。\n")

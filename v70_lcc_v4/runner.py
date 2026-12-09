@@ -3,20 +3,22 @@
 
 One command runs the whole study:
 
-    python -m v70_lcc.runner --config v70_lcc/configs/v70_lcc/base.json --out results/v70_lcc/base
+    python -m v70_lcc_v4.runner --config v70_lcc_v4/configs/base.json \
+        --out results/paper_final/exp1/main
 
 Stages
 ------
 0. validation      : AC power flow vs. MATPOWER reference, carbon-flow conservation
-1. benchmark       : Liu-style IEEE 14-bus checkpoint (OPF + carbon emission flow
-                     with a conventional, non-flexible data-centre load)
+1. M0_benchmark    : pure cost-minimising fixed-load benchmark (no migration, no
+                     storage dispatch) under the same strict final AC check
 2. day-ahead       : integer server-count capacity plan + first-pass schedule
-3. intraday        : receding-horizon joint re-scheduling with dynamic nodal
-                     carbon-intensity feedback, carbon budget and (for the
-                     feedback arm) AC line-feedback constraints
-4. ablations       : paired arms with the same seeds and final AC audit rule:
-                     "linked", "no_line_feedback", "no_carbon_budget"
-5. reporting       : CSV tables, solver/iteration logs, manifest and markdown report
+3. intraday        : receding-horizon joint re-scheduling with the dynamic nodal
+                     carbon-intensity signal, the configured carbon mechanism
+                     (price_driven or exogenous_cap) and AC line feedback
+4. M1–M5 arms      : fixed-task, no-carbon, no-AC-feedback, linked and
+                     risk-aware modes with the same seeds and final AC audit rule
+5. reporting       : CSV tables, solver/iteration logs, runtime_metrics.json,
+                     manifest and markdown report
 """
 from __future__ import annotations
 
@@ -33,7 +35,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .config import (default_config, load_config, merge_config, parameter_registry,
+from .config import (MODE_SEQUENCE, MODE_SPECS, ROOT, default_config, load_config,
+                     merge_config, mode_specs, normalize_mode, parameter_registry,
                      RESULTS_ROOT)
 from .scenario import BatchTask, build_scenario
 from .model import SolveInputs, solve_horizon, solve_conventional_dispatch
@@ -103,6 +106,172 @@ def _site_bus_indices(scenario):
 
 def _emission_factors(cfg):
     return np.asarray(cfg["generation"]["emission_factor_t_per_mwh"], dtype=float)
+
+
+# --------------------------------------------------------------------------- #
+# runtime / convergence instrumentation and carbon-mechanism resolution
+# --------------------------------------------------------------------------- #
+class SolveMeter:
+    """Accumulate MILP wall/Gurobi time and solver statuses for one stage."""
+
+    def __init__(self, stage=""):
+        self.stage = stage
+        self.calls = 0
+        self.wall_s = 0.0
+        self.gurobi_s = 0.0
+        self.status_counts = {}
+
+    def add(self, result):
+        self.calls += 1
+        self.wall_s += float(getattr(result, "runtime", 0.0) or 0.0)
+        self.gurobi_s += float(getattr(result, "gurobi_runtime", 0.0) or 0.0)
+        status = str(getattr(result, "status", "") or "UNKNOWN")
+        self.status_counts[status] = self.status_counts.get(status, 0) + 1
+        return result
+
+    def add_conv(self, result):
+        """Record one conventional cost-min OPF solve (dict result)."""
+        if result is None:
+            self.calls += 1
+            self.status_counts["INFEASIBLE"] = self.status_counts.get("INFEASIBLE", 0) + 1
+            return result
+        self.calls += 1
+        runtime = float(result.get("runtime_s", 0.0) or 0.0)
+        self.wall_s += runtime
+        self.gurobi_s += runtime
+        status = str(result.get("status", "") or "UNKNOWN")
+        self.status_counts[status] = self.status_counts.get(status, 0) + 1
+        return result
+
+    def as_dict(self):
+        return {
+            "stage": self.stage,
+            "calls": int(self.calls),
+            "wall_s": float(self.wall_s),
+            "gurobi_s": float(self.gurobi_s),
+            "status_counts": dict(self.status_counts),
+        }
+
+
+def _merge_status_counts(*mappings):
+    merged = {}
+    for mapping in mappings:
+        for key, value in (mapping or {}).items():
+            merged[key] = merged.get(key, 0) + int(value)
+    return merged
+
+
+def resolve_carbon_plan(cfg, m0_emissions_t=None, use_carbon=True):
+    """Resolve the carbon mechanism applied to one arm.
+
+    ``price_driven``  : lambda_c prices emissions ex ante.  ``carbon_scope``
+                        selects ``system_plus_dc`` (whole-system generation
+                        emissions + DC consumption-side nodal carbon; default) or
+                        ``dc_only`` (legacy DC-only pricing).  There is NO system
+                        carbon cap and no ex-post "97% of the no-budget arm"
+                        calibration.
+    ``exogenous_cap`` : hard cap = (1 - reduction) x M0 benchmark emissions, with
+                        the reduction ratio given exogenously in the config.
+    """
+    carbon_cfg = cfg.get("carbon", {}) or {}
+    mechanism = str(cfg.get("carbon_mechanism")
+                    or carbon_cfg.get("mechanism", "price_driven")).strip().lower()
+    scope = str(cfg.get("carbon_scope")
+                or carbon_cfg.get("scope", "system_plus_dc")).strip().lower()
+    if scope not in ("system_plus_dc", "dc_only"):
+        raise ValueError("unknown carbon_scope=%r (expected system_plus_dc|dc_only)"
+                         % scope)
+    plan = {
+        "mechanism": mechanism,
+        "scope": scope,
+        "carbon_price_cny_per_t": 0.0,
+        "cap_t": None,
+        "cap_reduction_vs_m0": None,
+        "m0_reference_emissions_t": (None if m0_emissions_t is None
+                                     else float(m0_emissions_t)),
+        "cap_source": "",
+    }
+    if not use_carbon:
+        plan["mechanism"] = "none"
+        plan["cap_source"] = ("no dynamic nodal carbon signal and no carbon "
+                              "constraint in this mode")
+        return plan
+    if mechanism == "price_driven":
+        plan["carbon_price_cny_per_t"] = float(
+            carbon_cfg.get("carbon_price_cny_per_t", 150.0))
+        plan["cap_source"] = (
+            "price_driven(%s): lambda_c=%.2f CNY/t priced ex ante in the objective; "
+            "no system cap and no ex-post calibration"
+            % (scope, plan["carbon_price_cny_per_t"]))
+        return plan
+    if mechanism == "exogenous_cap":
+        reduction = float(carbon_cfg.get("exogenous_cap_reduction",
+                                         carbon_cfg.get("budget_reduction", 0.03)))
+        if m0_emissions_t is None:
+            raise ValueError("carbon.mechanism=exogenous_cap requires the M0 benchmark "
+                             "emissions as the exogenous reference")
+        m0 = float(m0_emissions_t)
+        if m0 <= 0.0:
+            raise ValueError("M0 benchmark emissions must be positive for exogenous_cap")
+        plan["cap_t"] = (1.0 - reduction) * m0
+        plan["cap_reduction_vs_m0"] = reduction
+        plan["cap_source"] = (
+            "exogenous_cap: (1 - %.4f) x M0 benchmark emissions (%.3f tCO2) = "
+            "%.3f tCO2; no ex-post calibration"
+            % (reduction, m0, plan["cap_t"]))
+        return plan
+    raise ValueError("unknown carbon.mechanism=%r (expected price_driven|exogenous_cap)"
+                     % mechanism)
+
+
+def apply_risk_aware_reserve(cfg, scenario):
+    """Tighten the renewable input with the WGAN-guided risk-aware reserve (M5).
+
+    The reserve is the one-sided layer implemented in ``dro_reserve.py``: the
+    day-ahead renewable forecast is derated by the WGAN alpha-quantile
+    daily-energy factor ``Q_alpha(E)/E_mean``, while the intraday rolling stage
+    executes against the realised availability (``risk_aware.apply_to`` can be
+    set to ``both`` to derate the realised profile as well).  It is deliberately
+    named ``risk_aware`` — it is NOT a full two-stage Wasserstein DRO, and
+    nothing here should be reported as such.
+    """
+    from .dro_reserve import apply_energy_reserve, energy_tightness, load_profiles
+
+    ra_cfg = cfg.get("risk_aware", {}) or {}
+    rel = str(ra_cfg.get("profiles_path", "data_processed/wgan_scenarios_v4.npz"))
+    path = Path(rel)
+    if not path.is_absolute():
+        path = ROOT / rel
+    if not path.exists():
+        raise FileNotFoundError(
+            "M5_risk_aware needs the WGAN scenario file %s; it is missing, so the "
+            "risk-aware reserve cannot be applied honestly" % path)
+    source = str(ra_cfg.get("profile_source", "empirical")).strip().lower()
+    profiles = load_profiles(str(path), empirical=(source != "wgan"))
+    alpha = float(ra_cfg.get("reserve_alpha", 0.10))
+    epsilon = float(ra_cfg.get("reserve_epsilon", 0.0))
+    apply_to = str(ra_cfg.get("apply_to", "forecast")).strip().lower()
+    forecast_only = (apply_to != "both")
+    factors = energy_tightness(profiles, alpha=alpha, epsilon=epsilon)
+    tightened = apply_energy_reserve(scenario, profiles, alpha=alpha, epsilon=epsilon,
+                                     forecast_only=forecast_only)
+    tightened.metadata["risk_aware"] = {
+        "label": str(ra_cfg.get("label", "WGAN-guided risk-aware reserve")),
+        "alpha": alpha,
+        "epsilon": epsilon,
+        "profile_source": source,
+        "profiles_path": str(path),
+        "apply_to": "forecast" if forecast_only else "both",
+        "method": ("renewable forecast x Q_alpha(daily pu energy)/mean(daily pu "
+                   "energy) from the WGAN ensemble"),
+        "energy_tightness_factors": factors,
+        "note": "one-sided reserve layer; not a full two-stage Wasserstein DRO",
+    }
+    LOGGER.info("risk_aware reserve applied | alpha=%.3f epsilon=%.3f source=%s "
+                "apply_to=%s | energy tightness %s", alpha, epsilon, source,
+                ("forecast" if forecast_only else "both"),
+                {key: round(float(value), 3) for key, value in factors.items()})
+    return tightened
 
 
 def cef_for_slot(cfg, scenario, slot, pg, ren_mw, site_net_mw, audit=None):
@@ -404,7 +573,7 @@ def fixed_load_profile(cfg, scenario):
     }
 
 
-def secure_fixed_load_slot(cfg, scenario, slot, site_net_mw, log_file=None):
+def secure_fixed_load_slot(cfg, scenario, slot, site_net_mw, log_file=None, meter=None):
     """Solve the fixed-load benchmark slot under the same final AC rule as the
     flexible arms, using only **grid-side** corrective actions.
 
@@ -414,7 +583,8 @@ def secure_fixed_load_slot(cfg, scenario, slot, site_net_mw, log_file=None):
       3. renewable curtailment (grid-side) with re-dispatch.
     Returns a dict with final executed generation ``pg``, renewable ``ren``,
     the base (pre-action) AC audit, final audit, actions and infeasibility
-    details.
+    details.  ``meter`` optionally records the OPF solve time for
+    ``runtime_metrics.json``.
     """
     net = scenario.net
     avail = np.asarray([float(r.available_mw[slot]) for r in scenario.renewables])
@@ -437,6 +607,8 @@ def secure_fixed_load_slot(cfg, scenario, slot, site_net_mw, log_file=None):
 
     conv = solve_conventional_dispatch(cfg, scenario, slot, site_net_mw,
                                        log_file=log_file)
+    if meter is not None:
+        meter.add_conv(conv)
     if conv is None:
         return {"feasible": False, "status": "CONVENTIONAL_OPF_INFEASIBLE",
                 "audit": None, "base_audit": None,
@@ -468,6 +640,8 @@ def secure_fixed_load_slot(cfg, scenario, slot, site_net_mw, log_file=None):
             ratings[l] *= 0.93
         conv2 = solve_conventional_dispatch(cfg, scenario, slot, site_net_mw,
                                             log_file=log_file, branch_ratings=ratings)
+        if meter is not None:
+            meter.add_conv(conv2)
         if conv2 is None:
             break
         redispatch_used = True
@@ -493,6 +667,8 @@ def secure_fixed_load_slot(cfg, scenario, slot, site_net_mw, log_file=None):
         conv3 = solve_conventional_dispatch(cfg, scenario, slot, site_net_mw,
                                             log_file=log_file, branch_ratings=ratings,
                                             ren_upper=ren_cap)
+        if meter is not None:
+            meter.add_conv(conv3)
         if conv3 is None:
             break
         redispatch_used = True
@@ -523,10 +699,12 @@ def benchmark_task_rows(cfg, scenario, profile):
     return profile["task_rows"]
 
 
-def run_benchmark(cfg, scenario):
-    """Stage 1: fixed-compute-load benchmark with the same final AC acceptance
-    rule, renewable input and grid limits as the flexible arms."""
+def run_benchmark(cfg, scenario, mode_name="M0_benchmark"):
+    """Stage 1 (M0): fixed-compute-load benchmark with the same final AC
+    acceptance rule, renewable input and grid limits as the flexible arms."""
     LOGGER.info("Stage 1/4: AC-secure fixed-load benchmark (OPF + CEF + grid-side fallback)")
+    t_bench = time.time()
+    meter = SolveMeter(mode_name)
     net = scenario.net
     T, dt = scenario.slots, scenario.dt
     nsites = scenario.n_sites
@@ -558,7 +736,7 @@ def run_benchmark(cfg, scenario):
     max_vm_after = 0.0
     for t in range(T):
         sol = secure_fixed_load_slot(cfg, scenario, t, site_net[:, t],
-                                     log_file=cfg.get("_gurobi_log"))
+                                     log_file=cfg.get("_gurobi_log"), meter=meter)
         audit = sol["audit"]
         pg_final = (audit["pg"] if audit is not None and audit["converged"]
                     else (sol["pg"] if sol["pg"] is not None else np.zeros(net.ngen)))
@@ -673,7 +851,8 @@ def run_benchmark(cfg, scenario):
     completion = served_batch / planned_batch if planned_batch > 1e-9 else 1.0
     sla_penalty = (planned_batch - served_batch) * float(cfg["workload"]["drop_penalty_cny_per_mwh"])
     metrics = {
-        "arm": "benchmark_fixed_load_secure",
+        "arm": mode_name,
+        "mode": mode_name,
         "package_version": cfg.get("package_version", ""),
         "policy": "fixed compute load (no migration, no storage dispatch, no load shedding)",
         "curtailment_mwh": total_curtail,
@@ -722,10 +901,39 @@ def run_benchmark(cfg, scenario):
         "sla_status": ("met" if served_batch >= planned_batch - 1e-6 else "unmet"),
         "carbon_cap_t": None,
         "carbon_cap_status": "not_applicable",
-        "carbon_cap_source": "fixed-load benchmark has no system carbon budget",
+        "carbon_cap_source": ("M0 reference: fixed-load cost-min benchmark without a "
+                              "carbon mechanism"),
+        "carbon_mechanism": "none",
+        "carbon_price_cny_per_t": 0.0,
+        "carbon_price_cost_cny": 0.0,
+        "heat_enabled": bool(cfg.get("heat", {}).get("enabled", True)),
+        "storage_dispatch": False,
+        "migration": False,
+        "line_feedback": False,
+        "risk_aware": False,
         "carbon_budget_overrun_t": 0.0,
         "carbon_tolerance_t": 0.0,
         "ac_feasible": bool(after_viol == 0),
+    }
+    runtime = {
+        "arm": mode_name,
+        "mode": mode_name,
+        "runtime_s": time.time() - t_bench,
+        "day_ahead_time_s": 0.0,
+        "intraday_time_s": 0.0,
+        "milp_time_s": float(meter.wall_s),
+        "gurobi_time_s": float(meter.gurobi_s),
+        "da_milp_time_s": 0.0,
+        "id_milp_time_s": 0.0,
+        "milp_solves": int(meter.calls),
+        "da_solves": 0,
+        "id_solves": int(meter.calls),
+        "ac_feedback_rounds": 0,
+        "ac_feedback_rounds_max": 0,
+        "ac_audit_rounds": 0,
+        "fallback_count": int(fallback_slots),
+        "infeasible_solves": int(meter.status_counts.get("INFEASIBLE", 0)),
+        "solver_status_counts": dict(meter.status_counts),
     }
     return {
         "metrics": metrics,
@@ -737,6 +945,7 @@ def run_benchmark(cfg, scenario):
         "site_net": site_net,
         "servers": servers,
         "profile": profile,
+        "runtime": runtime,
     }
 
 
@@ -792,13 +1001,36 @@ def fixed_task_scenario(cfg, scenario):
 
 
 def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
-            carbon_budget=True, verbose=False, fixed_tasks=False):
-    """Run one day-ahead + intraday arm and return full records."""
+            carbon_budget=True, verbose=False, fixed_tasks=False,
+            carbon_signal=True, carbon_price_cny_per_t=0.0,
+            carbon_scope=None, risk_reserve=False, mode_name=None,
+            carbon_meta=None, flags=None):
+    """Run one day-ahead + intraday arm and return full records.
+
+    The M0–M5 protocol is expressed through the keyword switches:
+    ``fixed_tasks`` (pin the site/slot plan), ``line_feedback`` (AC sensitivity
+    feedback), ``carbon_signal`` (dynamic nodal carbon intensity in the
+    objective), ``carbon_price_cny_per_t`` (ex-ante lambda_c price, price_driven
+    mechanism), ``carbon_cap`` (exogenous hard cap) and ``risk_reserve``
+    (WGAN-guided risk-aware reserve on the renewable input).
+    """
+    mode_name = mode_name or arm_name
+    flags = dict(flags or {})
+    flags.setdefault("fixed_tasks", bool(fixed_tasks))
+    flags.setdefault("line_feedback", bool(line_feedback))
+    flags.setdefault("carbon_signal", bool(carbon_signal))
+    flags.setdefault("risk_aware", bool(risk_reserve))
+    flags.setdefault("storage_dispatch", True)
+    flags.setdefault("migration", not bool(fixed_tasks))
     LOGGER.info("=" * 78)
-    LOGGER.info("ARM %s | carbon_budget=%s cap=%s | line_feedback=%s",
-                arm_name, carbon_budget, None if carbon_cap is None else round(carbon_cap, 1),
-                line_feedback)
+    LOGGER.info("ARM %s | carbon_signal=%s carbon_price=%.2f cap=%s | "
+                "line_feedback=%s | fixed_tasks=%s | risk_aware=%s",
+                arm_name, carbon_signal, float(carbon_price_cny_per_t or 0.0),
+                None if carbon_cap is None else round(carbon_cap, 1),
+                line_feedback, fixed_tasks, risk_reserve)
     t0 = time.time()
+    if risk_reserve:
+        scenario = apply_risk_aware_reserve(cfg, scenario)
     if fixed_tasks:
         scenario = fixed_task_scenario(cfg, scenario)
     net = scenario.net
@@ -810,24 +1042,42 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
     mip_gap = float(solver_cfg.get("mip_gap", 1e-4))
     ef = cfg["generation"]["emission_factor_t_per_mwh"]
     site_buses = _site_bus_indices(scenario)
+    carbon_price = float(carbon_price_cny_per_t or 0.0)
+    carbon_scope = str(carbon_scope
+                       or (carbon_meta or {}).get("scope")
+                       or cfg.get("carbon_scope")
+                       or cfg.get("carbon", {}).get("scope", "system_plus_dc")).strip().lower()
+    da_meter = SolveMeter("day_ahead")
+    id_meter = SolveMeter("intraday")
 
     # ------------------------------------------------------------- day-ahead
+    t_da = time.time()
     loss_fc = 0.03 * scenario.base_load_forecast_mw.sum(axis=1)
     signal = np.zeros((nsites, T))
     da_result = None
     da_cef_rows = []
-    for da_iter in range(3):
+    n_da_iter = 3 if carbon_signal else 1
+    for da_iter in range(n_da_iter):
         inp = SolveInputs(mode="da", horizon=list(range(T)),
                           task_remaining={t.task_id: t.energy_mwh for t in scenario.tasks},
                           task_earliest={t.task_id: t.arrival for t in scenario.tasks},
                           carbon_budget_remaining=carbon_cap if carbon_budget else None,
-                          carbon_signal=signal, use_forecast=True,
+                          carbon_signal=signal,
+                          carbon_price_cny_per_t=carbon_price,
+                          carbon_scope=carbon_scope,
+                          use_forecast=True,
                           loss_allowance_mw=loss_fc,
                           log_file=cfg.get("_gurobi_log"), time_limit=da_tl,
                           mip_gap=mip_gap, output_flag=1 if verbose else 0)
-        da_result = solve_horizon(cfg, scenario, inp, verbose=verbose)
+        da_result = da_meter.add(solve_horizon(cfg, scenario, inp, verbose=verbose))
         if not da_result.feasible:
             LOGGER.error("DA infeasible for arm %s (iteration %d)", arm_name, da_iter + 1)
+            break
+        if not carbon_signal:
+            LOGGER.info("DA iteration 1: %s obj=%.3f curtail=%.1f MWh emissions=%.1f t "
+                        "(dynamic carbon signal disabled)", da_result.status,
+                        da_result.objective, da_result.curtail_mwh.sum(),
+                        da_result.emissions_t.sum())
             break
         # update dynamic carbon intensity from the DA dispatch (forecast flows)
         new_signal = np.zeros((nsites, T))
@@ -835,7 +1085,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
             info = cef_for_slot(cfg, scenario, t, da_result.pg[:, t],
                                 da_result.ren[:, t], da_result.site_net_mw[:, t])
             new_signal[:, t] = info["dc_ci"]
-            if da_iter == 2:
+            if da_iter == n_da_iter - 1:
                 da_cef_rows.append({"slot": t, **{("ci_site_%d" % (s + 1)): float(info["dc_ci"][s])
                                                    for s in range(nsites)}})
         delta = float(np.max(np.abs(new_signal - signal)))
@@ -846,8 +1096,20 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
                     da_result.emissions_t.sum(), delta)
         if delta < 1e-4:
             break
+    da_wall = time.time() - t_da
     if da_result is None or not da_result.feasible:
-        return {"name": arm_name, "failed": True, "reason": "day-ahead infeasible"}
+        return {"name": arm_name, "mode": mode_name, "failed": True,
+                "reason": "day-ahead infeasible",
+                "runtime": {"arm": arm_name, "mode": mode_name,
+                            "runtime_s": time.time() - t0,
+                            "day_ahead_time_s": da_wall, "intraday_time_s": 0.0,
+                            "milp_time_s": da_meter.wall_s,
+                            "gurobi_time_s": da_meter.gurobi_s,
+                            "da_solves": da_meter.calls, "id_solves": 0,
+                            "milp_solves": da_meter.calls,
+                            "ac_feedback_rounds": 0, "fallback_count": 0,
+                            "solver_status_counts": dict(da_meter.status_counts),
+                            "failed": True}}
     capacity = da_result.server_count                       # (n_sites, T)
     # estimate AC losses for the DA plan (used as loss allowance in the ID model)
     loss_arr = np.zeros(T)
@@ -857,6 +1119,10 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
         loss_arr[t] = max(audit["total_loss_mw"], 0.0) if audit["converged"] else 0.03 * scenario.base_load_mw[t].sum()
 
     # --------------------------------------------------------------- intraday
+    t_id = time.time()
+    feedback_rounds = 0
+    audit_rounds = 0
+    feedback_rounds_max = 0
     task_state = new_task_state(scenario)
     soc = {}   # (site, "battery"/"ice") fraction
     soc_terminal = {}
@@ -921,12 +1187,14 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
                 soc_init=soc, soc_terminal=soc_terminal,
                 carbon_budget_remaining=budget_remaining,
                 carbon_signal=signal_h, site_load_upper=site_upper,
+                carbon_price_cny_per_t=carbon_price,
+                carbon_scope=carbon_scope,
                 ren_upper=ren_upper, branch_limit_factor=branch_factor,
                 loss_allowance_mw=loss_h, prev_pg=pg_prev,
                 use_forecast=False, time_limit=id_tl, mip_gap=mip_gap,
                 output_flag=1 if verbose else 0)
             inp.log_file = cfg.get("_gurobi_log")
-            res = solve_horizon(cfg, scenario, inp, verbose=verbose)
+            res = id_meter.add(solve_horizon(cfg, scenario, inp, verbose=verbose))
             relaxations = []
             if not res.feasible:
                 # staged relaxation: ramp boundary -> AC feedback bounds -> carbon budget
@@ -942,7 +1210,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
                     else:
                         inp.allow_task_drop = True
                     relaxations.append(relax)
-                    res = solve_horizon(cfg, scenario, inp, verbose=verbose)
+                    res = id_meter.add(solve_horizon(cfg, scenario, inp, verbose=verbose))
                     if res.feasible:
                         LOGGER.warning("slot %d iteration %d: ID infeasible, recovered by "
                                        "relaxing %s", t, it + 1, relax)
@@ -1008,6 +1276,9 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
             if it >= int(cfg["ac_feedback"]["max_iterations"]):
                 accepted = res
                 break
+        feedback_rounds += max(int(iterations) - 1, 0)
+        audit_rounds += int(iterations)
+        feedback_rounds_max = max(feedback_rounds_max, max(int(iterations) - 1, 0))
         failure_fallback = False
         if accepted is None:
             LOGGER.error("slot %d: no accepted schedule; using DA plan (failure fallback)", t)
@@ -1052,7 +1323,11 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
         fallback = None
         grid_redispatch = False
         emergency_zero = None
-        if (not audit_before["converged"]) or audit_before["has_violation"]:
+        # Execution-period safety fallback is triggered by the *strict* final AC
+        # criterion (zero tolerance), not by the 0.5% feedback tolerance: a
+        # marginal overload that the feedback loop tolerates must still be
+        # cleared before the slot is delivered.
+        if not _strict_secure(cfg, scenario, audit_before):
             fb = security_fallback(
                 cfg, scenario, t, audit_before["pg"], ren_exec, site_net,
                 batt_ch=batt_ch, ice_ch=ice_ch,
@@ -1074,8 +1349,8 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
             audit_exec = fb["final_audit"]
             pg_exec = audit_exec["pg"]
             # final grid-side re-dispatch: iteratively derate violated branches and
-            # solve a cost-min OPF until the AC audit passes (or give up)
-            if (not audit_exec["converged"]) or audit_exec["has_violation"]:
+            # solve a cost-min OPF until the strict AC audit passes (or give up)
+            if not _strict_secure(cfg, scenario, audit_exec):
                 ratings = np.ones(net.nbranch)
                 best = None
                 for attempt in range(8):
@@ -1086,7 +1361,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
                         break
                     audit2 = ac_audit(cfg, scenario, t, conv["pg"], ren_exec, site_net)
                     best = (conv, audit2)
-                    if audit2["converged"] and not audit2["has_violation"]:
+                    if _strict_secure(cfg, scenario, audit2):
                         pg_exec = audit2["pg"]
                         audit_exec = audit2
                         grid_redispatch = True
@@ -1098,19 +1373,18 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
                 if (not grid_redispatch) and best is not None:
                     pg_exec = best[1]["pg"]
                     audit_exec = best[1]
-            # last resort: zero the data-centre load, then the renewables
-            if (not audit_exec["converged"]) or audit_exec["has_violation"]:
-                for zero_mode in ("site", "both"):
-                    sn = np.zeros(nsites) if zero_mode in ("site", "both") else site_net
-                    rn = np.zeros(len(ren_exec)) if zero_mode == "both" else ren_exec
-                    audit3 = ac_audit(cfg, scenario, t, audit_exec["pg"], rn, sn)
-                    if audit3["converged"] and not audit3["has_violation"]:
-                        site_net = sn
-                        ren_exec = rn
-                        pg_exec = audit3["pg"]
-                        audit_exec = audit3
-                        emergency_zero = zero_mode
-                        break
+            # Absolute last resort: NEVER silently zero the data-centre load to
+            # make the AC check pass -- that would deliver energy that was never
+            # served.  If the strict violation survives the safety fallback and
+            # the grid-side re-dispatch, flag the slot as a failure fallback so
+            # the final check reports it honestly (and acceptance.py fails it).
+            if not _strict_secure(cfg, scenario, audit_exec):
+                failure_fallback = True
+                LOGGER.error("slot %d: strict AC still insecure after the safety "
+                             "fallback and grid-side re-dispatch (max loading %.4f, "
+                             "V [%.4f, %.4f])", t, audit_exec["max_loading"],
+                             audit_exec["min_vm"], audit_exec["max_vm"])
+            fallback["failure_fallback"] = failure_fallback
             fallback["grid_redispatch"] = grid_redispatch
             fallback["emergency_zero"] = emergency_zero
             if fb.get("vset_cap") is not None:
@@ -1323,21 +1597,61 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
 
     # ------------------------------------------------------------- arm metrics
     metrics = summarize_arm(cfg, scenario, arm_name, slots_records, task_state,
-                            task_exec, mig_charged, carbon_cap, da_plan, t0)
+                            task_exec, mig_charged, carbon_cap, da_plan, t0,
+                            mode_name=mode_name, carbon_meta=carbon_meta,
+                            flags=flags)
+    if risk_reserve:
+        metrics["risk_aware_meta"] = dict(scenario.metadata.get("risk_aware") or {})
+    id_wall = time.time() - t_id
+    status_counts = _merge_status_counts(da_meter.status_counts, id_meter.status_counts)
+    runtime = {
+        "arm": arm_name,
+        "mode": mode_name,
+        "runtime_s": time.time() - t0,
+        "day_ahead_time_s": da_wall,
+        "intraday_time_s": id_wall,
+        "milp_time_s": da_meter.wall_s + id_meter.wall_s,
+        "gurobi_time_s": da_meter.gurobi_s + id_meter.gurobi_s,
+        "da_milp_time_s": da_meter.wall_s,
+        "id_milp_time_s": id_meter.wall_s,
+        "milp_solves": da_meter.calls + id_meter.calls,
+        "da_solves": da_meter.calls,
+        "id_solves": id_meter.calls,
+        "ac_feedback_rounds": int(feedback_rounds),
+        "ac_feedback_rounds_max": int(feedback_rounds_max),
+        "ac_audit_rounds": int(audit_rounds),
+        "ac_feedback_iterations_mean": float(np.mean(
+            [s["iterations"] for s in slots_records])) if slots_records else 0.0,
+        "fallback_count": int(metrics.get("fallback_count", 0)),
+        "failure_fallback_slots": int(metrics.get("failure_fallback_slots", 0)),
+        "infeasible_solves": int(status_counts.get("INFEASIBLE", 0)),
+        "solver_status_counts": status_counts,
+        "carbon_price_cny_per_t": float(carbon_price),
+        "carbon_scope": carbon_scope,
+        "carbon_cap_t": carbon_cap,
+        "risk_aware": bool(risk_reserve),
+    }
     return {
         "name": arm_name,
+        "mode": mode_name,
         "failed": False,
-        "flags": {"line_feedback": line_feedback, "carbon_budget": carbon_budget},
+        "flags": dict(flags),
         "cap": carbon_cap,
+        "carbon_meta": dict(carbon_meta or {}),
         "da": da_plan,
         "da_task_energy": da_result.task_energy,
         "da_cef": da_cef_rows,
         "slots": slots_records,
         "task_state_final": task_state,
         "task_exec": task_exec,
+        "task_rows": task_rows_for(cfg, scenario, task_exec),
+        "task_energy_plan": {task.task_id: float(task.energy_mwh)
+                             for task in scenario.tasks},
+        "scenario_metadata": dict(scenario.metadata),
         "mig_charged": sorted(mig_charged),
         "iterations": iteration_rows,
         "metrics": metrics,
+        "runtime": runtime,
         "runtime_s": time.time() - t0,
     }
 
@@ -1357,10 +1671,19 @@ class SolveResultFallback:
         self.ice_dis_mw = da_result.ice_dis_mw[:, slot:slot + 1]
         self.ice_soc = da_result.ice_soc[:, slot:slot + 2] if da_result.ice_soc.shape[1] > slot + 1 else da_result.ice_soc
         self.server_count = da_result.server_count[:, slot:slot + 1]
+        # explicit empty drop record: reusing the DA plan must not rely on an
+        # attribute that only the MILP result carries
+        self.drop_mwh = {}
+        self.objective = float(da_result.objective)
+        self.status = "DA_PLAN_FALLBACK"
 
 
 def summarize_arm(cfg, scenario, arm_name, slots, task_state, task_exec,
-                  mig_charged, cap, da_plan, t0):
+                  mig_charged, cap, da_plan, t0, mode_name=None,
+                  carbon_meta=None, flags=None):
+    mode_name = mode_name or arm_name
+    carbon_meta = carbon_meta or {}
+    flags = dict(flags or {})
     net = scenario.net
     dt = scenario.dt
     T = scenario.slots
@@ -1386,7 +1709,17 @@ def summarize_arm(cfg, scenario, arm_name, slots, task_state, task_exec,
     green_dc = sum(s["cef"]["green_dc_mwh_per_h"] for s in slots) * dt
     green_rate = green_dc / dc_energy if dc_energy else 0.0
     planned_batch = sum(task.energy_mwh for task in scenario.tasks)
-    executed_batch = float(sum(arr.sum() for arr in task_exec.values()))
+    # cap delivered workload at the task plan; migration data-transfer overhead
+    # is physically consumed but is not task energy delivered
+    executed_batch = 0.0
+    migration_overhead = 0.0
+    for task in scenario.tasks:
+        arr = task_exec.get(task.task_id)
+        if arr is None:
+            continue
+        raw = float(arr.sum())
+        executed_batch += min(raw, float(task.energy_mwh))
+        migration_overhead += max(raw - float(task.energy_mwh), 0.0)
     dropped = sum(sum(d["dropped_mwh"] for d in s["dropped_here"]) for s in slots)
     incomplete = sum(st["remaining"] for st in task_state.values())
     on_time = sum(1 for task in scenario.tasks
@@ -1417,21 +1750,32 @@ def summarize_arm(cfg, scenario, arm_name, slots, task_state, task_exec,
     carbon_tol = float(cfg.get("carbon", {}).get("overrun_tolerance_t", 1e-6))
     carbon_overrun = max(0.0, emis - cap) if cap is not None else 0.0
     ac_feasible = bool(insecure_slots == 0 and after_viol == 0)
+    carbon_price = float(carbon_meta.get("carbon_price_cny_per_t", 0.0) or 0.0)
+    carbon_mechanism = carbon_meta.get("mechanism") or (
+        "price_driven" if carbon_price > 0 else ("exogenous_cap" if cap is not None else "none"))
+    carbon_scope = str(carbon_meta.get("scope")
+                       or cfg.get("carbon_scope")
+                       or cfg.get("carbon", {}).get("scope", "system_plus_dc"))
+    carbon_source = carbon_meta.get("cap_source") or ""
     if cap is None:
         carbon_status = "not_applicable"
-        carbon_source = "no system carbon budget in this arm"
+        if not carbon_source:
+            carbon_source = "no system carbon cap in this arm"
     elif carbon_overrun <= carbon_tol:
         carbon_status = "within"
-        carbon_source = ("offline_reference: no_carbon_budget executed emissions x "
-                         "(1 - carbon.budget_reduction); rolling remaining budget in intraday")
+        if not carbon_source:
+            carbon_source = "exogenous carbon cap"
     else:
         carbon_status = "over"
-        carbon_source = ("offline_reference: no_carbon_budget executed emissions x "
-                         "(1 - carbon.budget_reduction); actual executed emissions exceed cap")
+        if not carbon_source:
+            carbon_source = "exogenous carbon cap; actual executed emissions exceed the cap"
+    dc_carbon_cost = carbon_price * dc_carbon
+    task_shortfall = max(planned_batch - executed_batch, 0.0)
     sla_met = bool(on_time == len(scenario.tasks) and incomplete <= 1e-6
-                   and dropped <= 1e-6 and shed_int <= 1e-6)
+                   and task_shortfall <= 1e-6 and shed_int <= 1e-6)
     metrics = {
         "arm": arm_name,
+        "mode": mode_name,
         "package_version": cfg.get("package_version", ""),
         "curtailment_mwh": curt,
         "curtailment_rate": curt / avail if avail else 0.0,
@@ -1449,14 +1793,17 @@ def summarize_arm(cfg, scenario, arm_name, slots, task_state, task_exec,
         "total_cost_cny": gen_cost + server_cost + storage_cost + mig_cost,
         "batch_planned_mwh": planned_batch,
         "batch_executed_mwh": executed_batch,
+        "migration_overhead_mwh": migration_overhead,
         "batch_completion_rate": min(executed_batch / planned_batch, 1.0) if planned_batch else 0.0,
-        "batch_dropped_mwh": dropped,
+        "batch_dropped_mwh": max(planned_batch - executed_batch, 0.0),
+        "deadline_dropped_mwh": dropped,
         "model_planned_drop_mwh": model_drop,
         "batch_incomplete_end_mwh": incomplete,
         "tasks_on_time": on_time,
         "tasks_total": len(scenario.tasks),
         "interactive_shed_mwh": shed_int,
-        "sla_penalty_cny": (dropped + shed_int) * float(cfg["workload"]["drop_penalty_cny_per_mwh"]),
+        "sla_penalty_cny": (max(planned_batch - executed_batch, 0.0) + shed_int)
+                           * float(cfg["workload"]["drop_penalty_cny_per_mwh"]),
         "total_cost_incl_sla_cny": (gen_cost + server_cost + storage_cost + mig_cost
                                     + (dropped + shed_int) * float(cfg["workload"]["drop_penalty_cny_per_mwh"])),
         "cost_basis": "generation+server+storage+migration; SLA penalty separate",
@@ -1483,6 +1830,22 @@ def summarize_arm(cfg, scenario, arm_name, slots, task_state, task_exec,
         "carbon_cap_status": carbon_status,
         "carbon_cap_source": carbon_source,
         "carbon_tolerance_t": carbon_tol,
+        "carbon_mechanism": carbon_mechanism,
+        "carbon_scope": carbon_scope,
+        "carbon_price_cny_per_t": carbon_price,
+        "carbon_price_dc_cost_cny": dc_carbon_cost,
+        "carbon_price_system_cost_cny": (carbon_price * emis
+                                         if carbon_scope == "system_plus_dc" else 0.0),
+        "carbon_price_cost_cny": (dc_carbon_cost
+                                  + (carbon_price * emis
+                                     if carbon_scope == "system_plus_dc" else 0.0)),
+        "carbon_signal": bool(flags.get("carbon_signal", True)),
+        "line_feedback": bool(flags.get("line_feedback", True)),
+        "fixed_tasks": bool(flags.get("fixed_tasks", False)),
+        "storage_dispatch": bool(flags.get("storage_dispatch", True)),
+        "migration": bool(flags.get("migration", not flags.get("fixed_tasks", False))),
+        "risk_aware": bool(flags.get("risk_aware", False)),
+        "heat_enabled": bool(cfg.get("heat", {}).get("enabled", True)),
         "ac_feasible": ac_feasible,
         "sla_met": sla_met,
         "sla_status": "met" if sla_met else "unmet",
@@ -1531,6 +1894,98 @@ def comparison_table(arms, left="linked", right="no_line_feedback"):
 
 
 # --------------------------------------------------------------------------- #
+# uniform summary / constraint / runtime tables
+# --------------------------------------------------------------------------- #
+SUMMARY_COLUMNS = [
+    "mode", "arm", "carbon_mechanism", "carbon_scope", "carbon_price_cny_per_t",
+    "carbon_cap_t",
+    "carbon_cap_status", "carbon_budget_overrun_t", "heat_enabled",
+    "curtailment_mwh", "curtailment_rate", "renewable_available_mwh",
+    "emissions_t", "dc_carbon_responsibility_t", "dc_energy_mwh",
+    "dc_green_energy_mwh", "dc_green_matching_rate",
+    "generation_cost_cny", "server_cost_cny", "storage_cost_cny",
+    "migration_cost_cny", "total_cost_cny", "sla_penalty_cny",
+    "total_cost_incl_sla_cny",
+    "batch_planned_mwh", "batch_executed_mwh", "batch_completion_rate",
+    "batch_dropped_mwh", "batch_incomplete_end_mwh", "tasks_on_time",
+    "tasks_total", "interactive_shed_mwh", "sla_status",
+    "fallback_count", "fallback_shed_batch_mwh", "fallback_shed_renewable_mwh",
+    "strict_renewable_mwh", "strict_site_mwh", "grid_redispatch_slots",
+    "failure_fallback_slots", "budget_relaxed_slots",
+    "ac_violation_slots_before", "ac_violation_slots_after",
+    "ac_final_insecure_slots", "ac_max_loading_after", "ac_min_vm_after",
+    "ac_max_vm_after", "ac_feasible", "id_iterations_mean", "runtime_s",
+]
+
+CONSTRAINT_COLUMNS = [
+    "mode", "arm", "ac_feasible", "ac_final_insecure_slots",
+    "ac_max_loading_after", "carbon_mechanism", "carbon_scope",
+    "carbon_price_cny_per_t",
+    "carbon_cap_t", "executed_emissions_t", "carbon_budget_overrun_t",
+    "carbon_cap_status", "batch_completion_rate", "total_cost_cny",
+    "total_cost_incl_sla_cny", "sla_status", "fallback_count",
+    "external_purchase_mwh",
+]
+
+
+def _summary_row(mode, metrics):
+    metrics = dict(metrics or {})
+    if metrics.get("batch_executed_mwh") is None and metrics.get("batch_served_mwh") is not None:
+        metrics["batch_executed_mwh"] = metrics["batch_served_mwh"]
+    row = {key: metrics.get(key) for key in SUMMARY_COLUMNS}
+    row["mode"] = mode
+    row["arm"] = mode
+    return row
+
+
+def _constraint_row(mode, metrics):
+    metrics = dict(metrics or {})
+    row = {
+        "mode": mode,
+        "arm": mode,
+        "ac_feasible": metrics.get("ac_feasible"),
+        "ac_final_insecure_slots": metrics.get("ac_final_insecure_slots"),
+        "ac_max_loading_after": metrics.get("ac_max_loading_after"),
+        "carbon_mechanism": metrics.get("carbon_mechanism"),
+        "carbon_scope": metrics.get("carbon_scope"),
+        "carbon_price_cny_per_t": metrics.get("carbon_price_cny_per_t"),
+        "carbon_cap_t": metrics.get("carbon_cap_t"),
+        "executed_emissions_t": metrics.get("executed_emissions_t",
+                                            metrics.get("emissions_t")),
+        "carbon_budget_overrun_t": metrics.get("carbon_budget_overrun_t"),
+        "carbon_cap_status": metrics.get("carbon_cap_status"),
+        "batch_completion_rate": metrics.get("batch_completion_rate"),
+        "total_cost_cny": metrics.get("total_cost_cny"),
+        "total_cost_incl_sla_cny": metrics.get("total_cost_incl_sla_cny"),
+        "sla_status": metrics.get("sla_status"),
+        "fallback_count": metrics.get("fallback_count"),
+        "external_purchase_mwh": metrics.get("external_purchase_mwh", 0.0),
+    }
+    return row
+
+
+def _runtime_row(mode, runtime):
+    runtime = dict(runtime or {})
+    return {
+        "mode": mode,
+        "runtime_s": runtime.get("runtime_s"),
+        "day_ahead_time_s": runtime.get("day_ahead_time_s"),
+        "intraday_time_s": runtime.get("intraday_time_s"),
+        "milp_time_s": runtime.get("milp_time_s"),
+        "gurobi_time_s": runtime.get("gurobi_time_s"),
+        "da_solves": runtime.get("da_solves"),
+        "id_solves": runtime.get("id_solves"),
+        "milp_solves": runtime.get("milp_solves"),
+        "ac_feedback_rounds": runtime.get("ac_feedback_rounds"),
+        "ac_audit_rounds": runtime.get("ac_audit_rounds"),
+        "fallback_count": runtime.get("fallback_count"),
+        "infeasible_solves": runtime.get("infeasible_solves"),
+        "solver_status_counts": json.dumps(runtime.get("solver_status_counts", {}),
+                                           ensure_ascii=False),
+    }
+
+
+# --------------------------------------------------------------------------- #
 # top-level orchestration
 # --------------------------------------------------------------------------- #
 def run_study(cfg, output_dir, modes=None, arm_names=None, verbose=False,
@@ -1543,6 +1998,16 @@ def run_study(cfg, output_dir, modes=None, arm_names=None, verbose=False,
     start = time.time()
     LOGGER.info("v70 LCC study | package=%s | config=%s | output=%s",
                 cfg.get("package_version"), cfg.get("case_name"), output_dir)
+    specs = mode_specs(modes or cfg["experiment"]["modes"])
+    mode_names = [name for name, _ in specs]
+    arm_modes = [(name, spec) for name, spec in specs if spec["kind"] == "arm"]
+    mechanism = str(cfg.get("carbon_mechanism")
+                    or cfg.get("carbon", {}).get("mechanism", "price_driven"))
+    carbon_scope = str(cfg.get("carbon_scope")
+                       or cfg.get("carbon", {}).get("scope", "system_plus_dc"))
+    LOGGER.info("Modes: %s | carbon mechanism: %s | scope: %s | heat enabled: %s",
+                ", ".join(mode_names), mechanism, carbon_scope,
+                bool(cfg.get("heat", {}).get("enabled", True)))
     scenario = build_scenario(cfg, "base", seed=cfg["seed"])
     write_json(output_dir / "scenario_metadata.json", scenario.metadata)
     write_json(output_dir / "config_used.json", cfg)
@@ -1562,11 +2027,12 @@ def run_study(cfg, output_dir, modes=None, arm_names=None, verbose=False,
                         "python": sys.version, "started": time.strftime("%Y-%m-%d %H:%M:%S")},
                "validation": checks, "arms": {}, "benchmark": None}
 
-    # 1. benchmark
-    if run_benchmark_flag:
-        bench = run_benchmark(cfg, scenario)
+    # 1. M0 benchmark
+    if run_benchmark_flag or "M0_benchmark" in mode_names:
+        bench = run_benchmark(cfg, scenario, mode_name="M0_benchmark")
         results["benchmark"] = bench
         write_json(output_dir / "benchmark" / "metrics.json", bench["metrics"])
+        write_json(output_dir / "benchmark" / "runtime_metrics.json", bench["runtime"])
         write_csv(output_dir / "benchmark" / "slots.csv", bench["slots"])
         write_csv(output_dir / "benchmark" / "dispatch.csv", bench["dispatch"])
         write_csv(output_dir / "benchmark" / "ac_checks.csv", bench["ac_checks"])
@@ -1587,46 +2053,47 @@ def run_study(cfg, output_dir, modes=None, arm_names=None, verbose=False,
                     bench["metrics"]["ac_final_insecure_slots"])
 
     requested = modes or cfg["experiment"]["modes"]
-    arm_specs = {
-        "fixed_task_same_objective": dict(carbon_budget=True, line_feedback=True,
-                                          fixed_tasks=True),
-        "linked": dict(carbon_budget=True, line_feedback=True),
-        "no_line_feedback": dict(carbon_budget=True, line_feedback=False),
-        "no_carbon_budget": dict(carbon_budget=False, line_feedback=True),
-    }
-    order = [name for name in requested if name in arm_specs]
-    # run the no-budget arm first to size the carbon budget; fixed-task then
-    # uses the calibrated cap; linked remains the primary arm after that
-    if "no_carbon_budget" in order:
-        order.remove("no_carbon_budget")
-        order.insert(0, "no_carbon_budget")
-    if "fixed_task_same_objective" in order:
-        order.remove("fixed_task_same_objective")
-        order.insert(1 if order and order[0] == "no_carbon_budget" else 0,
-                     "fixed_task_same_objective")
-    if "linked" in order:
-        order.remove("linked")
-        order.insert(0 if "no_carbon_budget" not in order else 1, "linked")
+    specs = mode_specs(requested)
+    mode_names = [name for name, _ in specs]
+    arm_modes = [(name, spec) for name, spec in specs if spec["kind"] == "arm"]
 
+    # ---------------------------------------------------------------- M1–M5
+    m0_emissions = (float(results["benchmark"]["metrics"]["emissions_t"])
+                    if results["benchmark"] is not None else None)
     arms = {}
-    carbon_cap = None
-    for name in order:
-        spec = arm_specs[name]
-        cap = None
-        if spec["carbon_budget"]:
-            if carbon_cap is None:
-                LOGGER.warning("carbon cap not calibrated (no-budget arm missing); "
-                               "using a default of 0.97 x benchmark emissions")
-                cap = 0.97 * (results["benchmark"]["metrics"]["emissions_t"]
-                              if results["benchmark"] else 1000.0)
-            else:
-                cap = carbon_cap
+    runtime_modes = {}
+    if results["benchmark"] is not None:
+        runtime_modes["M0_benchmark"] = results["benchmark"].get("runtime")
+        write_json(output_dir / "benchmark" / "runtime_metrics.json",
+                   results["benchmark"].get("runtime") or {})
+    for name, spec in arm_modes:
+        carbon_plan = resolve_carbon_plan(cfg, m0_emissions,
+                                          use_carbon=spec["carbon_constraint"])
+        cap = carbon_plan["cap_t"] if spec["carbon_constraint"] else None
+        price = (carbon_plan["carbon_price_cny_per_t"]
+                 if spec["carbon_constraint"] else 0.0)
+        LOGGER.info("MODE %s | %s | cap=%s | lambda_c=%.2f | scope=%s", name,
+                    spec["description"], cap, price, carbon_plan["scope"])
         arm = run_arm(cfg, scenario, name, carbon_cap=cap,
                       line_feedback=spec["line_feedback"],
-                      carbon_budget=spec["carbon_budget"], verbose=verbose, fixed_tasks=spec.get("fixed_tasks", False))
+                      carbon_budget=(cap is not None),
+                      verbose=verbose, fixed_tasks=spec["fixed_tasks"],
+                      carbon_signal=spec["carbon_signal"],
+                      carbon_price_cny_per_t=price,
+                      carbon_scope=carbon_plan["scope"],
+                      risk_reserve=spec["risk_reserve"],
+                      mode_name=name, carbon_meta=carbon_plan, flags=spec)
         arms[name] = arm
+        runtime_modes[name] = arm.get("runtime")
+        arm_dir = output_dir / name
+        arm_dir.mkdir(parents=True, exist_ok=True)
         if arm.get("failed"):
-            LOGGER.error("arm %s failed: %s", name, arm.get("reason"))
+            LOGGER.error("mode %s failed: %s", name, arm.get("reason"))
+            write_json(arm_dir / "metrics.json", {
+                "arm": name, "mode": name, "failed": True,
+                "reason": arm.get("reason", "unknown")})
+            if arm.get("runtime"):
+                write_json(arm_dir / "runtime_metrics.json", arm["runtime"])
             continue
         m = arm["metrics"]
         LOGGER.info("ARM %s results: curtail %.1f MWh (%.2f%%), emissions %.1f t, "
@@ -1637,15 +2104,10 @@ def run_study(cfg, output_dir, modes=None, arm_names=None, verbose=False,
                     m["dc_carbon_responsibility_t"], 100 * m["dc_green_matching_rate"],
                     m["batch_dropped_mwh"], m["fallback_count"],
                     m["ac_violation_slots_before"], m["ac_violation_slots_after"])
-        if name == "no_carbon_budget" and m["emissions_t"] > 0:
-            reduction = float(cfg["carbon"]["budget_reduction"])
-            carbon_cap = m["emissions_t"] * (1.0 - reduction)
-            LOGGER.info("Carbon budget calibrated from no-budget arm: %.2f tCO2 "
-                        "(reduction %.1f%%)", carbon_cap, 100 * reduction)
-        # persist per-arm outputs
-        arm_dir = output_dir / name
-        arm_dir.mkdir(parents=True, exist_ok=True)
         write_json(arm_dir / "metrics.json", m)
+        write_json(arm_dir / "runtime_metrics.json", arm.get("runtime") or {})
+        write_json(arm_dir / "scenario_metadata.json",
+                   arm.get("scenario_metadata") or {})
         write_json(arm_dir / "da_plan.json", {
             "status": arm["da"]["status"], "objective": arm["da"]["objective"],
             "terms": arm["da"]["terms"],
@@ -1656,92 +2118,78 @@ def run_study(cfg, output_dir, modes=None, arm_names=None, verbose=False,
         })
         write_csv(arm_dir / "iterations.csv", arm["iterations"])
         write_csv(arm_dir / "slots.csv", _slot_rows(arm))
-        write_csv(arm_dir / "tasks.csv", _task_rows(cfg, scenario, arm))
+        write_csv(arm_dir / "tasks.csv",
+                  arm.get("task_rows") or task_rows_for(cfg, scenario, arm["task_exec"]))
         write_csv(arm_dir / "task_schedule.csv", _task_schedule_rows(arm))
         write_csv(arm_dir / "da_task_schedule.csv", _da_task_schedule_rows(arm))
         write_csv(arm_dir / "nodal_ci.csv", _nodal_rows(arm))
         write_csv(arm_dir / "dispatch.csv", _dispatch_rows(arm))
         write_csv(arm_dir / "ac_checks.csv", _ac_rows(arm))
 
-    # 3. comparisons
+    # 3. paired ablations
     LOGGER.info("Stage 3/4: paired ablations")
-    line_cmp = comparison_table(arms, "linked", "no_line_feedback")
-    carbon_cmp = comparison_table(arms, "linked", "no_carbon_budget")
+    line_cmp = comparison_table(arms, "M4_linked", "M3_no_ac_fb")
+    carbon_cmp = comparison_table(arms, "M4_linked", "M2_no_carbon")
     write_csv(output_dir / "comparison_line_feedback.csv", line_cmp)
     write_csv(output_dir / "comparison_carbon_budget.csv", carbon_cmp)
+
+    # ------------------------------------------------------------------ summary
     summary_rows = []
-    if results["benchmark"]:
-        bench_m = results["benchmark"]["metrics"]
-        summary_rows.append({
-            "arm": "benchmark_fixed_load_secure",
-            "curtailment_mwh": bench_m["curtailment_mwh"],
-            "curtailment_rate": bench_m["curtailment_rate"],
-            "emissions_t": bench_m["emissions_t"],
-            "total_cost_cny": bench_m["total_cost_cny"],
-            "total_cost_incl_sla_cny": bench_m["total_cost_incl_sla_cny"],
-            "dc_carbon_responsibility_t": bench_m["dc_carbon_responsibility_t"],
-            "dc_green_matching_rate": bench_m["dc_green_matching_rate"],
-            "dc_energy_mwh": bench_m["dc_energy_mwh"],
-            "batch_completion_rate": bench_m["batch_completion_rate"],
-            "batch_dropped_mwh": bench_m["batch_dropped_mwh"],
-            "sla_penalty_cny": bench_m["sla_penalty_cny"],
-            "fallback_count": bench_m["fallback_count"],
-            "fallback_shed_renewable_mwh": bench_m["fallback_shed_renewable_mwh"],
-            "ac_violation_slots_before": bench_m["ac_violation_slots_before"],
-            "ac_violation_slots_after": bench_m["ac_violation_slots_after"],
-            "ac_final_insecure_slots": bench_m["ac_final_insecure_slots"],
-            "ac_max_loading_after": bench_m["ac_max_loading_after"],
-        })
+    if results["benchmark"] is not None:
+        summary_rows.append(_summary_row("M0_benchmark",
+                                         results["benchmark"]["metrics"]))
     for name, arm in arms.items():
         if arm.get("failed"):
-            summary_rows.append({"arm": name, "failed": True})
+            summary_rows.append({"mode": name, "arm": name, "failed": True})
             continue
-        summary_rows.append(dict(arm["metrics"]))
-    write_csv(output_dir / "summary.csv", summary_rows)
+        summary_rows.append(_summary_row(name, arm["metrics"]))
+    write_csv(output_dir / "summary.csv", summary_rows, SUMMARY_COLUMNS)
 
     status_rows = []
-    if results["benchmark"]:
-        bm = results["benchmark"]["metrics"]
-        status_rows.append({
-            "arm": "benchmark_fixed_load_secure",
-            "ac_feasible": bm.get("ac_feasible"),
-            "ac_final_insecure_slots": bm.get("ac_final_insecure_slots"),
-            "ac_max_loading_after": bm.get("ac_max_loading_after"),
-            "carbon_cap_t": bm.get("carbon_cap_t"),
-            "executed_emissions_t": bm.get("executed_emissions_t", bm.get("emissions_t")),
-            "carbon_budget_overrun_t": bm.get("carbon_budget_overrun_t"),
-            "carbon_cap_status": bm.get("carbon_cap_status"),
-            "batch_completion_rate": bm.get("batch_completion_rate"),
-            "total_cost_cny": bm.get("total_cost_cny"),
-            "total_cost_incl_sla_cny": bm.get("total_cost_incl_sla_cny"),
-            "sla_status": bm.get("sla_status"),
-            "fallback_count": bm.get("fallback_count"),
-            "external_purchase_mwh": bm.get("external_purchase_mwh", 0.0),
-        })
+    if results["benchmark"] is not None:
+        status_rows.append(_constraint_row("M0_benchmark",
+                                           results["benchmark"]["metrics"]))
     for name, arm in arms.items():
         if arm.get("failed"):
-            status_rows.append({"arm": name, "ac_feasible": False,
+            status_rows.append({"mode": name, "arm": name, "ac_feasible": False,
                                 "carbon_cap_status": "arm_failed",
                                 "sla_status": "arm_failed"})
             continue
-        m = arm["metrics"]
-        status_rows.append({
-            "arm": name,
-            "ac_feasible": m.get("ac_feasible"),
-            "ac_final_insecure_slots": m.get("ac_final_insecure_slots"),
-            "ac_max_loading_after": m.get("ac_max_loading_after"),
-            "carbon_cap_t": m.get("carbon_cap_t"),
-            "executed_emissions_t": m.get("executed_emissions_t"),
-            "carbon_budget_overrun_t": m.get("carbon_budget_overrun_t"),
-            "carbon_cap_status": m.get("carbon_cap_status"),
-            "batch_completion_rate": m.get("batch_completion_rate"),
-            "total_cost_cny": m.get("total_cost_cny"),
-            "total_cost_incl_sla_cny": m.get("total_cost_incl_sla_cny"),
-            "sla_status": m.get("sla_status"),
-            "fallback_count": m.get("fallback_count"),
-            "external_purchase_mwh": m.get("external_purchase_mwh", 0.0),
-        })
-    write_csv(output_dir / "constraint_status.csv", status_rows)
+        status_rows.append(_constraint_row(name, arm["metrics"]))
+    write_csv(output_dir / "constraint_status.csv", status_rows, CONSTRAINT_COLUMNS)
+
+    # ---------------------------------------------- runtime / convergence stats
+    runtime_rows = []
+    mode_order = (["M0_benchmark"] if results["benchmark"] is not None else [])
+    mode_order += [name for name, _ in arm_modes]
+    for name in mode_order:
+        runtime_rows.append(_runtime_row(name, runtime_modes.get(name)))
+    runtime_payload = {
+        "package_version": cfg.get("package_version", ""),
+        "run_id": run_id or output_dir.name,
+        "case_name": cfg.get("case_name"),
+        "carbon_mechanism": mechanism,
+        "carbon_scope": carbon_scope,
+        "heat_enabled": bool(cfg.get("heat", {}).get("enabled", True)),
+        "modes": mode_names,
+        "total_runtime_s": time.time() - start,
+        "gurobi_version": _gurobi_version(),
+        "python": sys.version,
+        "arms": {name: runtime_modes[name] for name in mode_order
+                 if runtime_modes.get(name)},
+        "table": runtime_rows,
+        "definitions": {
+            "milp_time_s": "sum of MILP model-build + Gurobi solve wall time",
+            "gurobi_time_s": "sum of Gurobi-reported solve time",
+            "day_ahead_time_s": "wall time of the day-ahead stage",
+            "intraday_time_s": "wall time of the receding-horizon intraday stage",
+            "ac_feedback_rounds": "number of AC-feedback re-solve rounds (iterations - 1 "
+                                  "summed over slots)",
+            "ac_audit_rounds": "number of AC audit iterations summed over slots",
+            "fallback_count": "slots that needed the execution-period safety fallback",
+        },
+    }
+    write_json(output_dir / "runtime_metrics.json", runtime_payload)
 
     # 4. report
     LOGGER.info("Stage 4/4: report + manifest")
@@ -1755,7 +2203,10 @@ def run_study(cfg, output_dir, modes=None, arm_names=None, verbose=False,
         "finished": time.strftime("%Y-%m-%d %H:%M:%S"),
         "runtime_s": time.time() - start,
         "config_path": str(cfg.get("_config_path", "")),
-        "modes": order,
+        "modes": mode_names,
+        "carbon_mechanism": mechanism,
+        "carbon_scope": carbon_scope,
+        "heat_enabled": bool(cfg.get("heat", {}).get("enabled", True)),
         "seed": cfg["seed"],
         "outputs": sorted(str(p.relative_to(output_dir)) for p in output_dir.rglob("*") if p.is_file()),
         "command": " ".join(sys.argv),
@@ -1767,6 +2218,7 @@ def run_study(cfg, output_dir, modes=None, arm_names=None, verbose=False,
     LOGGER.info("study finished in %.1f s -> %s", time.time() - start, output_dir)
     return {"output_dir": str(output_dir), "summary": summary_rows,
             "line_comparison": line_cmp, "carbon_comparison": carbon_cmp,
+            "runtime": runtime_payload,
             "report": str(output_dir / "report.md")}
 
 
@@ -1822,12 +2274,23 @@ def _slot_rows(arm):
     return rows
 
 
-def _task_rows(cfg, scenario, arm):
+def task_rows_for(cfg, scenario, task_exec):
+    """Per-task execution rows for the scenario actually solved by an arm.
+
+    For the fixed-task mode the scenario is the pinned one-slot plan, so this
+    helper must be called with that (possibly re-built) scenario, otherwise the
+    task table and ``metrics.json`` disagree.
+    """
     rows = []
-    exec_map = arm["task_exec"]
+    exec_map = task_exec or {}
     for task in scenario.tasks:
         arr = exec_map.get(task.task_id)
-        executed = float(arr.sum()) if arr is not None else 0.0
+        raw = float(arr.sum()) if arr is not None else 0.0
+        # Migration data transfer adds IT energy on top of the task plan; only
+        # the planned task energy counts as delivered workload, the overhead is
+        # reported separately (it is still physically consumed in site_net).
+        executed = min(raw, float(task.energy_mwh))
+        overhead = max(raw - float(task.energy_mwh), 0.0)
         sites = np.where(arr.sum(axis=1) > 1e-9)[0].tolist() if arr is not None else []
         completion = executed / task.energy_mwh if task.energy_mwh else 0.0
         rows.append({
@@ -1839,6 +2302,7 @@ def _task_rows(cfg, scenario, arm):
             "data_gb": task.data_gb,
             "migratable": task.migratable,
             "executed_mwh": executed,
+            "migration_overhead_mwh": overhead,
             "completion_rate": completion,
             "executed_sites": str(sites),
             "migrated": bool(any(s != task.origin_site for s in sites)),
@@ -1847,8 +2311,19 @@ def _task_rows(cfg, scenario, arm):
     return rows
 
 
+def _task_rows(cfg, scenario, arm):
+    return task_rows_for(cfg, scenario, arm.get("task_exec"))
+
+
 def _task_schedule_rows(arm):
-    """Actual executed batch energy by task / site / slot (MWh)."""
+    """Actual executed batch energy by task / site / slot (MWh).
+
+    ``executed_mwh`` is capped at the task plan so that summing this table
+    reproduces ``metrics.batch_executed_mwh``; migration data-transfer overhead
+    is reported in the separate ``migration_overhead_mwh`` column.
+    """
+    planned = dict(arm.get("task_energy_plan") or {})
+    remaining = dict(planned)
     rows = []
     for tid, arr in arm.get("task_exec", {}).items():
         for site in range(arr.shape[0]):
@@ -1856,8 +2331,14 @@ def _task_schedule_rows(arm):
                 val = float(arr[site, slot])
                 if val <= 1e-9:
                     continue
+                cap_left = remaining.get(tid, float("inf"))
+                exec_val = min(val, cap_left)
+                overhead = val - exec_val
+                if tid in remaining:
+                    remaining[tid] = max(cap_left - exec_val, 0.0)
                 rows.append({"task_id": tid, "site": site, "slot": slot,
-                             "executed_mwh": val})
+                             "executed_mwh": exec_val,
+                             "migration_overhead_mwh": overhead})
     return rows
 
 
@@ -1929,7 +2410,9 @@ def main(argv=None):
     parser.add_argument("--stress", action="store_true", help="run the congested stress case")
     parser.add_argument("--out", default=None, help="output directory")
     parser.add_argument("--modes", default=None,
-                        help="comma separated arms, e.g. linked,no_line_feedback")
+                        help="comma separated modes, e.g. M0_benchmark,M4_linked,M5_risk_aware "
+                             "(legacy names benchmark/linked/no_line_feedback/no_carbon_budget/"
+                             "fixed_task_same_objective are mapped automatically)")
     parser.add_argument("--no-benchmark", action="store_true")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--run-id", default=None)

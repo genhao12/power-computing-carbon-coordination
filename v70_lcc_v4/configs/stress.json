@@ -3,12 +3,45 @@
   "_comment": "v70 LCC congested-line stress case: only the four corridors that feed the south data centre (7-8, 7-9, 12-13, 13-14) are tightened; the case is AC/DC feasible for the conventional benchmark but forces proactive re-scheduling. All values are [SUBSTITUTE] inputs.",
   "case_name": "liu_ieee14_lcc_stress",
   "seed": 20261207,
+  "carbon_mechanism": "price_driven",
+  "carbon_scope": "system_plus_dc",
   "experiment": {
-    "modes": ["benchmark", "linked", "no_line_feedback", "no_carbon_budget"],
+    "modes": [
+      "M0_benchmark",
+      "M1_fixed_task",
+      "M2_no_carbon",
+      "M3_no_ac_fb",
+      "M4_linked",
+      "M5_risk_aware"
+    ],
     "run_stress_case": true
   },
+  "heat": {
+    "enabled": false
+  },
   "network": {
-    "branch_rating_mva": [200.0, 120.0, 110.0, 95.0, 85.0, 45.0, 85.0, 55.0, 30.0, 75.0, 45.0, 45.0, 40.0, 40.0, 40.0, 45.0, 45.0, 25.0, 24.0, 26.0],
+    "branch_rating_mva": [
+      200.0,
+      120.0,
+      110.0,
+      95.0,
+      85.0,
+      45.0,
+      85.0,
+      55.0,
+      30.0,
+      75.0,
+      45.0,
+      45.0,
+      40.0,
+      40.0,
+      40.0,
+      45.0,
+      45.0,
+      25.0,
+      24.0,
+      26.0
+    ],
     "vg_cap": 1.03,
     "v_min": 0.94,
     "v_max": 1.06
@@ -18,35 +51,45 @@
   },
   "workload": {
     "task_count_override": 7,
-    "batch_energy_mwh_range": [6.0, 14.0],
-    "batch_arrival_range": [8, 14],
-    "batch_delay_range": [3, 8]
+    "batch_energy_mwh_range": [
+      6.0,
+      14.0
+    ],
+    "batch_arrival_range": [
+      8,
+      14
+    ],
+    "batch_delay_range": [
+      3,
+      8
+    ]
   },
   "carbon": {
+    "mechanism": "price_driven",
+    "scope": "system_plus_dc",
+    "carbon_price_cny_per_t": 150.0,
+    "exogenous_cap_reduction": 0.03,
     "budget_reduction": 0.03
   },
   "objective": {
     "w_curtail": 1.0,
-    "w_cost": 1.0e-6,
-    "w_emissions": 2.0e-6,
-    "w_nodal": 2.0e-4,
-    "w_drop": 5.0e-3
+    "w_cost": 1e-06,
+    "w_emissions": 2e-06,
+    "w_nodal": 0.0,
+    "w_drop": 0.005
   },
   "solver": {
     "da_time_limit": 120,
     "id_time_limit": 45,
-    "mip_gap": 5.0e-4
+    "mip_gap": 0.0005
   },
   "ac_feedback": {
     "enabled": true,
-    "max_iterations": 4,
-    "violation_tolerance": 0.005,
+    "max_iterations": 10,
+    "violation_tolerance": 0.0,
     "loading_margin": 0.01,
     "voltage_margin": 0.003,
     "derate_factor": 0.02,
     "fallback_enabled": true
   }
 }
-
-
-

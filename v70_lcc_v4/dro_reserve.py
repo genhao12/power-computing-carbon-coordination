@@ -1,10 +1,15 @@
 # -*- coding: utf-8 -*-
-"""One-sided Wasserstein-DRO-inspired robust reserve for v4.
+"""WGAN-guided risk-aware renewable reserve for M5_risk_aware.
 
-This is a tractable reserve layer, NOT a full two-stage DRO solver.  For each
-hour and renewable type it computes a lower quantile (minus a radius term) of
-the scenario power distribution, and tightens the available renewable profile.
-The existing rolling MILP/AC loop is then solved on the tightened profile.
+The reserve is the one-sided, quantile-based layer used by the paper's
+``risk_aware`` mode: for each hour and renewable type it computes a lower
+quantile (minus a radius term) of the scenario power distribution and tightens
+the available renewable profile.  The existing rolling MILP/AC loop is then
+solved on the tightened profile.
+
+Naming rule: this is an **one-sided risk-aware reserve**, not a full two-stage
+Wasserstein DRO.  Do not label it "Full Two-Stage Wasserstein DRO" in code,
+figures or text.
 """
 from __future__ import annotations
 
@@ -70,6 +75,65 @@ def apply_factors(sc, factors):
         ren.available_mw = np.clip(ren.available_mw * fac, 0.0, ren.capacity_mw)
         ren.forecast_mw = np.clip(ren.forecast_mw * fac, 0.0, ren.capacity_mw)
     sc.metadata["robust_reserve"] = {k: np.round(v, 4).tolist() for k, v in factors.items()}
+    return sc
+
+
+def energy_tightness(profiles, alpha=0.10, epsilon=0.0):
+    """WGAN-guided reserve factors from the alpha-quantile daily renewable energy.
+
+    For each renewable type the ensemble per-scenario daily mean per-unit output
+    is computed; the reserve level is ``Q_alpha(energy) - epsilon * std(energy)``
+    relative to the ensemble mean energy.  The resulting scalar factor is applied
+    to the scenario's hourly availability, so the diurnal shape is preserved and
+    the reserve is a genuine one-sided derating (``Q_alpha / mean``), unlike the
+    legacy per-hour ratio that double-counted the diurnal shape.
+    """
+    profiles = np.asarray(profiles, dtype=float)
+    wind = profiles[:, 0, :]
+    ghi_sys = profiles[:, 1, :]
+    ghi_idc = profiles[:, 2, :]
+    temp = profiles[:, 3, :]
+    pu_w = wind_power_pu(wind)
+    pu_pv_s = pv_power_pu(ghi_sys, temp)
+    pu_pv_i = pv_power_pu(ghi_idc, temp)
+    out = {}
+    for key, arr in (("wind", pu_w), ("pv_system", pu_pv_s), ("pv_idc", pu_pv_i)):
+        if alpha <= 0:
+            out[key] = 1.0
+            continue
+        energy = arr.mean(axis=1)
+        mean = float(energy.mean())
+        if mean <= 1e-9:
+            out[key] = 1.0
+            continue
+        level = float(np.quantile(energy, alpha) - epsilon * energy.std())
+        out[key] = float(np.clip(level / mean, 0.0, 1.0))
+    return out
+
+
+def apply_energy_reserve(sc, profiles, alpha=0.10, epsilon=0.0, forecast_only=True):
+    """Derate renewable availability by the WGAN alpha-quantile daily-energy factor.
+
+    ``forecast_only=True`` (the M5 protocol) applies the reserve to the
+    **day-ahead forecast** only: the day-ahead plan hedges against the
+    alpha-quantile renewable day while the intraday rolling stage re-optimises
+    against the realised availability.  ``forecast_only=False`` derates both the
+    realised and the forecast profile (legacy dro_reserve semantics).
+    """
+    sc = copy.deepcopy(sc)
+    factors = energy_tightness(profiles, alpha=alpha, epsilon=epsilon)
+    for ren in sc.renewables:
+        if ren.kind == "wind":
+            factor = factors["wind"]
+        elif ren.name == "PV1":
+            factor = factors["pv_system"]
+        else:
+            factor = factors["pv_idc"]
+        ren.forecast_mw = np.clip(ren.forecast_mw * factor, 0.0, ren.capacity_mw)
+        if not forecast_only:
+            ren.available_mw = np.clip(ren.available_mw * factor, 0.0, ren.capacity_mw)
+    sc.metadata["risk_aware_energy_factors"] = dict(factors)
+    sc.metadata["risk_aware_apply_to"] = "forecast" if forecast_only else "both"
     return sc
 
 

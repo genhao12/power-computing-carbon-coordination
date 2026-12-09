@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ..scenario import build_scenario
+from ..scenario import _ar1_noise, build_scenario
 from ..scenario_public import _load_tasks, pv_power_pu, wind_power_pu
 
 API = "https://archive-api.open-meteo.com/v1/archive"
@@ -92,8 +92,13 @@ def _hourly(data, var, date):
 
 def build_era5_scenario(cfg, date, tasks_csv="data_processed/alibaba_v2020_24h.csv",
                         energy_scale=1.0, cache_dir="data_raw/era5",
-                        name=None):
-    """Build a Scenario using ERA5-via-Open-Meteo renewables for one date."""
+                        name=None, forecast_error=False):
+    """Build a Scenario using ERA5-via-Open-Meteo renewables for one date.
+
+    ``forecast_error=True`` adds the same AR(1) day-ahead renewable forecast
+    error used by the synthetic base scenario (``cfg["renewable_forecast_error"]``),
+    so a perfect-forecast advantage cannot leak into the risk-aware comparison.
+    """
     if date not in DATE_LIST:
         raise ValueError("date not in frozen 50-day list: %s" % date)
     raw = {k: fetch_point(lat, lon, "2023-01-01", "2023-12-31", cache_dir)
@@ -115,11 +120,20 @@ def build_era5_scenario(cfg, date, tasks_csv="data_processed/alibaba_v2020_24h.c
     sc = build_scenario(cfg, name=name or ("era5_" + date.replace("-", "")),
                         seed=cfg["seed"])
     T = sc.slots
+    rng = np.random.default_rng(int(date.replace("-", "")) + int(cfg["seed"]))
+    err_cfg = cfg.get("renewable_forecast_error", {})
     for ren in sc.renewables:
         pu = wind_pu if ren.kind == "wind" else (pv_pu if ren.name == "PV1" else idc_pu)
         actual = np.clip(float(ren.capacity_mw) * pu[:T], 0.0, float(ren.capacity_mw))
         ren.available_mw = actual
-        ren.forecast_mw = actual.copy()
+        if forecast_error:
+            sigma = float(err_cfg.get("wind_sigma" if ren.kind == "wind" else "pv_sigma", 0.0))
+            noise = _ar1_noise(rng, T, sigma)
+            fc = np.clip(actual * (1.0 + float(err_cfg.get("bias", 0.0)) + noise),
+                         0.0, float(ren.capacity_mw))
+            ren.forecast_mw = fc
+        else:
+            ren.forecast_mw = actual.copy()
     tasks = _load_tasks(tasks_csv, energy_scale=energy_scale, slots=T,
                         site_buses=[int(s["bus"]) for s in sc.sites])
     sc.tasks = tasks
@@ -129,6 +143,8 @@ def build_era5_scenario(cfg, date, tasks_csv="data_processed/alibaba_v2020_24h.c
         "renewable_source": "ERA5 wind100/GHI/temp2m at design-document coordinates",
         "task_source": "Alibaba cluster-trace-gpu-v2020 30-job sample",
         "task_energy_scale": float(energy_scale),
+        "renewable_forecast_error": bool(forecast_error),
+        "renewable_forecast_error_cfg": dict(err_cfg) if forecast_error else {},
         "n_tasks": len(tasks),
         "total_batch_mwh": float(sum(t.energy_mwh for t in tasks)),
     })

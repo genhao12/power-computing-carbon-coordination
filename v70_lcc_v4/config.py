@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Configuration for the v70 integrated electricity-computing-carbon (LCC) model.
 
 All numeric values are centralised here.  Each value carries a provenance tag
@@ -46,12 +46,157 @@ BRANCH_RATINGS_STRESS_MVA = [200.0, 120.0, 110.0, 95.0, 85.0, 45.0, 85.0,
                              45.0, 45.0, 25.0, 24.0, 26.0]
 
 
+# --------------------------------------------------------------------------- #
+# Public M0–M5 comparison modes (paper ablation interface)
+# --------------------------------------------------------------------------- #
+# The six modes are the fixed scientific protocol of the paper.  ``MODE_SPECS``
+# is the single source of truth: the runner never hard-codes mode behaviour.
+MODE_SEQUENCE = ("M0_benchmark", "M1_fixed_task", "M2_no_carbon",
+                 "M3_no_ac_fb", "M4_linked", "M5_risk_aware")
+
+# Legacy arm names kept so that earlier scripts / result directories still load.
+MODE_ALIASES = {
+    "benchmark": "M0_benchmark",
+    "m0": "M0_benchmark",
+    "m0_benchmark": "M0_benchmark",
+    "fixed_task_same_objective": "M1_fixed_task",
+    "fixed_task": "M1_fixed_task",
+    "m1": "M1_fixed_task",
+    "m1_fixed_task": "M1_fixed_task",
+    "no_carbon_budget": "M2_no_carbon",
+    "no_carbon": "M2_no_carbon",
+    "m2": "M2_no_carbon",
+    "m2_no_carbon": "M2_no_carbon",
+    "no_line_feedback": "M3_no_ac_fb",
+    "no_ac_fb": "M3_no_ac_fb",
+    "m3": "M3_no_ac_fb",
+    "m3_no_ac_fb": "M3_no_ac_fb",
+    "linked": "M4_linked",
+    "full_linkage": "M4_linked",
+    "m4": "M4_linked",
+    "m4_linked": "M4_linked",
+    "risk_aware": "M5_risk_aware",
+    "m5": "M5_risk_aware",
+    "m5_risk_aware": "M5_risk_aware",
+}
+
+# Each spec answers one question: "which mechanism is switched on in this mode?"
+#   kind              benchmark (M0) or joint MILP arm
+#   fixed_tasks       task site/slot plan is pinned (no migration, no deferral)
+#   storage_dispatch  battery / ice storage may be dispatched
+#   carbon_signal     dynamic nodal carbon intensity enters the objective
+#   carbon_constraint the configured carbon mechanism is active (price or cap)
+#   line_feedback     AC sensitivities are fed back into the intraday MILP
+#   risk_reserve      WGAN-guided risk-aware reserve tightens the renewable input
+MODE_SPECS = {
+    "M0_benchmark": {
+        "kind": "benchmark",
+        "label": "M0_benchmark",
+        "description": (
+            "pure cost-minimising fixed-load benchmark: fixed tasks, no storage "
+            "dispatch, no migration, no carbon mechanism, strict final AC check"
+        ),
+        "fixed_load": True, "fixed_tasks": True, "storage_dispatch": False,
+        "migration": False, "carbon_signal": False, "carbon_constraint": False,
+        "line_feedback": False, "risk_reserve": False,
+    },
+    "M1_fixed_task": {
+        "kind": "arm",
+        "label": "M1_fixed_task",
+        "description": (
+            "same objective function and storage dispatch as the linked model, "
+            "fixed site/slot task plan, AC feedback on"
+        ),
+        "fixed_load": True, "fixed_tasks": True, "storage_dispatch": True,
+        "migration": False, "carbon_signal": True, "carbon_constraint": True,
+        "line_feedback": True, "risk_reserve": False,
+    },
+    "M2_no_carbon": {
+        "kind": "arm",
+        "label": "M2_no_carbon",
+        "description": (
+            "compute spatio-temporal migration on; dynamic nodal carbon signal and "
+            "carbon constraint off; AC feedback on"
+        ),
+        "fixed_load": False, "fixed_tasks": False, "storage_dispatch": True,
+        "migration": True, "carbon_signal": False, "carbon_constraint": False,
+        "line_feedback": True, "risk_reserve": False,
+    },
+    "M3_no_ac_fb": {
+        "kind": "arm",
+        "label": "M3_no_ac_fb",
+        "description": (
+            "migration and dynamic nodal carbon signal on; AC sensitivity feedback "
+            "off, only the execution-period safety fallback is kept"
+        ),
+        "fixed_load": False, "fixed_tasks": False, "storage_dispatch": True,
+        "migration": True, "carbon_signal": True, "carbon_constraint": True,
+        "line_feedback": False, "risk_reserve": False,
+    },
+    "M4_linked": {
+        "kind": "arm",
+        "label": "M4_linked",
+        "description": (
+            "full deterministic linkage: compute migration + dynamic nodal carbon "
+            "signal + AC sensitivity feedback"
+        ),
+        "fixed_load": False, "fixed_tasks": False, "storage_dispatch": True,
+        "migration": True, "carbon_signal": True, "carbon_constraint": True,
+        "line_feedback": True, "risk_reserve": False,
+    },
+    "M5_risk_aware": {
+        "kind": "arm",
+        "label": "M5_risk_aware",
+        "description": (
+            "M4 plus the WGAN-guided risk-aware reserve layer (dro_reserve.py); it is "
+            "an one-sided reserve, NOT a full two-stage Wasserstein DRO"
+        ),
+        "fixed_load": False, "fixed_tasks": False, "storage_dispatch": True,
+        "migration": True, "carbon_signal": True, "carbon_constraint": True,
+        "line_feedback": True, "risk_reserve": True,
+    },
+}
+
+
+def normalize_mode(name) -> str:
+    """Map a legacy or canonical arm name to its canonical ``M0``–``M5`` id."""
+    key = str(name).strip()
+    if key in MODE_SPECS:
+        return key
+    low = key.lower()
+    if low in MODE_ALIASES:
+        return MODE_ALIASES[low]
+    raise ValueError("unknown experiment mode %r; known modes: %s"
+                     % (name, ", ".join(MODE_SEQUENCE)))
+
+
+def mode_specs(modes=None) -> list:
+    """Return ordered ``(mode_name, spec)`` pairs, de-duplicated."""
+    names = list(MODE_SEQUENCE) if modes is None else [normalize_mode(m) for m in modes]
+    ordered = []
+    for name in names:
+        if name not in ordered:
+            ordered.append(name)
+    return [(name, dict(MODE_SPECS[name])) for name in ordered]
+
+
 def default_config() -> dict:
     """Return an isolated, mutable default configuration."""
     return copy.deepcopy({
         "schema_version": "v70_lcc_v4_config_1.0.0",
         "package_version": PACKAGE_VERSION,
         "case_name": "liu_ieee14_lcc_reconstruction",
+        # Paper-level carbon mechanism switch (literal field name from the task
+        # book).  ``carbon.mechanism`` mirrors it; the top-level field wins when
+        # both are present.
+        "carbon_mechanism": "price_driven",
+        # Carbon-pricing scope for ``price_driven``:
+        #   system_plus_dc : lambda_c prices the whole-system generation emissions
+        #                    AND keeps the CEF nodal intensity priced on data-centre
+        #                    load (accounting + siting guidance); default;
+        #   dc_only        : lambda_c prices only the data-centre consumption-side
+        #                    nodal carbon (legacy Milestone-1 behaviour).
+        "carbon_scope": "system_plus_dc",
         "output_dir": str(RESULTS_ROOT / "default"),
         "seed": 20261207,
         "description": (
@@ -190,12 +335,43 @@ def default_config() -> dict:
         },
 
         # --------------------------------------------------------------- carbon
+        # ``carbon_mechanism`` selects how carbon enters the optimisation:
+        #   price_driven  : lambda_c * nodal carbon intensity is written into the
+        #                   objective ex ante (no ex-post budget calibration);
+        #   exogenous_cap : a hard cap = (1 - exogenous_cap_reduction) * M0
+        #                   benchmark emissions is imposed on the system.
         "carbon": {
-            "budget_enabled": True,
-            "budget_reduction": 0.03,       # [ASSUMPTION] 3% below no-budget emissions
+            "mechanism": "price_driven",
+            "scope": "system_plus_dc",           # system_plus_dc | dc_only
+            "carbon_price_cny_per_t": 150.0,     # lambda_c (price_driven), Liu 2026 level
+            "exogenous_cap_reduction": 0.03,     # relative to M0 benchmark emissions
             "budget_slack_penalty_cny_per_t": 500000.0,
-            "carbon_price_cny_per_t": 50.0,  # [SUBSTITUTE] secondary objective price
-            "nodal_signal_weight_t_per_mwh": 0.0002,  # [ASSUMPTION]
+            "nodal_signal_weight_t_per_mwh": 0.0002,  # legacy registry value
+            # legacy fields kept so earlier analysis scripts keep loading
+            "budget_enabled": False,
+            "budget_reduction": 0.03,
+        },
+
+        # ------------------------------------------------------ thermal coupling
+        # The electric-computing-carbon main experiments run without the heat
+        # branch (``enable_heat = false``).  The heat-recovery / absorption-
+        # cooling code is kept in ``model.py`` and is exercised only by the
+        # dedicated heat appendix scripts (``run_heat_case.py`` etc.).
+        "heat": {
+            "enabled": False,
+            "note": "main experiments are electric-computing-carbon only; heat code kept",
+        },
+
+        # ----------------------------------------------------- risk-aware layer
+        # M5_risk_aware uses dro_reserve.py as an one-sided, WGAN-guided reserve
+        # (it tightens the renewable input); it is NOT a full two-stage DRO.
+        "risk_aware": {
+            "label": "WGAN-guided risk-aware reserve",
+            "reserve_alpha": 0.10,
+            "reserve_epsilon": 0.0,
+            "apply_to": "forecast",              # forecast | both
+            "profiles_path": "data_processed/wgan_scenarios_v4.npz",
+            "profile_source": "empirical",       # empirical | wgan
         },
 
         # ------------------------------------------------------------- objective
@@ -206,7 +382,8 @@ def default_config() -> dict:
             "w_cost": 1.0e-6,               # 1e6 CNY == 1 curtailment-MWh equivalent
             "w_emissions": 5.0e-5,          # 50 CNY/tCO2 == 0.05 curtailment-MWh/t
             "w_migration": 1.0e-6,
-            "w_nodal": 2.0e-4,              # nodal carbon signal tie-breaker (tCO2)
+            "w_nodal": 0.0,                 # legacy signal tie-breaker; the explicit
+                                            # lambda_c price term replaces it
             "w_drop": 5.0e-3,               # batch backlog: 1 MWh == 5e-3 objective units
             "w_interactive_miss": 0.5,      # interactive miss must be prohibitive
             "w_slack": 1.0e6,
@@ -215,8 +392,11 @@ def default_config() -> dict:
         # ---------------------------------------------------------- AC feedback
         "ac_feedback": {
             "enabled": True,
-            "max_iterations": 4,
-            "violation_tolerance": 0.005,   # [ASSUMPTION] 0.5% loading / 0.005 pu
+            # The planning-side feedback loop uses the SAME zero-tolerance
+            # criterion as the final delivered check, so that a plan is only
+            # accepted when its AC audit is strictly inside all limits.
+            "max_iterations": 10,
+            "violation_tolerance": 0.0,     # [ASSUMPTION] zero tolerance in planning
             "loading_margin": 0.01,         # aim at 99% of rating after feedback
             "voltage_margin": 0.003,        # aim 3 mV inside the limit
             "derate_factor": 0.02,          # extra DC derating on violated branches
@@ -229,10 +409,9 @@ def default_config() -> dict:
 
         # --------------------------------------------------------- experiments
         "experiment": {
-            "modes": ["benchmark", "linked", "no_line_feedback", "no_carbon_budget"],
-            "benchmark_mode": "conventional",
-            "run_stress_case": True,
-            "stress_config": "v70_lcc/configs/stress.json",
+            "modes": list(MODE_SEQUENCE),
+            "run_stress_case": False,
+            "stress_config": "v70_lcc_v4/configs/stress.json",
             "write_excel": False,
             "log_level": "INFO",
         },
@@ -335,10 +514,27 @@ def parameter_registry(cfg: dict = None) -> list:
         "Liu abstract confirms electrical energy storage; parameters self-set")
     add("sites", "ice storage", [s["ice"] for s in cfg["sites"]], "-", "[LIU-ABS]/[SUBSTITUTE]",
         "Liu abstract confirms ice-storage air-conditioner; parameters self-set")
-    add("carbon", "budget_reduction", cfg["carbon"]["budget_reduction"], "-",
-        "[ASSUMPTION]", "system carbon cap = (1-reduction) x no-budget emissions")
+    add("carbon", "carbon_mechanism (top-level)", cfg["carbon_mechanism"], "-",
+        "[ASSUMPTION]", "paper-level switch named exactly as in the task book; it wins "
+        "over carbon.mechanism when both are present")
+    add("carbon", "carbon_scope (top-level)", cfg["carbon_scope"], "-", "[ASSUMPTION]",
+        "price_driven scope: system_plus_dc prices the whole-system generation emissions "
+        "at lambda_c and keeps the CEF nodal intensity priced on DC load; dc_only is the "
+        "legacy DC-consumption-only pricing kept for comparison")
+    add("carbon", "mechanism", cfg["carbon"]["mechanism"], "-", "[ASSUMPTION]",
+        "price_driven = lambda_c * nodal carbon intensity written into the objective "
+        "ex ante; exogenous_cap = hard cap (1 - r) x M0 benchmark emissions; the "
+        "former 'ex-post 97% of no-budget emissions' calibration is removed")
     add("carbon", "carbon_price_cny_per_t", cfg["carbon"]["carbon_price_cny_per_t"],
-        "CNY/tCO2", "[SUBSTITUTE]", "secondary objective / carbon signal price")
+        "CNY/tCO2", "[SUBSTITUTE]",
+        "lambda_c: ex-ante carbon price applied to the consumption-side nodal carbon "
+        "intensity of data-centre load in the price_driven mechanism")
+    add("carbon", "exogenous_cap_reduction", cfg["carbon"]["exogenous_cap_reduction"], "-",
+        "[ASSUMPTION]", "hard cap = (1 - reduction) x M0 benchmark executed emissions "
+        "(exogenous input, no ex-post calibration)")
+    add("carbon", "budget_reduction (legacy)", cfg["carbon"]["budget_reduction"], "-",
+        "[ASSUMPTION]", "legacy field kept only so earlier auxiliary scripts load; it is "
+        "not used by the M0-M5 main protocol")
     add("carbon", "cef_method", "carbon emission flow (proportional sharing, "
         "receiving-end measured flows)", "-", "[LIU-ABS]/[C-OPF]",
         "Liu abstract implies dynamic carbon intensity; CEF equations follow "
@@ -351,7 +547,8 @@ def parameter_registry(cfg: dict = None) -> list:
         [cfg["objective"]["w_curtail"], cfg["objective"]["w_cost"],
          cfg["objective"]["w_emissions"], cfg["objective"]["w_nodal"]], "-", "[ASSUMPTION]",
         "curtailment primary; cost and emissions as MWh-equivalent secondary terms; "
-        "w_nodal is the dynamic nodal carbon signal tie-breaker")
+        "w_nodal is a legacy nodal tie-breaker (0 by default, the explicit lambda_c "
+        "price term is used instead)")
     add("objective", "loss_allowance", "3% of hourly load at slack bus", "MW", "[SUBSTITUTE]",
         "DC OPF approximates AC losses at the slack bus; updated from AC audits each iteration")
     add("ac_feedback", "feedback weights", "load cap : renewable curtailment = 1 : 50", "-",
@@ -362,13 +559,21 @@ def parameter_registry(cfg: dict = None) -> list:
         "by an additional renewable curtailment step recorded as strict_renewable_mwh")
     add("storage", "terminal SOC", "end-of-day SOC >= initial SOC (0.50)", "-", "[ASSUMPTION]",
         "enforced in day-ahead and in every rolling window via soc_terminal")
-    add("carbon", "budget calibration", "cap = (1 - 3%) x no-budget executed emissions", "tCO2",
-        "[ASSUMPTION]", "task book allows the same-scenario feasible baseline as the initial budget")
     add("model", "emergency task-gap penalty", 50.0, "MWh-equiv/MWh", "[ASSUMPTION]",
         "only activated when a rolling window is otherwise infeasible; normal windows enforce "
         "hard task completion")
     add("experiment", "modes", cfg["experiment"]["modes"], "-", "[ASSUMPTION]",
-        "benchmark + full linkage + line-feedback ablation + carbon-budget ablation")
+        "fixed M0-M5 ablation protocol: benchmark, fixed-task, no-carbon, no-AC-feedback, "
+        "linked, risk-aware")
+    add("experiment", "mode specs", MODE_SPECS, "-", "[ASSUMPTION]",
+        "single source of truth for the six comparison modes; legacy arm names are mapped "
+        "through config.MODE_ALIASES")
+    add("experiment", "heat_enabled", cfg["heat"]["enabled"], "-", "[ASSUMPTION]",
+        "main experiments strip the electric-computing-heat branch; the heat-recovery code "
+        "is kept in model.py and used only in the dedicated heat appendix scripts")
+    add("experiment", "risk_aware", cfg["risk_aware"], "-", "[ASSUMPTION]",
+        "M5 one-sided WGAN-guided risk-aware reserve (dro_reserve.py); labelled risk_aware, "
+        "not a full two-stage Wasserstein DRO")
     add("experiment", "package_version", PACKAGE_VERSION, "-", "[ASSUMPTION]",
         "independent versioned package; results under results/v70_lcc_v4")
     add("benchmark", "fixed-load policy",
