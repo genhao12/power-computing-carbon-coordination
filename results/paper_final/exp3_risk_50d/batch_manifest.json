@@ -1,0 +1,17 @@
+{
+  "experiments": "exp3_risk_50d",
+  "case": "IEEE14-base",
+  "days": "50 frozen ERA5 dates (DATE_LIST)",
+  "modes": [
+    "M1_fixed_task",
+    "M2_no_carbon",
+    "M4_linked",
+    "M5_risk_aware"
+  ],
+  "workers": 8,
+  "threads": 1,
+  "mip_gap": 0.001,
+  "forecast_error": "AR(1) wind/pv forecast error (same as base config)",
+  "risk_aware_apply_to": "forecast",
+  "seed": 20261207
+}

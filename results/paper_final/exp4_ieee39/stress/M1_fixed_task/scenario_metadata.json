@@ -1,0 +1,22 @@
+{
+  "name": "base",
+  "seed": 20261207,
+  "slots": 24,
+  "dt_hours": 1.0,
+  "total_system_load_mwh": 141533.9208976412,
+  "total_renewable_available_mwh": 34550.66103173686,
+  "total_interactive_mwh": 2000.0,
+  "total_batch_mwh": 965.1587000000003,
+  "n_tasks": 99,
+  "n_sites": 6,
+  "heat_enabled": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "heat_global_switch": false,
+  "fixed_task_schedule": "site/slot served energy from fixed_load_profile"
+}

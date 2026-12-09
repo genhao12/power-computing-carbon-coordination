@@ -1,0 +1,6 @@
+﻿mode,arm,ac_feasible,ac_final_insecure_slots,ac_max_loading_after,carbon_mechanism,carbon_scope,carbon_price_cny_per_t,carbon_cap_t,executed_emissions_t,carbon_budget_overrun_t,carbon_cap_status,batch_completion_rate,total_cost_cny,total_cost_incl_sla_cny,sla_status,fallback_count,external_purchase_mwh
+M0_benchmark,M0_benchmark,True,0,0.9965038974138846,none,,0.0,,3060.1686298763807,0.0,not_applicable,1.0,133767.81356514417,133767.81356514417,met,6,0.0
+M1_fixed_task,M1_fixed_task,True,0,0.9996017795598824,price_driven,system_plus_dc,150.0,,1067.5015409790476,0.0,not_applicable,1.0,198285.9654775833,198285.9654775833,met,0,0.0
+M2_no_carbon,M2_no_carbon,True,0,0.9968058078697949,none,system_plus_dc,0.0,,3128.616252977215,0.0,not_applicable,1.0,132649.3743747519,132649.3743747519,met,0,0.0
+M3_no_ac_fb,M3_no_ac_fb,True,0,0.9924817804056136,price_driven,system_plus_dc,150.0,,1077.3912540127126,0.0,not_applicable,0.990567096320309,181523.6592387029,191283.3328512139,unmet,24,0.0
+M4_linked,M4_linked,True,0,0.999970636065529,price_driven,system_plus_dc,150.0,,1041.4912899886172,0.0,not_applicable,1.0,182335.51540255453,182335.51540255453,met,0,0.0

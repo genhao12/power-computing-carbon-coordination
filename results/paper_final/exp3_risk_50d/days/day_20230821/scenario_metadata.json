@@ -1,0 +1,29 @@
+{
+  "name": "era5_20230821",
+  "seed": 20261207,
+  "slots": 24,
+  "dt_hours": 1.0,
+  "total_system_load_mwh": 5853.502351016621,
+  "total_renewable_available_mwh": 2891.5314433204985,
+  "total_interactive_mwh": 150.0,
+  "total_batch_mwh": 35.3999171388889,
+  "n_tasks": 30,
+  "n_sites": 3,
+  "heat_enabled": [
+    false,
+    false,
+    false
+  ],
+  "heat_global_switch": false,
+  "data_source": "ERA5 via Open-Meteo archive (ERA5/ERA5-Land reanalysis)",
+  "date_utc8": "2023-08-21",
+  "renewable_source": "ERA5 wind100/GHI/temp2m at design-document coordinates",
+  "task_source": "Alibaba cluster-trace-gpu-v2020 30-job sample",
+  "task_energy_scale": 1.0,
+  "renewable_forecast_error": true,
+  "renewable_forecast_error_cfg": {
+    "wind_sigma": 0.1,
+    "pv_sigma": 0.06,
+    "bias": 0.0
+  }
+}

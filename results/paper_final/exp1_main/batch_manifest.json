@@ -1,0 +1,21 @@
+{
+  "experiments": "exp1_main",
+  "cases": [
+    "IEEE14-base",
+    "IEEE14-stress"
+  ],
+  "modes": [
+    "M0_benchmark",
+    "M1_fixed_task",
+    "M2_no_carbon",
+    "M3_no_ac_fb",
+    "M4_linked"
+  ],
+  "workers": 2,
+  "solver": {
+    "threads": 1
+  },
+  "mip_gap": "config default (1e-4)",
+  "seed": 20261207,
+  "note": "full study dirs with manifest/summary/runtime + acceptance.py verification"
+}

@@ -28,6 +28,7 @@ import argparse
 import csv
 import json
 import logging
+import os
 import sys
 import time
 import traceback
@@ -1040,6 +1041,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
     da_tl = float(solver_cfg.get("da_time_limit", 180.0))
     id_tl = float(solver_cfg.get("id_time_limit", 180.0))
     mip_gap = float(solver_cfg.get("mip_gap", 1e-4))
+    threads = int(solver_cfg.get("threads", 0) or 0)
     ef = cfg["generation"]["emission_factor_t_per_mwh"]
     site_buses = _site_bus_indices(scenario)
     carbon_price = float(carbon_price_cny_per_t or 0.0)
@@ -1068,7 +1070,8 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
                           use_forecast=True,
                           loss_allowance_mw=loss_fc,
                           log_file=cfg.get("_gurobi_log"), time_limit=da_tl,
-                          mip_gap=mip_gap, output_flag=1 if verbose else 0)
+                          mip_gap=mip_gap, threads=threads,
+                          output_flag=1 if verbose else 0)
         da_result = da_meter.add(solve_horizon(cfg, scenario, inp, verbose=verbose))
         if not da_result.feasible:
             LOGGER.error("DA infeasible for arm %s (iteration %d)", arm_name, da_iter + 1)
@@ -1192,7 +1195,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
                 ren_upper=ren_upper, branch_limit_factor=branch_factor,
                 loss_allowance_mw=loss_h, prev_pg=pg_prev,
                 use_forecast=False, time_limit=id_tl, mip_gap=mip_gap,
-                output_flag=1 if verbose else 0)
+                threads=threads, output_flag=1 if verbose else 0)
             inp.log_file = cfg.get("_gurobi_log")
             res = id_meter.add(solve_horizon(cfg, scenario, inp, verbose=verbose))
             relaxations = []
@@ -1994,7 +1997,12 @@ def run_study(cfg, output_dir, modes=None, arm_names=None, verbose=False,
     output_dir.mkdir(parents=True, exist_ok=True)
     log_file = output_dir / "logs" / "run.log"
     setup_logging(log_file)
-    cfg["_gurobi_log"] = str(output_dir / "logs" / "gurobi.log")
+    # Gurobi's LogFile cannot open absolute Unicode paths on this host; use a
+    # working-directory-relative path so the log is still written to the run dir.
+    try:
+        cfg["_gurobi_log"] = os.path.relpath(str(output_dir / "logs" / "gurobi.log"))
+    except ValueError:  # pragma: no cover - different drive on Windows
+        cfg["_gurobi_log"] = str(output_dir / "logs" / "gurobi.log")
     start = time.time()
     LOGGER.info("v70 LCC study | package=%s | config=%s | output=%s",
                 cfg.get("package_version"), cfg.get("case_name"), output_dir)

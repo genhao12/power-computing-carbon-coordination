@@ -1,0 +1,58 @@
+{
+  "experiments": "exp2_sensitivity",
+  "case": "IEEE14-base",
+  "modes": [
+    "M1_fixed_task",
+    "M3_no_ac_fb",
+    "M4_linked"
+  ],
+  "workers": 8,
+  "threads": 1,
+  "points": 35,
+  "sweeps": {
+    "branch_capacity": [
+      1.0,
+      0.9,
+      0.8,
+      0.7,
+      0.6
+    ],
+    "carbon_price_cny_per_t": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      300
+    ],
+    "delay_migratable": {
+      "max_delay_h": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "migratable_share": [
+        0.0,
+        0.2,
+        0.5,
+        0.8,
+        1.0
+      ]
+    },
+    "renewable_penetration": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ]
+  },
+  "seed": 20261207,
+  "infeasibility_probes": {
+    "max_delay_h": [
+      0,
+      1
+    ],
+    "result": "day-ahead infeasible under frozen capacity template"
+  }
+}

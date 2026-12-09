@@ -115,8 +115,15 @@ def build_scenario(cfg: dict, name: str = "base", seed: int = None) -> Scenario:
     rng = np.random.default_rng(int(cfg["seed"] if seed is None else seed))
     T = int(cfg["time"]["slots"])
     dt = float(cfg["time"]["dt_hours"])
-    net = Network(branch_rating_mva=cfg["network"]["branch_rating_mva"],
-                  vg_cap=cfg["network"].get("vg_cap"))
+    net_cfg = cfg.get("network", {}) or {}
+    case_id = str(net_cfg.get("case_id", "ieee14")).strip().lower()
+    if case_id in ("ieee39", "case39", "39"):
+        from .network39 import Network39
+        net = Network39(branch_rating_mva=net_cfg.get("branch_rating_mva"),
+                        vg_cap=net_cfg.get("vg_cap"))
+    else:
+        net = Network(branch_rating_mva=cfg["network"]["branch_rating_mva"],
+                      vg_cap=cfg["network"].get("vg_cap"))
 
     # ------------------------------------------------------------ system load
     shape = np.asarray(cfg["load"]["daily_shape"], dtype=float)[:T]

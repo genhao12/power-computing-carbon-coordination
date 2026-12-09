@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "runs": [
+    {
+      "tag": "exp1_main/base",
+      "output_dir": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\exp1_main\\base",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "tag": "exp1_main/stress",
+      "output_dir": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\exp1_main\\stress",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

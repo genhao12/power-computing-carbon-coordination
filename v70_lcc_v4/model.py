@@ -61,6 +61,7 @@ class SolveInputs:
     log_file: str = None
     time_limit: float = 120.0
     mip_gap: float = 1e-4
+    threads: int = 0                            # Gurobi threads; 0 = automatic
     output_flag: int = 0
 
 
@@ -159,7 +160,7 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
         m.Params.LogToConsole = 0
     m.Params.MIPGap = float(inp.mip_gap)
     m.Params.TimeLimit = float(inp.time_limit)
-    m.Params.Threads = 0
+    m.Params.Threads = int(inp.threads or 0)
 
     # --------------------------------------------------------------- grid vars
     pg = m.addVars(ngen, T, lb=0.0, name="pg")

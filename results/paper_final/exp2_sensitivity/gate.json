@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "errors": [],
+  "n_rows": 105,
+  "failed_points": [],
+  "infeasibility_probes": [
+    {
+      "max_delay_h": 0,
+      "feasible": false,
+      "status": "NO_SOLUTION_4",
+      "note": "the frozen IEEE14 server-capacity template cannot serve the batch set with zero/one-hour deadline slack; the sensitivity scan therefore covers the feasible 2-8 h range"
+    },
+    {
+      "max_delay_h": 1,
+      "feasible": false,
+      "status": "NO_SOLUTION_4",
+      "note": "the frozen IEEE14 server-capacity template cannot serve the batch set with zero/one-hour deadline slack; the sensitivity scan therefore covers the feasible 2-8 h range"
+    }
+  ],
+  "probes_as_expected": true
+}

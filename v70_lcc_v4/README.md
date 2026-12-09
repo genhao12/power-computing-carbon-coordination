@@ -75,6 +75,8 @@ $py = "D:\Anaconda\python.exe"
 |---|---|
 | `config.py` | 默认配置、`PACKAGE_VERSION="v70_lcc_v4"`、`MODE_SPECS`（M0–M5 唯一事实来源）、碳机制、参数来源登记 |
 | `network14.py` | MATPOWER case14 网架、Newton–Raphson AC 潮流、与 PYPOWER 的校核 |
+| `network39.py` | MATPOWER case39（IEEE 39 节点 New England）网架 + 同一套 AC/DC 计算核；内嵌 PYPOWER runpf 参考解，`validate_standard_pf` 校验（Vm 误差 < 1e-9 pu） |
+| `run_paper_experiments.py` | Milestone-2 批量实验入口：exp1_main / exp2_sensitivity / exp3_risk_50d / exp4_ieee39，多进程并行 + 可配置 MIPGap |
 | `carbon.py` | 碳排放流、节点碳强度、绿电归属、负荷碳责任 |
 | `scenario.py` | 负荷/风光/任务/站点/储能/冰蓄冷场景生成（种子固定）；全局 `heat.enabled` 开关 |
 | `model.py` | 日前服务器容量 MILP、日内滚动 MILP、常规成本最小 OPF、`lambda_c × 节点碳强度` 事前碳价项、碳上限与 AC 松弛约束；热回收代码保留 |
@@ -85,7 +87,7 @@ $py = "D:\Anaconda\python.exe"
 | `acceptance.py` | 验收校核：按持久化逐时/逐任务表重算弃电、排放、成本、AC、碳机制、SLA、`runtime_metrics.json` 覆盖 |
 | `analysis.py` | 逐时弃电/任务未完成/线路越限/后续负荷回补分析；按任务 ID 与时隙比较日前计划与实际执行，区分“提前调度”和“回退后补做” |
 | `rebuild_report.py` | 从已有结果目录重建 `report.md`（不重新求解） |
-| `tests/` | 42 个单元测试（AC 潮流、CEF、场景、MILP、反馈/回退、固定负荷 AC 安全基准、M0–M5/碳机制/碳价作用域） |
+| `tests/` | 44 个单元测试（AC 潮流、CEF、场景、MILP、反馈/回退、固定负荷 AC 安全基准、M0–M5/碳机制/碳价作用域、IEEE39 扩展） |
 | `configs/base.json`、`configs/stress.json` | 主算例与压力算例配置（均强制 `heat.enabled=false`、`carbon.mechanism=price_driven`） |
 
 ## 4. 模型要点
@@ -123,3 +125,21 @@ $py = "D:\Anaconda\python.exe"
 - Liu 原文闭源（无正文/补充材料），Song 无参数表；本包是机制复建，全部替代输入以 `[SUBSTITUTE]`/`[ASSUMPTION]` 登记，**不声称复现原文数值**。
 - 第 96 时隙支路 1 事件、50 场景历史资料未提供，未执行，见 `docs/历史资料到位情况.md`。
 - 未建模：日前能量–碳联合市场出清、储能碳足迹、无功优化、N-1、绿证/输电权交易。
+
+## 8. 论文实验批量入口（Milestone 2）
+
+```powershell
+$py = "D:\Anaconda\python.exe"
+# 全部实验（exp1/exp2/exp3/exp4），按 CPU 数配置并行度
+& $py -m v70_lcc_v4.run_paper_experiments --experiments all --workers 8 --mip-gap 1e-3
+# 单独运行
+& $py -m v70_lcc_v4.run_paper_experiments --experiments exp1 --workers 2
+& $py -m v70_lcc_v4.run_paper_experiments --experiments exp3 --workers 8 --mip-gap 1e-3
+```
+
+- `exp1_main`：IEEE14 base + stress，M0–M4 完整消融；每个算例是一个完整 study 目录（manifest/summary/runtime/report），并自动调用 `acceptance.py` 校验。
+- `exp2_sensitivity`：IEEE14 base，M1/M3/M4；35 个扫描点 = 南部走廊容量 ×[1.0,0.9,0.8,0.7,0.6] + 碳价 [0,50,100,150,200,300] + 最大延迟 [2,4,6,8] h × 可迁移比例 [0,0.2,0.5,0.8,1.0] + 风光渗透率 [0.2,0.4,0.6,0.8]。0/1 h 的零窗口在冻结的服务器容量模板下 DA 不可行，作为 `infeasibility_probes` 如实记录，不伪造数据。
+- `exp3_risk_50d`：50 个冻结 ERA5 日期（`data_io/era5.py` 的 `DATE_LIST`），M1/M2/M4/M5；ERA5 场景启用与 base 相同的 AR(1) 风光预测误差，M5 的 risk-aware reserve 只作用于日前预测；统计 mean/median/P95/CVaR95、完成率、AC 越限天数。
+- `exp4_ieee39`：IEEE39 base + stress（南通道 ×0.65），M1/M3/M4；`threads=1`、`mip_gap=1e-3`，每个算例为完整 study 目录并自动 acceptance 校验（`network39.validate_standard_pf` 对 PYPOWER 的 Vm 误差 < 1e-9 pu）。
+- 所有实验目录写入 `results/paper_final/`：`<experiment>/summary.csv`、`runtime_metrics.json`、`batch_manifest.json`、`gate.json`（扫描点/统计门禁），exp1/exp4 另含完整 study 输出。
+

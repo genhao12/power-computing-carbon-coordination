@@ -1,0 +1,18 @@
+{
+  "experiments": "exp4_ieee39",
+  "cases": [
+    "IEEE39-base (MATPOWER case39)",
+    "IEEE39-stress (south corridor x0.65)"
+  ],
+  "modes": [
+    "M1_fixed_task",
+    "M3_no_ac_fb",
+    "M4_linked"
+  ],
+  "workers": 2,
+  "threads": 1,
+  "mip_gap": 0.001,
+  "sites": 6,
+  "seed": 20261207,
+  "note": "full study dirs with manifest/summary/runtime + acceptance.py verification"
+}
