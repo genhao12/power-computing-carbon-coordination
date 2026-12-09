@@ -2,14 +2,14 @@
   "ac_power_flow_vs_matpower": {
     "converged": true,
     "iterations": 5,
-    "max_vm_error": 0.013600000000000056,
-    "max_va_error_deg": 0.20377583795635434,
-    "max_pg_error_mw": 0.10918725317458211,
-    "max_qg_error_mvar": 32.241784200842474,
-    "total_loss_mw": 43.750313055312944,
+    "max_vm_error": 4.985289958625572e-10,
+    "max_va_error_deg": 4.849812995644243e-09,
+    "max_pg_error_mw": 4.130640718358336e-08,
+    "max_qg_error_mvar": 4.402457420837891e-08,
+    "total_loss_mw": 43.64112576091517,
     "reference_total_loss_mw": 43.64112576,
-    "max_loading_placeholder": 1.1768284798357624,
-    "tol_ok": false,
+    "max_loading_placeholder": 1.17476887224535,
+    "tol_ok": true,
     "reference": "PYPOWER runpf(case39)"
   },
   "carbon_flow_conservation": {

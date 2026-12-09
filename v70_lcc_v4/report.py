@@ -119,15 +119,27 @@ def build_report(cfg, output_dir, results, arms, line_cmp, carbon_cmp):
     lines.append("## 2. 基准与校核\n")
     pf = validation.get("ac_power_flow_vs_matpower", {})
     cef = validation.get("carbon_flow_conservation") or {}
-    lines.append("**IEEE 14 节点网架与交流潮流。** 数据来自 MATPOWER `case14`（IEEE 14-bus "
-                 "CDF，100 MVA）。交流潮流用 Newton–Raphson 实现，与 PYPOWER (MATPOWER "
-                 "Python 移植) 同一算例的潮流解逐节点对比：最大电压幅值误差 %.2e pu、"
-                 "最大相角误差 %.2e°、最大无功出力误差 %.2e MVAr（收敛判据 1e-9）。"
-                 "MATPOWER `case14.m` 中自带的 Vm/Va 列为 CDF 舍入状态，与本实现存在 "
-                 "1.3e-3 pu / 0.017° 的固有差异，不作为校核目标。\n" % (
-                     pf.get("max_vm_error", float("nan")),
-                     pf.get("max_va_error_deg", float("nan")),
-                     pf.get("max_qg_error_mvar", float("nan"))))
+    net_label = str((cfg.get("network", {}) or {}).get("case_label") or
+                    (cfg.get("network", {}) or {}).get("case") or "")
+    if "39" in net_label:
+        lines.append("**IEEE 39 节点网架与交流潮流。** 数据来自 MATPOWER `case39`（IEEE 39-bus "
+                     "New England，100 MVA）。交流潮流用 Newton–Raphson 实现，与 PYPOWER "
+                     "(MATPOWER Python 移植) 同一算例的潮流解逐节点对比（采用 MATPOWER 原始"
+                     "电压设定值，不受运行电压上限影响）：最大电压幅值误差 %.2e pu、"
+                     "最大相角误差 %.2e°、最大无功出力误差 %.2e MVAr（收敛判据 1e-9）。\n" % (
+                         pf.get("max_vm_error", float("nan")),
+                         pf.get("max_va_error_deg", float("nan")),
+                         pf.get("max_qg_error_mvar", float("nan"))))
+    else:
+        lines.append("**IEEE 14 节点网架与交流潮流。** 数据来自 MATPOWER `case14`（IEEE 14-bus "
+                     "CDF，100 MVA）。交流潮流用 Newton–Raphson 实现，与 PYPOWER (MATPOWER "
+                     "Python 移植) 同一算例的潮流解逐节点对比：最大电压幅值误差 %.2e pu、"
+                     "最大相角误差 %.2e°、最大无功出力误差 %.2e MVAr（收敛判据 1e-9）。"
+                     "MATPOWER `case14.m` 中自带的 Vm/Va 列为 CDF 舍入状态，与本实现存在 "
+                     "1.3e-3 pu / 0.017° 的固有差异，不作为校核目标。\n" % (
+                         pf.get("max_vm_error", float("nan")),
+                         pf.get("max_va_error_deg", float("nan")),
+                         pf.get("max_qg_error_mvar", float("nan"))))
     lines.append("**碳排放流。** 采用碳感知最优潮流（C-OPF, Chen et al., arXiv:2308.03240）"
                  "的比例共享节点碳强度方程 `(diag(P_in) - P_B) w = r_G`，支路流量采用受端"
                  "测量值、线损按送端碳强度归属。代表性时隙的碳守恒相对残差为 %.2e。\n"

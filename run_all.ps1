@@ -27,7 +27,7 @@ function Assert-LastExit([string]$Label) {
     }
 }
 
-Write-Host "=== 1/4 unit tests ($pkg/tests, 44 tests) ===" -ForegroundColor Cyan
+Write-Host "=== 1/4 unit tests ($pkg/tests, 45 tests) ===" -ForegroundColor Cyan
 & $Python -m pytest "$pkg/tests" -q
 Assert-LastExit "unit tests"
 

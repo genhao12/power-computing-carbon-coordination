@@ -24,6 +24,12 @@ class TestNetwork39(unittest.TestCase):
         self.assertEqual(net.slack_bus_id, 31)
         self.assertEqual(net.slack_idx, 30)
 
+    def test_validation_unaffected_by_operational_vg_cap(self):
+        for cap in (None, 1.05):
+            res = Network39(vg_cap=cap).validate_standard_pf()
+            self.assertTrue(res["tol_ok"])
+            self.assertLess(res["max_vm_error"], 1e-9)
+
     def test_ieee39_scenario_template(self):
         cfg = load_config(str(CFG39))
         scenario = build_scenario(cfg, "ieee39_test", seed=cfg["seed"])

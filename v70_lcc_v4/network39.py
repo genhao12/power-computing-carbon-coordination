@@ -210,7 +210,10 @@ class Network39(Network):
             self.slack_idx if slack is None else slack)
 
     def validate_standard_pf(self):
-        res = self.ac_power_flow(PYPOWER_REF_PG, enforce_q_limits=False)
+        # Compare against the PYPOWER reference with the original MATPOWER
+        # voltage set-points; an operational vg_cap must not change this check.
+        res = self.ac_power_flow(PYPOWER_REF_PG, vset=self.vg_original,
+                                 enforce_q_limits=False)
         vm_err = np.abs(res["vm"] - PYPOWER_REF_VM)
         va_err = np.abs(res["va_deg"] - PYPOWER_REF_VA_DEG)
         pg_err = np.abs(res["pg"] - PYPOWER_REF_PG)

@@ -89,7 +89,7 @@ $py = "D:\Anaconda\python.exe"
 | `acceptance.py` | 验收校核：按持久化逐时/逐任务表重算弃电、排放、成本、AC、碳机制、SLA、`runtime_metrics.json` 覆盖 |
 | `analysis.py` | 逐时弃电/任务未完成/线路越限/后续负荷回补分析；按任务 ID 与时隙比较日前计划与实际执行，区分“提前调度”和“回退后补做” |
 | `rebuild_report.py` | 从已有结果目录重建 `report.md`（不重新求解） |
-| `tests/` | 44 个单元测试（AC 潮流、CEF、场景、MILP、反馈/回退、固定负荷 AC 安全基准、M0–M5/碳机制/碳价作用域、IEEE39 扩展） |
+| `tests/` | 45 个单元测试（AC 潮流、CEF、场景、MILP、反馈/回退、固定负荷 AC 安全基准、M0–M5/碳机制/碳价作用域、IEEE39 扩展） |
 | `configs/base.json`、`configs/stress.json` | 主算例与压力算例配置（均强制 `heat.enabled=false`、`carbon.mechanism=price_driven`） |
 
 ## 4. 模型要点
@@ -149,8 +149,9 @@ $py = "D:\Anaconda\python.exe"
 
 ```powershell
 # 由已提交的 exp1–exp4 结果生成论文图与表（只读这四个实验目录，不混用 m1_smoke）
-& $py -m v70_lcc_v4.plot_paper_figs --verify
-# 一键流水线：pytest(44) -> exp1..exp4 -> acceptance -> 图表；-SkipHeavy 复用已有结果
+& $py -m v70_lcc_v4.plot_paper_figs --verify                 # 中文（默认）
+& $py -m v70_lcc_v4.plot_paper_figs --lang en --verify       # 英文投稿版
+# 一键流水线：pytest(45) -> exp1..exp4 -> acceptance -> 图表；-SkipHeavy 复用已有结果
 .\run_all.ps1 -SkipHeavy
 .\run_all.ps1 -Workers 8            # 全量重算（约 2.5-3 小时，24 核）
 ```

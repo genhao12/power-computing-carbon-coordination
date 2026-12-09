@@ -1,0 +1,38 @@
+{
+  "manuscript": "paper\\manuscript_en.md",
+  "sources": [
+    "results/paper_final/exp1_main",
+    "results/paper_final/exp2_sensitivity",
+    "results/paper_final/exp3_risk_50d",
+    "results/paper_final/exp4_ieee39",
+    "results/paper_final/tables_en"
+  ],
+  "n_claims_checked": 91,
+  "n_unmatched": 0,
+  "unmatched": [],
+  "abstract_claims_checked": 3,
+  "abstract_unmatched": [],
+  "tables": {
+    "table1": {
+      "rows": 10,
+      "mismatches": []
+    },
+    "table2": {
+      "rows": 4,
+      "mismatches": []
+    },
+    "table3": {
+      "rows": 12,
+      "mismatches": []
+    }
+  },
+  "table_mismatches": [],
+  "legacy_hits": [],
+  "heat_claims": [],
+  "old_title_hits": [],
+  "figure_table_refs": {
+    "Fig.": true,
+    "Table": true
+  },
+  "ok": true
+}

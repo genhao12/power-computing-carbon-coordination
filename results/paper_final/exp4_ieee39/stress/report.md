@@ -21,7 +21,7 @@
 
 ## 2. 基准与校核
 
-**IEEE 14 节点网架与交流潮流。** 数据来自 MATPOWER `case14`（IEEE 14-bus CDF，100 MVA）。交流潮流用 Newton–Raphson 实现，与 PYPOWER (MATPOWER Python 移植) 同一算例的潮流解逐节点对比：最大电压幅值误差 1.36e-02 pu、最大相角误差 2.04e-01°、最大无功出力误差 3.22e+01 MVAr（收敛判据 1e-9）。MATPOWER `case14.m` 中自带的 Vm/Va 列为 CDF 舍入状态，与本实现存在 1.3e-3 pu / 0.017° 的固有差异，不作为校核目标。
+**IEEE 39 节点网架与交流潮流。** 数据来自 MATPOWER `case39`（IEEE 39-bus New England，100 MVA）。交流潮流用 Newton–Raphson 实现，与 PYPOWER (MATPOWER Python 移植) 同一算例的潮流解逐节点对比（采用 MATPOWER 原始电压设定值，不受运行电压上限影响）：最大电压幅值误差 4.99e-10 pu、最大相角误差 4.85e-09°、最大无功出力误差 4.40e-08 MVAr（收敛判据 1e-9）。
 
 **碳排放流。** 采用碳感知最优潮流（C-OPF, Chen et al., arXiv:2308.03240）的比例共享节点碳强度方程 `(diag(P_in) - P_B) w = r_G`，支路流量采用受端测量值、线损按送端碳强度归属。代表性时隙的碳守恒相对残差为 2.42e-15。
 
