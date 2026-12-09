@@ -77,6 +77,8 @@ $py = "D:\Anaconda\python.exe"
 | `network14.py` | MATPOWER case14 网架、Newton–Raphson AC 潮流、与 PYPOWER 的校核 |
 | `network39.py` | MATPOWER case39（IEEE 39 节点 New England）网架 + 同一套 AC/DC 计算核；内嵌 PYPOWER runpf 参考解，`validate_standard_pf` 校验（Vm 误差 < 1e-9 pu） |
 | `run_paper_experiments.py` | Milestone-2 批量实验入口：exp1_main / exp2_sensitivity / exp3_risk_50d / exp4_ieee39，多进程并行 + 可配置 MIPGap |
+| `plot_paper_figs.py` | Milestone-3 论文图（Fig.1–5，PDF+PNG 300 dpi）与表（Table 1–3，Markdown+CSV），只读取 exp1–exp4，含图表 QA |
+| `verify_paper_results.py` | 结果门禁校验：exp2/exp3 gate、exp1/exp4 acceptance、图表非空与表格 QA（供 `run_all.ps1` 调用） |
 | `carbon.py` | 碳排放流、节点碳强度、绿电归属、负荷碳责任 |
 | `scenario.py` | 负荷/风光/任务/站点/储能/冰蓄冷场景生成（种子固定）；全局 `heat.enabled` 开关 |
 | `model.py` | 日前服务器容量 MILP、日内滚动 MILP、常规成本最小 OPF、`lambda_c × 节点碳强度` 事前碳价项、碳上限与 AC 松弛约束；热回收代码保留 |
@@ -142,4 +144,19 @@ $py = "D:\Anaconda\python.exe"
 - `exp3_risk_50d`：50 个冻结 ERA5 日期（`data_io/era5.py` 的 `DATE_LIST`），M1/M2/M4/M5；ERA5 场景启用与 base 相同的 AR(1) 风光预测误差，M5 的 risk-aware reserve 只作用于日前预测；统计 mean/median/P95/CVaR95、完成率、AC 越限天数。
 - `exp4_ieee39`：IEEE39 base + stress（南通道 ×0.65），M1/M3/M4；`threads=1`、`mip_gap=1e-3`，每个算例为完整 study 目录并自动 acceptance 校验（`network39.validate_standard_pf` 对 PYPOWER 的 Vm 误差 < 1e-9 pu）。
 - 所有实验目录写入 `results/paper_final/`：`<experiment>/summary.csv`、`runtime_metrics.json`、`batch_manifest.json`、`gate.json`（扫描点/统计门禁），exp1/exp4 另含完整 study 输出。
+
+## 9. 论文图表与一键流水线（Milestone 3）
+
+```powershell
+# 由已提交的 exp1–exp4 结果生成论文图与表（只读这四个实验目录，不混用 m1_smoke）
+& $py -m v70_lcc_v4.plot_paper_figs --verify
+# 一键流水线：pytest(44) -> exp1..exp4 -> acceptance -> 图表；-SkipHeavy 复用已有结果
+.\run_all.ps1 -SkipHeavy
+.\run_all.ps1 -Workers 8            # 全量重算（约 2.5-3 小时，24 核）
+```
+
+- 图：`results/paper_final/figures/fig1_ieee14_regular`、`fig2_ieee14_congested`、`fig3_sensitivity`、`fig4_risk_50d`、`fig5_ieee39`（各 `.png` + `.pdf`，300 dpi）。
+- 表：`results/paper_final/tables/table1`（IEEE14 base+stress M0–M4 消融）、`table2`（50 日 mean/median/P95/CVaR95）、`table3`（IEEE14 vs IEEE39 规模/AC 反馈/耗时/核心指标），各 `.md` + `.csv`。
+- 自动 QA：`figures/qa_report.json` 记录每张图的文字框重叠/越界检查与表格数值回读校验（与 `summary.csv` 误差为 0，CSV 保存全精度字段）。
+- 数据唯一来源约束：Fig.1/Fig.2/Table1 读 `exp1_main`，Fig.3 读 `exp2_sensitivity`，Fig.4/Table2 读 `exp3_risk_50d`，Fig.5/Table3 读 `exp4_ieee39`（统一的 MIPGap 口径，其中 exp3/exp4 为 1e-3）。
 

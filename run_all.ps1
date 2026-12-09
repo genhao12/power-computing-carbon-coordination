@@ -1,44 +1,74 @@
-# v70_lcc_v2 one-shot reproduction + acceptance script (PowerShell)
-# Usage:  .\run_all.ps1                 # unit tests + base + stress + acceptance + analysis
-#         .\run_all.ps1 -SkipStress
-#         .\run_all.ps1 -RunId base_v2 -SkipStress   # fixed run ids (overwrite)
+# v70_lcc_v4 one-shot reproduction pipeline (Milestone 3)
+#
+# Usage:
+#   .\run_all.ps1                     # full run: tests -> exp1..exp4 -> acceptance -> figures
+#   .\run_all.ps1 -SkipHeavy          # reuse existing exp1..exp4 results, verify + replot
+#   .\run_all.ps1 -Workers 8          # parallel workers for exp2/exp3
+#   .\run_all.ps1 -Python "D:\Anaconda\python.exe"
+#
+# The full run takes roughly 2.5-3 hours on a 24-core Windows workstation; the
+# -SkipHeavy path takes about one minute and is the end-to-end validation used
+# after the Milestone-2 experiments have been produced.
 param(
-    [switch]$SkipStress,
-    [string]$RunId = "",
-    [string]$Python = "D:\Anaconda\python.exe"
+    [switch]$SkipHeavy,
+    [int]$Workers = 8,
+    [string]$Python = "D:\Anaconda\python.exe",
+    [string]$OutRoot = "results\paper_final"
 )
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
-$pkg = "v70_lcc_v2"
-$outRoot = "results\v70_lcc_v2"
-$stamp = if ($RunId) { "" } else { "_" + (Get-Date -Format "yyyyMMdd_HHmmss") }
-$baseId = if ($RunId) { $RunId } else { "base_v2$stamp" }
-$stressId = if ($RunId) { $RunId + "_stress" } else { "stress_v2$stamp" }
+$pkg = "v70_lcc_v4"
+$experiments = @("exp1", "exp2", "exp3", "exp4")
 
-Write-Host "=== 1/5 unit tests ($pkg) ===" -ForegroundColor Cyan
-& $Python -m unittest discover -s "$pkg/tests" -v
-if ($LASTEXITCODE -ne 0) { throw "unit tests failed" }
-
-Write-Host "=== 2/5 base study ($baseId) ===" -ForegroundColor Cyan
-& $Python -m "$pkg.runner" --config "$pkg\configs\base.json" `
-    --out "$outRoot\$baseId" --run-id "$baseId"
-if ($LASTEXITCODE -ne 0) { throw "base study failed" }
-
-if (-not $SkipStress) {
-    Write-Host "=== 3/5 congested-line stress study ($stressId) ===" -ForegroundColor Cyan
-    & $Python -m "$pkg.runner" --config "$pkg\configs\stress.json" --stress `
-        --out "$outRoot\$stressId" --run-id "$stressId"
-    if ($LASTEXITCODE -ne 0) { throw "stress study failed" }
+function Assert-LastExit([string]$Label) {
+    if ($LASTEXITCODE -ne 0) {
+        throw "$Label failed with exit code $LASTEXITCODE"
+    }
 }
 
-Write-Host "=== 4/5 acceptance checks ===" -ForegroundColor Cyan
-$targets = @("$outRoot\$baseId")
-if (-not $SkipStress) { $targets += "$outRoot\$stressId" }
+Write-Host "=== 1/4 unit tests ($pkg/tests, 44 tests) ===" -ForegroundColor Cyan
+& $Python -m pytest "$pkg/tests" -q
+Assert-LastExit "unit tests"
+
+if (-not $SkipHeavy) {
+    Write-Host "=== 2/4 paper experiments (exp1..exp4, workers=$Workers, MIPGap=1e-3) ===" -ForegroundColor Cyan
+    foreach ($exp in $experiments) {
+        Write-Host "--- $exp ---" -ForegroundColor DarkCyan
+        & $Python -m "$pkg.run_paper_experiments" --experiments $exp --workers $Workers --mip-gap 1e-3
+        Assert-LastExit "$exp"
+    }
+} else {
+    Write-Host "=== 2/4 experiments skipped (-SkipHeavy): reuse $OutRoot ===" -ForegroundColor Yellow
+    foreach ($exp in @("exp1_main", "exp2_sensitivity", "exp3_risk_50d", "exp4_ieee39")) {
+        if (-not (Test-Path (Join-Path $OutRoot $exp))) {
+            throw "-SkipHeavy requested but $OutRoot\$exp is missing; run the full pipeline first"
+        }
+    }
+}
+
+Write-Host "=== 3/4 acceptance checks ===" -ForegroundColor Cyan
+$targets = @(
+    (Join-Path $OutRoot "exp1_main\base"),
+    (Join-Path $OutRoot "exp1_main\stress"),
+    (Join-Path $OutRoot "exp4_ieee39\base"),
+    (Join-Path $OutRoot "exp4_ieee39\stress")
+)
 & $Python -m "$pkg.acceptance" @targets
-if ($LASTEXITCODE -ne 0) { throw "acceptance checks failed" }
+Assert-LastExit "acceptance"
 
-Write-Host "=== 5/5 hourly trade-off analysis ===" -ForegroundColor Cyan
-& $Python -m "$pkg.analysis" @targets
+& $Python -m "$pkg.verify_paper_results"
+Assert-LastExit "result gate verification"
 
-Write-Host "done. package=$pkg, results under $root\$outRoot" -ForegroundColor Green
+Write-Host "=== 4/4 paper figures and tables (source: $OutRoot/exp*) ===" -ForegroundColor Cyan
+& $Python -m "$pkg.plot_paper_figs" --verify
+Assert-LastExit "figures/tables"
+
+Write-Host ""
+Write-Host "Pipeline finished." -ForegroundColor Green
+Write-Host "  figures : $OutRoot\figures\fig1..fig5 .png/.pdf (300 dpi) + qa_report.json"
+Write-Host "  tables  : $OutRoot\tables\table1..table3 .md/.csv"
+Write-Host "  gates   : $OutRoot\milestone2_gate.json + per-study acceptance_checks.json"
+if ($SkipHeavy) {
+    Write-Host "  mode    : -SkipHeavy (experiments reused, not recomputed)" -ForegroundColor Yellow
+}
