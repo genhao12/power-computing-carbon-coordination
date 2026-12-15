@@ -1,0 +1,18 @@
+{
+  "row": {
+    "day": "2023-03-17",
+    "group": "A40-H",
+    "attempt": 2,
+    "cap_t": 2519.026875189223,
+    "failed": false,
+    "reason": null,
+    "curtail": 4.31687019101097,
+    "emissions": 2623.709415729566,
+    "completion": 1.0,
+    "ac": true,
+    "hard_accept": false,
+    "fail_reason": "carbon_overrun",
+    "overrun": 104.68254054034287
+  },
+  "attempts": 2
+}

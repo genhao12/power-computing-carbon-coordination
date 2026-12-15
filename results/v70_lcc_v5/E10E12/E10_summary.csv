@@ -1,0 +1,9 @@
+﻿day,group,failed,reason,cap_t,rating,curtailment_mwh,emissions_t,batch_completion_rate,ac_feasible,hard_accept,hard_fail_reason,hard_overrun_t,budget_relaxed_slots,ac_final_insecure_slots
+2023-03-27,A40-H,True,hard_infeasible_slot_10,2466.1460285814533,40.0,,,,,False,slot_infeasible,,,
+2023-03-27,B40-H,True,hard_infeasible_slot_10,2466.1460285814533,40.0,,,,,False,slot_infeasible,,,
+2023-03-27,A48-H,True,hard_infeasible_slot_7,2466.1460285814533,48.0,,,,,False,slot_infeasible,,,
+2023-03-27,B48-H,True,hard_infeasible_slot_7,2466.1460285814533,48.0,,,,,False,slot_infeasible,,,
+2023-12-19,A40-H,True,hard_infeasible_slot_7,2343.657022899137,40.0,,,,,False,slot_infeasible,,,
+2023-12-19,B40-H,True,hard_infeasible_slot_7,2343.657022899137,40.0,,,,,False,slot_infeasible,,,
+2023-12-19,A48-H,False,,2343.657022899137,48.0,18.74889496237096,2492.8395561348466,1.0,True,False,carbon_overrun,149.1825332357098,0,0
+2023-12-19,B48-H,False,,2343.657022899137,48.0,19.42601928804911,2492.408738301542,1.0,True,False,carbon_overrun,148.75171540240535,0,0

@@ -1,0 +1,106 @@
+{
+  "package_version": "v70_lcc_v4",
+  "generated_at": "2026-12-10 18:56:20",
+  "acceptance": [
+    {
+      "tag": "exp1_5dc/base",
+      "output_dir": "R:\\支撑绿电消纳的电-算-碳协同联动机制--5\\results\\paper_5dc\\exp1_5dc\\base",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "tag": "exp1_5dc/stress",
+      "output_dir": "R:\\支撑绿电消纳的电-算-碳协同联动机制--5\\results\\paper_5dc\\exp1_5dc\\stress",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "tag": "exp4_ieee39/base",
+      "output_dir": "R:\\支撑绿电消纳的电-算-碳协同联动机制--5\\results\\paper_5dc\\exp4_ieee39\\base",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "tag": "exp4_ieee39/stress",
+      "output_dir": "R:\\支撑绿电消纳的电-算-碳协同联动机制--5\\results\\paper_5dc\\exp4_ieee39\\stress",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "gates": {
+    "exp2_5dc_sensitivity": {
+      "passed": true,
+      "n_rows": 105,
+      "n_errors": 0,
+      "errors": []
+    },
+    "exp3_5dc_risk_50d": {
+      "passed": true,
+      "n_rows": 200,
+      "n_errors": 0,
+      "errors": []
+    }
+  },
+  "completeness": [
+    {
+      "study": "exp1_5dc/base",
+      "expected_runs": 5,
+      "n_rows": 5,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    },
+    {
+      "study": "exp1_5dc/stress",
+      "expected_runs": 3,
+      "n_rows": 3,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    },
+    {
+      "study": "exp2_5dc_sensitivity",
+      "expected_runs": 105,
+      "n_rows": 105,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    },
+    {
+      "study": "exp3_5dc_risk_50d",
+      "expected_runs": 200,
+      "n_rows": 200,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    },
+    {
+      "study": "exp4_ieee39/base",
+      "expected_runs": 3,
+      "n_rows": 3,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    },
+    {
+      "study": "exp4_ieee39/stress",
+      "expected_runs": 3,
+      "n_rows": 3,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    }
+  ],
+  "nan_free": true,
+  "passed": true
+}

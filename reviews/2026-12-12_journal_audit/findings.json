@@ -1,0 +1,302 @@
+{
+  "manifest_checked": 30,
+  "sha256_manuscript": "6fe8022d8904236a88d9a766cd7236474d397c4875e622afac77b852888c826f",
+  "word_scan": {
+    "manuscript_zh.md": [],
+    "abstract_en.md": [],
+    "word/document.xml": [],
+    "word/footnotes.xml": []
+  },
+  "word_tables": 10,
+  "units": {
+    "energy_mwh": 35.399917138888895,
+    "proxy_mwh": 0.035399917138888876
+  },
+  "records": {
+    "executed": 502,
+    "no_fixed_reference": 60
+  },
+  "expected": {
+    "main": 16,
+    "weather": 352,
+    "scale": 70,
+    "line": 50,
+    "window": 60,
+    "price": 14
+  },
+  "time_limits": [
+    16,
+    52
+  ],
+  "ac": {
+    "max_abs_err": 0.0,
+    "p_excess": 9.44886561722591e-07,
+    "ramp_excess": 0.0,
+    "raw_p_excess": 1.3755136788797475,
+    "raw_ramp_excess": 0.0,
+    "q1_excess": 33.51401059985054,
+    "other_q_excess": 9.975280192975333e-07,
+    "max_loading": 0.9999998509683753,
+    "ac_flag": 0.0,
+    "verified": 12048,
+    "min_vm": 0.9464529592401887,
+    "max_vm": 1.0597739112039797,
+    "raw_bad": 5902,
+    "patched": 5904,
+    "batt_both": 109,
+    "ice_both": 71,
+    "qmin": -33.51401059985054,
+    "qmax": 9.85438043917374,
+    "qbad": 2581,
+    "qcases": 376,
+    "storage_groups": {
+      "scale": 6,
+      "line": 8
+    }
+  },
+  "extra_corrections": [
+    [
+      "line",
+      "p60_l60",
+      "S0",
+      "9"
+    ],
+    [
+      "line",
+      "p80_l80",
+      "S0",
+      "16"
+    ]
+  ],
+  "ledger": {
+    "max_task_gap": 1.1013412404281553e-13,
+    "outside": 0.0,
+    "multi_or_missing": 0.0,
+    "bad_station": 0.0,
+    "forbidden": 0.0,
+    "link_peak": 0.25539375,
+    "wait_err": 0.0,
+    "migration_cost_err": 0.0,
+    "migration_by_hour_err": 0.0,
+    "net_err": 2.000000165480742e-09,
+    "capacity_excess": 1.4710455076283324e-12,
+    "on_err": 0.0,
+    "schedule_err": 0.0,
+    "ren_err": 8.526512829121202e-14,
+    "stock_err": 1.9999999999048557e-06,
+    "end_short": 1.000000003081869e-06,
+    "jobs": 15060,
+    "migration_same_slot": 1917,
+    "migrations": 2555
+  },
+  "weather_bottleneck": {
+    "n": 6000,
+    "max_round_count_one": 6000,
+    "ac_branch14": 6000,
+    "max_candidate_spill_error": 1.4210854715202004e-14,
+    "raw_injection": {
+      "39.2": 5868,
+      "38.416": 132
+    }
+  },
+  "initial": {
+    "all": 423.0,
+    "weather_S": 250.0
+  },
+  "bus8_gain": 448.0,
+  "max_g5_ramp": 32.07588838096121,
+  "weather": {
+    "spill": {
+      "n": 50,
+      "mean": -0.25172439668592417,
+      "sum": -12.586219834296209,
+      "median": 0.0291514335584111,
+      "neg_pos_tie": [
+        20,
+        30,
+        0
+      ],
+      "ci95": [
+        -2.353266775442427,
+        1.4774162082910915
+      ],
+      "tail95": 12.396784002640985
+    },
+    "co2": {
+      "n": 50,
+      "mean": -4.620261022896321,
+      "sum": -231.01305114481602,
+      "median": -4.1931339567356645,
+      "neg_pos_tie": [
+        49,
+        1,
+        0
+      ],
+      "ci95": [
+        -5.827732144255467,
+        -3.592501015901464
+      ],
+      "tail95": 3.1475481885599947
+    },
+    "cost": {
+      "n": 50,
+      "mean": -1592.3322407651076,
+      "sum": -79616.61203825538,
+      "median": -1646.6661098395416,
+      "neg_pos_tie": [
+        50,
+        0,
+        0
+      ],
+      "ci95": [
+        -1697.5053855023934,
+        -1494.3255003280008
+      ],
+      "tail95": -853.0582462041697
+    },
+    "carbon_down_spill_up": 29,
+    "leave_min_out": 0.54998385237349,
+    "leave_two_out": 0.027711478174322624,
+    "at_most_1": 40,
+    "at_most_point1": 25
+  },
+  "bus8_weather": {
+    "spill": {
+      "n": 50,
+      "mean": -0.2551745764798536,
+      "sum": -12.758728823992678,
+      "median": 0.0,
+      "neg_pos_tie": [
+        6,
+        4,
+        40
+      ],
+      "ci95": [
+        -2.343684775995971,
+        1.4553845741865994
+      ],
+      "tail95": 12.309843150622275
+    },
+    "co2": {
+      "n": 50,
+      "mean": -4.620433531885997,
+      "sum": -231.02167659429983,
+      "median": -4.197096365207813,
+      "neg_pos_tie": [
+        49,
+        1,
+        0
+      ],
+      "ci95": [
+        -5.826332431145053,
+        -3.592720277990387
+      ],
+      "tail95": 3.1316393860496645
+    },
+    "cost": {
+      "n": 50,
+      "mean": -1592.4823736112687,
+      "sum": -79624.11868056344,
+      "median": -1649.1756759795535,
+      "neg_pos_tie": [
+        50,
+        0,
+        0
+      ],
+      "ci95": [
+        -1696.1947805532304,
+        -1495.739524359116
+      ],
+      "tail95": -846.2882966093312
+    },
+    "carbon_down_spill_up": 3,
+    "leave_min_out": 0.5407761922892058,
+    "leave_two_out": 0.02682390152938341,
+    "at_most_1": 45,
+    "at_most_point1": 43
+  },
+  "three_weather": {
+    "spill": {
+      "n": 50,
+      "mean": -0.6915443825394161,
+      "sum": -34.5772191269708,
+      "median": 0.0,
+      "neg_pos_tie": [
+        6,
+        3,
+        41
+      ],
+      "ci95": [
+        -2.55649426655148,
+        0.37296593434578784
+      ],
+      "tail95": 3.7314360083652645
+    },
+    "co2": {
+      "n": 50,
+      "mean": -4.707707493097919,
+      "sum": -235.38537465489594,
+      "median": -4.197096365207699,
+      "neg_pos_tie": [
+        49,
+        1,
+        0
+      ],
+      "ci95": [
+        -5.896768545397462,
+        -3.796907861996127
+      ],
+      "tail95": 1.4159579575982206
+    },
+    "cost": {
+      "n": 50,
+      "mean": -1610.7053817772214,
+      "sum": -80535.26908886107,
+      "median": -1664.153233624529,
+      "neg_pos_tie": [
+        50,
+        0,
+        0
+      ],
+      "ci95": [
+        -1719.0765013917005,
+        -1512.0272055384776
+      ],
+      "tail95": -846.2776288522349
+    },
+    "carbon_down_spill_up": 2,
+    "leave_min_out": 0.166537624175372,
+    "leave_two_out": 0.07572278469394166,
+    "at_most_1": 45,
+    "at_most_point1": 44
+  },
+  "frontier": {
+    "ref_OPTIMAL": 10,
+    "grid_NO_SOLUTION_4": 32,
+    "grid_OPTIMAL": 41,
+    "ref_TIME_LIMIT": 6,
+    "grid_NO_SOLUTION_9": 7
+  },
+  "witness": [
+    [
+      "congested",
+      "c1_a1",
+      "least_cost"
+    ],
+    [
+      "congested",
+      "c1.5_a0",
+      "least_carbon"
+    ],
+    [
+      "p80_l100",
+      "c1.5_a0",
+      "least_carbon"
+    ],
+    [
+      "regular",
+      "c1.5_a0",
+      "least_carbon"
+    ]
+  ]
+}

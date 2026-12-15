@@ -1,0 +1,9 @@
+﻿{
+  "purpose": "time-limit sensitivity diagnostic for the time-limited E2a/B2_l19_30/S4 cell",
+  "protocol": "08b8b0995654edda08fc63e061f1f736131bd52cf5dd8ad950ad54b5e6ba7542",
+  "da_time_limit": 120.0,
+  "id_time_limit": 30.0,
+  "mip_gap": 0.001,
+  "task_suffix": "_w4",
+  "result": {"status": "executed", "eligible": true, "curtailment_mwh": 194.71254880293276, "curtail_candidate_mwh": 146.32076495428487, "time_limit_no_solution": 2}
+}

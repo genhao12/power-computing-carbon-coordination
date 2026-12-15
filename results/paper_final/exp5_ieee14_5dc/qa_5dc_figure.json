@@ -1,0 +1,16 @@
+{
+  "canvas_px": [
+    1184,
+    824
+  ],
+  "n_texts": 162,
+  "n_text_overlaps": 0,
+  "text_overlaps": [],
+  "n_text_outside": 0,
+  "text_outside": [],
+  "overlaps": 0,
+  "outside": 0,
+  "figure": "fig_5dc_comparison_en.png",
+  "dpi": 300,
+  "qa_passed": true
+}

@@ -1,0 +1,39 @@
+{
+  "catalogue": "data_processed\\alibaba_v2020_job_catalog.csv",
+  "source_sha256": {
+    "alibaba_v2020_job_catalog.csv": "9f4831e9d4520e36896611f1cf196934fab111a9d2291e6d5e0b121b36738412",
+    "alibaba_v2020_24h_mwh.csv": "5d782a85a6a15e9e962f0f49ef2f52ddba724afa1ee35d5b0ceee219325fd9db",
+    "forecast_tasks.csv": "016748a44d24a11e3ff3f85d83048b95d91e9cbc57c81bbe9545749465f27fe7",
+    "forecast_sensitivity.py": "f93a5f03a2fa913a34a425b2fef845ab199a71d1bc284e69e638ed1148347457",
+    "verify_generation.py": "e5ff7f2489b592dafd43cefd1d20ac77a4af525e76e10885ac97f4f82461cd5b",
+    "ac_recovery.py": "43cf3e36dc7db83b381aad994344693a30b3fb36141d35418e03bf6475ab083c"
+  },
+  "main_protocol": "9f83eed09b0e479852bcc6da368b3c1a1bbca8645a86f471cae36705d7fbc4f9",
+  "window_start_s": 5810400.0,
+  "window_end_s": 5896800.0,
+  "cohort_size": 15436,
+  "n_jobs": 30,
+  "shared_job_names": 0,
+  "sample_seed": 20261213,
+  "sample_mwh": 0.10839234984027778,
+  "min_job_mwh": 2.25833333333331e-06,
+  "substitute_data_jobs": 3,
+  "weather_dates": [
+    "2023-01-15",
+    "2023-07-15"
+  ],
+  "error_seeds": [
+    111,
+    222
+  ],
+  "information": [
+    "perfect",
+    "rolling"
+  ],
+  "scenarios": 16,
+  "sample_rule": "Densest separate release window, 4 time strata by 3 GPU-hour quantiles.",
+  "information_rule": "Small held-out study of day-ahead forecasts versus intraday perfect foresight.\n\nBoth policies know the complete job catalogue and interactive profile. Both use\nforecasts for day-ahead dispatch, its AC loss estimates and its carbon signal.\nAt each intraday solve the rolling policy reveals the current hour only. The\nother policy sees all remaining actual values starting at the first ID solve.\nThe immutable actual scenario is used for final AC validation and accounting.\n",
+  "weather_source": "local archive, held-out dates from the same year",
+  "forecast_rule": "AR(1), rho=0.6, independent streams by date and seed. Future renewable and base load use the day-ahead forecasts. Reactive demand uses the network Q/P ratio. No updated forecast provider.",
+  "limits": "One held-out job cohort. Two dates and two seeds are crossed. These repeated estimates do not represent independent annual draws."
+}

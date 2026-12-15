@@ -29,6 +29,7 @@ venv/
 # ============================================================
 .dsh-acl-recovery/
 .sandbox-acl-recovery/
+/results/research_team/
 
 # ============================================================
 # 操作系统杂项
@@ -36,3 +37,10 @@ venv/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# ============================================================
+# Agent runtime scratch (not part of the deliverable)
+# ============================================================
+/.box-agent/
+/.box-agent-scratch/
+/.agent-teams/

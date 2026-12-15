@@ -1,0 +1,22 @@
+{
+  "arm": "M0_benchmark",
+  "mode": "M0_benchmark",
+  "runtime_s": 1.0240485668182373,
+  "day_ahead_time_s": 0.0,
+  "intraday_time_s": 0.0,
+  "milp_time_s": 0.013000011444091797,
+  "gurobi_time_s": 0.013000011444091797,
+  "da_milp_time_s": 0.0,
+  "id_milp_time_s": 0.0,
+  "milp_solves": 33,
+  "da_solves": 0,
+  "id_solves": 33,
+  "ac_feedback_rounds": 0,
+  "ac_feedback_rounds_max": 0,
+  "ac_audit_rounds": 0,
+  "fallback_count": 9,
+  "infeasible_solves": 0,
+  "solver_status_counts": {
+    "OPTIMAL": 33
+  }
+}

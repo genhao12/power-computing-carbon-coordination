@@ -1,0 +1,320 @@
+﻿case,mode,metric_key,metric,group,unit,direction,dc3_value,dc5_value,delta_abs,delta_pct,verdict
+base,M0_benchmark,curtailment_mwh,Curtailed renewable energy,core,MWh,lower,80.7154,49.547,-31.1684,-38.6152,improved
+base,M0_benchmark,emissions_t,System emissions,core,tCO2,lower,3251.11,3291.04,39.9283,1.22814,worsened
+base,M0_benchmark,total_cost_cny,Total operating cost,core,CNY,lower,154684,152273,-2410.93,-1.55862,improved
+base,M0_benchmark,dc_carbon_responsibility_t,DC carbon responsibility,core,tCO2,lower,477.695,404.791,-72.9037,-15.2616,improved
+base,M0_benchmark,dc_green_matching_rate,Green power matching rate,core,%,higher,33.706,43.6543,9.94826,29.5148,improved
+base,M0_benchmark,migrated_energy_mwh,Cross-site migrated energy,core,MWh,none,0,0,0,,shift
+base,M0_benchmark,batch_completion_rate,Batch completion rate,core,%,higher,100,100,0,0,unchanged
+base,M0_benchmark,renewable_available_mwh,Renewable available energy,diag,MWh,higher,2891.53,2891.53,0,0,unchanged
+base,M0_benchmark,renewable_accepted_mwh,Renewable accepted energy,diag,MWh,higher,2810.82,2841.98,31.1684,1.10887,improved
+base,M0_benchmark,dc_energy_mwh,Data-centre electric energy,diag,MWh,lower,927.036,922.154,-4.88248,-0.526676,improved
+base,M0_benchmark,dc_green_energy_mwh,Green energy attributed to DCs,diag,MWh,higher,312.467,402.559,90.0926,28.8327,improved
+base,M0_benchmark,generation_cost_cny,Generation cost,diag,CNY,lower,116369,113400,-2969.18,-2.55152,improved
+base,M0_benchmark,server_cost_cny,Server cost,diag,CNY,lower,38314.7,38872.9,558.25,1.45701,worsened
+base,M0_benchmark,storage_cost_cny,Storage cost,diag,CNY,lower,0,0,0,,unchanged
+base,M0_benchmark,migration_cost_cny,Migration cost,diag,CNY,lower,0,0,0,,unchanged
+base,M0_benchmark,migration_overhead_mwh,Migration data-transfer overhead,diag,MWh,lower,,,,,n/a
+base,M0_benchmark,batch_planned_mwh,Batch planned energy,diag,MWh,none,362.489,356.449,-6.0409,-1.6665,shift
+base,M0_benchmark,batch_executed_mwh,Batch executed energy,diag,MWh,higher,,,,,n/a
+base,M0_benchmark,ac_final_insecure_slots,Final AC-insecure slots,diag,slots,lower,0,0,0,,unchanged
+base,M0_benchmark,ac_max_loading_after,Max final AC loading,diag,p.u.,lower,0.999821,0.999273,-0.000548122,-0.054822,improved
+base,M0_benchmark,fallback_count,Safety-fallback slots,diag,slots,lower,8,9,1,12.5,worsened
+base,M0_benchmark,ac_feedback_rounds,AC feedback re-solve rounds,diag,rounds,lower,0,0,0,,unchanged
+base,M0_benchmark,id_solves,Intraday MILP solves,diag,solves,lower,34,33,-1,-2.94118,improved
+base,M0_benchmark,milp_time_s,MILP solve time,diag,s,lower,0.0180001,0.013,-0.00500011,-27.7782,improved
+base,M0_benchmark,emissions_intensity_t_per_dcmwh,Emissions per DC electric energy,diag,tCO2/MWh,lower,3.507,3.56886,0.0618672,1.76411,worsened
+base,M0_benchmark,cost_intensity_cny_per_dcmwh,Cost per DC electric energy,diag,CNY/MWh,lower,166.858,165.127,-1.731,-1.03741,improved
+base,M0_benchmark,batch_per_dc_energy,Batch delivered per DC electric energy,diag,MWh/MWh,higher,,,,,n/a
+base,M0_benchmark,tasks_total,Batch tasks,diag,tasks,none,30,30,0,0,shift
+base,M0_benchmark,runtime_s,MILP pipeline wall time,diag,s,lower,,,,,n/a
+base,M1_fixed_task,curtailment_mwh,Curtailed renewable energy,core,MWh,lower,27.7838,27.1919,-0.59187,-2.13027,improved
+base,M1_fixed_task,emissions_t,System emissions,core,tCO2,lower,1215.21,1185.1,-30.1076,-2.47756,improved
+base,M1_fixed_task,total_cost_cny,Total operating cost,core,CNY,lower,218620,222544,3924.42,1.79509,worsened
+base,M1_fixed_task,dc_carbon_responsibility_t,DC carbon responsibility,core,tCO2,lower,142.628,140.541,-2.08725,-1.46342,improved
+base,M1_fixed_task,dc_green_matching_rate,Green power matching rate,core,%,higher,40.8105,42.7725,1.962,4.80759,improved
+base,M1_fixed_task,migrated_energy_mwh,Cross-site migrated energy,core,MWh,none,0,0,0,,shift
+base,M1_fixed_task,batch_completion_rate,Batch completion rate,core,%,higher,100,100,0,0,unchanged
+base,M1_fixed_task,renewable_available_mwh,Renewable available energy,diag,MWh,higher,2891.53,2891.53,0,0,unchanged
+base,M1_fixed_task,renewable_accepted_mwh,Renewable accepted energy,diag,MWh,higher,2863.75,2864.34,0.59187,0.0206677,improved
+base,M1_fixed_task,dc_energy_mwh,Data-centre electric energy,diag,MWh,lower,1026.9,1027.35,0.447563,0.0435839,worsened
+base,M1_fixed_task,dc_green_energy_mwh,Green energy attributed to DCs,diag,MWh,higher,419.082,439.421,20.3392,4.85327,improved
+base,M1_fixed_task,generation_cost_cny,Generation cost,diag,CNY,lower,165127,167344,2217.64,1.34299,worsened
+base,M1_fixed_task,server_cost_cny,Server cost,diag,CNY,lower,52651.5,54453.3,1801.8,3.42212,worsened
+base,M1_fixed_task,storage_cost_cny,Storage cost,diag,CNY,lower,841.914,746.891,-95.023,-11.2865,improved
+base,M1_fixed_task,migration_cost_cny,Migration cost,diag,CNY,lower,0,0,0,,unchanged
+base,M1_fixed_task,migration_overhead_mwh,Migration data-transfer overhead,diag,MWh,lower,0,0,0,,unchanged
+base,M1_fixed_task,batch_planned_mwh,Batch planned energy,diag,MWh,none,362.489,356.448,-6.0409,-1.6665,shift
+base,M1_fixed_task,batch_executed_mwh,Batch executed energy,diag,MWh,higher,362.489,356.448,-6.0409,-1.6665,worsened
+base,M1_fixed_task,ac_final_insecure_slots,Final AC-insecure slots,diag,slots,lower,0,0,0,,unchanged
+base,M1_fixed_task,ac_max_loading_after,Max final AC loading,diag,p.u.,lower,0.999733,0.999909,0.00017555,0.0175597,worsened
+base,M1_fixed_task,fallback_count,Safety-fallback slots,diag,slots,lower,0,0,0,,unchanged
+base,M1_fixed_task,ac_feedback_rounds,AC feedback re-solve rounds,diag,rounds,lower,52,35,-17,-32.6923,improved
+base,M1_fixed_task,id_solves,Intraday MILP solves,diag,solves,lower,76,59,-17,-22.3684,improved
+base,M1_fixed_task,milp_time_s,MILP solve time,diag,s,lower,2.64333,2.38943,-0.253899,-9.6053,improved
+base,M1_fixed_task,emissions_intensity_t_per_dcmwh,Emissions per DC electric energy,diag,tCO2/MWh,lower,1.18338,1.15356,-0.0298217,-2.52004,improved
+base,M1_fixed_task,cost_intensity_cny_per_dcmwh,Cost per DC electric energy,diag,CNY/MWh,lower,212.894,216.621,3.72721,1.75074,worsened
+base,M1_fixed_task,batch_per_dc_energy,Batch delivered per DC electric energy,diag,MWh/MWh,higher,0.352995,0.346961,-0.00603389,-1.70934,worsened
+base,M1_fixed_task,tasks_total,Batch tasks,diag,tasks,none,62,87,25,40.3226,shift
+base,M1_fixed_task,runtime_s,MILP pipeline wall time,diag,s,lower,25.2667,20.3806,-4.8861,-19.3381,improved
+base,M2_no_carbon,curtailment_mwh,Curtailed renewable energy,core,MWh,lower,2.9691,2.54624,-0.422853,-14.2418,improved
+base,M2_no_carbon,emissions_t,System emissions,core,tCO2,lower,3302.31,3294.82,-7.4877,-0.226741,improved
+base,M2_no_carbon,total_cost_cny,Total operating cost,core,CNY,lower,148498,150600,2101.75,1.41534,worsened
+base,M2_no_carbon,dc_carbon_responsibility_t,DC carbon responsibility,core,tCO2,lower,533.428,396.759,-136.669,-25.6209,improved
+base,M2_no_carbon,dc_green_matching_rate,Green power matching rate,core,%,higher,32.0034,46.9194,14.916,46.6076,improved
+base,M2_no_carbon,migrated_energy_mwh,Cross-site migrated energy,core,MWh,none,183.521,168.835,-14.6862,-8.00247,shift
+base,M2_no_carbon,batch_completion_rate,Batch completion rate,core,%,higher,100,100,0,0,unchanged
+base,M2_no_carbon,renewable_available_mwh,Renewable available energy,diag,MWh,higher,2891.53,2891.53,0,0,unchanged
+base,M2_no_carbon,renewable_accepted_mwh,Renewable accepted energy,diag,MWh,higher,2888.56,2888.99,0.422853,0.0146389,improved
+base,M2_no_carbon,dc_energy_mwh,Data-centre electric energy,diag,MWh,lower,928.852,928.399,-0.452699,-0.0487374,improved
+base,M2_no_carbon,dc_green_energy_mwh,Green energy attributed to DCs,diag,MWh,higher,297.264,435.599,138.335,46.5361,improved
+base,M2_no_carbon,generation_cost_cny,Generation cost,diag,CNY,lower,110251,110799,548.453,0.49746,worsened
+base,M2_no_carbon,server_cost_cny,Server cost,diag,CNY,lower,37844.4,39342.6,1498.2,3.95884,worsened
+base,M2_no_carbon,storage_cost_cny,Storage cost,diag,CNY,lower,259.538,344.415,84.8767,32.703,worsened
+base,M2_no_carbon,migration_cost_cny,Migration cost,diag,CNY,lower,143.744,113.964,-29.7805,-20.7177,improved
+base,M2_no_carbon,migration_overhead_mwh,Migration data-transfer overhead,diag,MWh,lower,0.531114,0.403951,-0.127163,-23.9428,improved
+base,M2_no_carbon,batch_planned_mwh,Batch planned energy,diag,MWh,none,362.489,356.448,-6.0409,-1.6665,shift
+base,M2_no_carbon,batch_executed_mwh,Batch executed energy,diag,MWh,higher,362.489,356.448,-6.0409,-1.6665,worsened
+base,M2_no_carbon,ac_final_insecure_slots,Final AC-insecure slots,diag,slots,lower,0,0,0,,unchanged
+base,M2_no_carbon,ac_max_loading_after,Max final AC loading,diag,p.u.,lower,0.99973,0.999432,-0.000298021,-0.0298101,improved
+base,M2_no_carbon,fallback_count,Safety-fallback slots,diag,slots,lower,0,0,0,,unchanged
+base,M2_no_carbon,ac_feedback_rounds,AC feedback re-solve rounds,diag,rounds,lower,13,16,3,23.0769,worsened
+base,M2_no_carbon,id_solves,Intraday MILP solves,diag,solves,lower,37,40,3,8.10811,worsened
+base,M2_no_carbon,milp_time_s,MILP solve time,diag,s,lower,3.97652,4.82911,0.85259,21.4406,worsened
+base,M2_no_carbon,emissions_intensity_t_per_dcmwh,Emissions per DC electric energy,diag,tCO2/MWh,lower,3.55526,3.54893,-0.00633159,-0.178091,improved
+base,M2_no_carbon,cost_intensity_cny_per_dcmwh,Cost per DC electric energy,diag,CNY/MWh,lower,159.873,162.215,2.3418,1.46479,worsened
+base,M2_no_carbon,batch_per_dc_energy,Batch delivered per DC electric energy,diag,MWh/MWh,higher,0.390255,0.383939,-0.0063165,-1.61856,worsened
+base,M2_no_carbon,tasks_total,Batch tasks,diag,tasks,none,30,30,0,0,shift
+base,M2_no_carbon,runtime_s,MILP pipeline wall time,diag,s,lower,9.21437,8.95517,-0.259202,-2.81302,improved
+base,M3_no_ac_fb,curtailment_mwh,Curtailed renewable energy,core,MWh,lower,35.7389,30.3326,-5.40629,-15.1272,improved
+base,M3_no_ac_fb,emissions_t,System emissions,core,tCO2,lower,1152.44,1164.66,12.2206,1.0604,worsened
+base,M3_no_ac_fb,total_cost_cny,Total operating cost,core,CNY,lower,199652,200157,505.42,0.253151,worsened
+base,M3_no_ac_fb,dc_carbon_responsibility_t,DC carbon responsibility,core,tCO2,lower,105.808,112.119,6.31104,5.96463,worsened
+base,M3_no_ac_fb,dc_green_matching_rate,Green power matching rate,core,%,higher,46.7842,44.016,-2.76811,-5.91677,worsened
+base,M3_no_ac_fb,migrated_energy_mwh,Cross-site migrated energy,core,MWh,none,169.026,194.087,25.0605,14.8264,shift
+base,M3_no_ac_fb,batch_completion_rate,Batch completion rate,core,%,higher,95.5551,95.8358,0.280639,0.293693,improved
+base,M3_no_ac_fb,renewable_available_mwh,Renewable available energy,diag,MWh,higher,2891.53,2891.53,0,0,unchanged
+base,M3_no_ac_fb,renewable_accepted_mwh,Renewable accepted energy,diag,MWh,higher,2855.79,2861.2,5.40629,0.18931,improved
+base,M3_no_ac_fb,dc_energy_mwh,Data-centre electric energy,diag,MWh,lower,899.818,893.947,-5.87113,-0.652479,improved
+base,M3_no_ac_fb,dc_green_energy_mwh,Green energy attributed to DCs,diag,MWh,higher,420.973,393.48,-27.4922,-6.53065,worsened
+base,M3_no_ac_fb,generation_cost_cny,Generation cost,diag,CNY,lower,161059,159994,-1064.05,-0.660659,improved
+base,M3_no_ac_fb,server_cost_cny,Server cost,diag,CNY,lower,37890.6,39316.2,1425.6,3.76241,worsened
+base,M3_no_ac_fb,storage_cost_cny,Storage cost,diag,CNY,lower,566.383,689.61,123.227,21.7568,worsened
+base,M3_no_ac_fb,migration_cost_cny,Migration cost,diag,CNY,lower,136.18,156.822,20.6415,15.1575,worsened
+base,M3_no_ac_fb,migration_overhead_mwh,Migration data-transfer overhead,diag,MWh,lower,0.365734,0.457344,0.09161,25.0483,worsened
+base,M3_no_ac_fb,batch_planned_mwh,Batch planned energy,diag,MWh,none,362.489,356.448,-6.0409,-1.6665,shift
+base,M3_no_ac_fb,batch_executed_mwh,Batch executed energy,diag,MWh,higher,346.377,341.605,-4.77206,-1.37771,worsened
+base,M3_no_ac_fb,ac_final_insecure_slots,Final AC-insecure slots,diag,slots,lower,0,0,0,,unchanged
+base,M3_no_ac_fb,ac_max_loading_after,Max final AC loading,diag,p.u.,lower,0.990201,0.990068,-0.000132557,-0.0133869,improved
+base,M3_no_ac_fb,fallback_count,Safety-fallback slots,diag,slots,lower,24,24,0,0,unchanged
+base,M3_no_ac_fb,ac_feedback_rounds,AC feedback re-solve rounds,diag,rounds,lower,0,0,0,,unchanged
+base,M3_no_ac_fb,id_solves,Intraday MILP solves,diag,solves,lower,40,40,0,0,unchanged
+base,M3_no_ac_fb,milp_time_s,MILP solve time,diag,s,lower,10.0194,8.41997,-1.59943,-15.9633,improved
+base,M3_no_ac_fb,emissions_intensity_t_per_dcmwh,Emissions per DC electric energy,diag,tCO2/MWh,lower,1.28075,1.30283,0.0220819,1.72413,worsened
+base,M3_no_ac_fb,cost_intensity_cny_per_dcmwh,Cost per DC electric energy,diag,CNY/MWh,lower,221.88,223.903,2.02261,0.911578,worsened
+base,M3_no_ac_fb,batch_per_dc_energy,Batch delivered per DC electric energy,diag,MWh/MWh,higher,0.384941,0.382131,-0.00281003,-0.729989,worsened
+base,M3_no_ac_fb,tasks_total,Batch tasks,diag,tasks,none,30,30,0,0,shift
+base,M3_no_ac_fb,runtime_s,MILP pipeline wall time,diag,s,lower,17.6246,14.3568,-3.26779,-18.5411,improved
+base,M4_linked,curtailment_mwh,Curtailed renewable energy,core,MWh,lower,23.2521,26.3454,3.09333,13.3035,worsened
+base,M4_linked,emissions_t,System emissions,core,tCO2,lower,1126.29,1130.87,4.58238,0.406857,worsened
+base,M4_linked,total_cost_cny,Total operating cost,core,CNY,lower,201307,203869,2561.89,1.27263,worsened
+base,M4_linked,dc_carbon_responsibility_t,DC carbon responsibility,core,tCO2,lower,107.471,117.215,9.74388,9.0665,worsened
+base,M4_linked,dc_green_matching_rate,Green power matching rate,core,%,higher,46.0402,43.4613,-2.57893,-5.60148,worsened
+base,M4_linked,migrated_energy_mwh,Cross-site migrated energy,core,MWh,none,179.154,221.175,42.021,23.4552,shift
+base,M4_linked,batch_completion_rate,Batch completion rate,core,%,higher,100,100,0,0,unchanged
+base,M4_linked,renewable_available_mwh,Renewable available energy,diag,MWh,higher,2891.53,2891.53,0,0,unchanged
+base,M4_linked,renewable_accepted_mwh,Renewable accepted energy,diag,MWh,higher,2868.28,2865.19,-3.09333,-0.107846,worsened
+base,M4_linked,dc_energy_mwh,Data-centre electric energy,diag,MWh,lower,930.964,936.776,5.81217,0.624318,worsened
+base,M4_linked,dc_green_energy_mwh,Green energy attributed to DCs,diag,MWh,higher,428.618,407.135,-21.4829,-5.01213,worsened
+base,M4_linked,generation_cost_cny,Generation cost,diag,CNY,lower,162507,163629,1121.85,0.69034,worsened
+base,M4_linked,server_cost_cny,Server cost,diag,CNY,lower,37890.6,39316.2,1425.6,3.76241,worsened
+base,M4_linked,storage_cost_cny,Storage cost,diag,CNY,lower,766.124,766.229,0.105151,0.013725,worsened
+base,M4_linked,migration_cost_cny,Migration cost,diag,CNY,lower,143.249,157.582,14.3325,10.0053,worsened
+base,M4_linked,migration_overhead_mwh,Migration data-transfer overhead,diag,MWh,lower,0.529136,0.57776,0.048624,9.18932,worsened
+base,M4_linked,batch_planned_mwh,Batch planned energy,diag,MWh,none,362.489,356.448,-6.0409,-1.6665,shift
+base,M4_linked,batch_executed_mwh,Batch executed energy,diag,MWh,higher,362.489,356.448,-6.0409,-1.6665,worsened
+base,M4_linked,ac_final_insecure_slots,Final AC-insecure slots,diag,slots,lower,0,0,0,,unchanged
+base,M4_linked,ac_max_loading_after,Max final AC loading,diag,p.u.,lower,0.999459,0.999999,0.000540331,0.0540624,worsened
+base,M4_linked,fallback_count,Safety-fallback slots,diag,slots,lower,0,0,0,,unchanged
+base,M4_linked,ac_feedback_rounds,AC feedback re-solve rounds,diag,rounds,lower,49,33,-16,-32.6531,improved
+base,M4_linked,id_solves,Intraday MILP solves,diag,solves,lower,73,57,-16,-21.9178,improved
+base,M4_linked,milp_time_s,MILP solve time,diag,s,lower,13.8205,13.0802,-0.740304,-5.35655,improved
+base,M4_linked,emissions_intensity_t_per_dcmwh,Emissions per DC electric energy,diag,tCO2/MWh,lower,1.20981,1.20719,-0.00261453,-0.216111,improved
+base,M4_linked,cost_intensity_cny_per_dcmwh,Cost per DC electric energy,diag,CNY/MWh,lower,216.235,217.628,1.39318,0.644288,worsened
+base,M4_linked,batch_per_dc_energy,Batch delivered per DC electric energy,diag,MWh/MWh,higher,0.38937,0.380506,-0.00886443,-2.27661,worsened
+base,M4_linked,tasks_total,Batch tasks,diag,tasks,none,30,30,0,0,shift
+base,M4_linked,runtime_s,MILP pipeline wall time,diag,s,lower,36.5147,28.2974,-8.21736,-22.5042,improved
+stress,M1_fixed_task,curtailment_mwh,Curtailed renewable energy,core,MWh,lower,24.1133,24.0725,-0.040761,-0.16904,improved
+stress,M1_fixed_task,emissions_t,System emissions,core,tCO2,lower,1067.5,1186.14,118.637,11.1135,worsened
+stress,M1_fixed_task,total_cost_cny,Total operating cost,core,CNY,lower,198286,213043,14756.9,7.44221,worsened
+stress,M1_fixed_task,dc_carbon_responsibility_t,DC carbon responsibility,core,tCO2,lower,89.932,139.383,49.4509,54.9869,worsened
+stress,M1_fixed_task,dc_green_matching_rate,Green power matching rate,core,%,higher,44.6345,42.8024,-1.8321,-4.10468,worsened
+stress,M1_fixed_task,migrated_energy_mwh,Cross-site migrated energy,core,MWh,none,0,0,0,,shift
+stress,M1_fixed_task,batch_completion_rate,Batch completion rate,core,%,higher,100,100,0,0,unchanged
+stress,M1_fixed_task,renewable_available_mwh,Renewable available energy,diag,MWh,higher,2891.53,2891.53,0,0,unchanged
+stress,M1_fixed_task,renewable_accepted_mwh,Renewable accepted energy,diag,MWh,higher,2867.42,2867.46,0.040761,0.00142152,improved
+stress,M1_fixed_task,dc_energy_mwh,Data-centre electric energy,diag,MWh,lower,750.803,933.707,182.904,24.3611,worsened
+stress,M1_fixed_task,dc_green_energy_mwh,Green energy attributed to DCs,diag,MWh,higher,335.117,399.649,64.5316,19.2564,improved
+stress,M1_fixed_task,generation_cost_cny,Generation cost,diag,CNY,lower,155566,160692,5125.37,3.29465,worsened
+stress,M1_fixed_task,server_cost_cny,Server cost,diag,CNY,lower,41708.7,51282,9573.3,22.9528,worsened
+stress,M1_fixed_task,storage_cost_cny,Storage cost,diag,CNY,lower,1010.91,1069.1,58.182,5.75538,worsened
+stress,M1_fixed_task,migration_cost_cny,Migration cost,diag,CNY,lower,0,0,0,,unchanged
+stress,M1_fixed_task,migration_overhead_mwh,Migration data-transfer overhead,diag,MWh,lower,0,0,0,,unchanged
+stress,M1_fixed_task,batch_planned_mwh,Batch planned energy,diag,MWh,none,206.928,297.632,90.704,43.8335,shift
+stress,M1_fixed_task,batch_executed_mwh,Batch executed energy,diag,MWh,higher,206.928,297.632,90.704,43.8335,improved
+stress,M1_fixed_task,ac_final_insecure_slots,Final AC-insecure slots,diag,slots,lower,0,0,0,,unchanged
+stress,M1_fixed_task,ac_max_loading_after,Max final AC loading,diag,p.u.,lower,0.999602,0.999724,0.000122254,0.0122302,worsened
+stress,M1_fixed_task,fallback_count,Safety-fallback slots,diag,slots,lower,0,0,0,,unchanged
+stress,M1_fixed_task,ac_feedback_rounds,AC feedback re-solve rounds,diag,rounds,lower,32,35,3,9.375,worsened
+stress,M1_fixed_task,id_solves,Intraday MILP solves,diag,solves,lower,56,59,3,5.35714,worsened
+stress,M1_fixed_task,milp_time_s,MILP solve time,diag,s,lower,2.26454,2.40966,0.145122,6.40846,worsened
+stress,M1_fixed_task,emissions_intensity_t_per_dcmwh,Emissions per DC electric energy,diag,tCO2/MWh,lower,1.42181,1.27035,-0.151459,-10.6525,improved
+stress,M1_fixed_task,cost_intensity_cny_per_dcmwh,Cost per DC electric energy,diag,CNY/MWh,lower,264.098,228.169,-35.9296,-13.6046,improved
+stress,M1_fixed_task,batch_per_dc_energy,Batch delivered per DC electric energy,diag,MWh/MWh,higher,0.275609,0.318764,0.043155,15.658,improved
+stress,M1_fixed_task,tasks_total,Batch tasks,diag,tasks,none,37,63,26,70.2703,shift
+stress,M1_fixed_task,runtime_s,MILP pipeline wall time,diag,s,lower,19.5141,20.4942,0.980119,5.02263,worsened
+stress,M3_no_ac_fb,curtailment_mwh,Curtailed renewable energy,core,MWh,lower,26.9955,33.9444,6.94891,25.741,worsened
+stress,M3_no_ac_fb,emissions_t,System emissions,core,tCO2,lower,1077.39,1287.76,210.367,19.5256,worsened
+stress,M3_no_ac_fb,total_cost_cny,Total operating cost,core,CNY,lower,181524,195174,13650.6,7.51999,worsened
+stress,M3_no_ac_fb,dc_carbon_responsibility_t,DC carbon responsibility,core,tCO2,lower,87.0858,150.162,63.0759,72.4297,worsened
+stress,M3_no_ac_fb,dc_green_matching_rate,Green power matching rate,core,%,higher,44.2444,41.2916,-2.95279,-6.67382,worsened
+stress,M3_no_ac_fb,migrated_energy_mwh,Cross-site migrated energy,core,MWh,none,82.1989,104.043,21.8445,26.5751,shift
+stress,M3_no_ac_fb,batch_completion_rate,Batch completion rate,core,%,higher,99.0567,96.5874,-2.46931,-2.49282,worsened
+stress,M3_no_ac_fb,renewable_available_mwh,Renewable available energy,diag,MWh,higher,2891.53,2891.53,0,0,unchanged
+stress,M3_no_ac_fb,renewable_accepted_mwh,Renewable accepted energy,diag,MWh,higher,2864.54,2857.59,-6.94891,-0.242584,worsened
+stress,M3_no_ac_fb,dc_energy_mwh,Data-centre electric energy,diag,MWh,lower,676.436,851.001,174.564,25.8064,worsened
+stress,M3_no_ac_fb,dc_green_energy_mwh,Green energy attributed to DCs,diag,MWh,higher,299.285,351.392,52.1066,17.4103,improved
+stress,M3_no_ac_fb,generation_cost_cny,Generation cost,diag,CNY,lower,150660,155197,4537.3,3.01162,worsened
+stress,M3_no_ac_fb,server_cost_cny,Server cost,diag,CNY,lower,29792.4,38646.3,8853.9,29.7187,worsened
+stress,M3_no_ac_fb,storage_cost_cny,Storage cost,diag,CNY,lower,998.038,1203.7,205.658,20.6062,worsened
+stress,M3_no_ac_fb,migration_cost_cny,Migration cost,diag,CNY,lower,73.5775,127.287,53.709,72.9965,worsened
+stress,M3_no_ac_fb,migration_overhead_mwh,Migration data-transfer overhead,diag,MWh,lower,0.253949,0.195722,-0.0582275,-22.9288,improved
+stress,M3_no_ac_fb,batch_planned_mwh,Batch planned energy,diag,MWh,none,206.928,297.632,90.704,43.8335,shift
+stress,M3_no_ac_fb,batch_executed_mwh,Batch executed energy,diag,MWh,higher,204.976,287.475,82.4989,40.248,improved
+stress,M3_no_ac_fb,ac_final_insecure_slots,Final AC-insecure slots,diag,slots,lower,0,0,0,,unchanged
+stress,M3_no_ac_fb,ac_max_loading_after,Max final AC loading,diag,p.u.,lower,0.992482,0.990123,-0.00235881,-0.237668,improved
+stress,M3_no_ac_fb,fallback_count,Safety-fallback slots,diag,slots,lower,24,24,0,0,unchanged
+stress,M3_no_ac_fb,ac_feedback_rounds,AC feedback re-solve rounds,diag,rounds,lower,0,0,0,,unchanged
+stress,M3_no_ac_fb,id_solves,Intraday MILP solves,diag,solves,lower,32,40,8,25,worsened
+stress,M3_no_ac_fb,milp_time_s,MILP solve time,diag,s,lower,8.13241,33.6102,25.4778,313.287,worsened
+stress,M3_no_ac_fb,emissions_intensity_t_per_dcmwh,Emissions per DC electric energy,diag,tCO2/MWh,lower,1.59275,1.51323,-0.0795172,-4.99246,improved
+stress,M3_no_ac_fb,cost_intensity_cny_per_dcmwh,Cost per DC electric energy,diag,CNY/MWh,lower,268.353,229.347,-39.0061,-14.5354,improved
+stress,M3_no_ac_fb,batch_per_dc_energy,Batch delivered per DC electric energy,diag,MWh/MWh,higher,0.303024,0.337809,0.0347848,11.4792,improved
+stress,M3_no_ac_fb,tasks_total,Batch tasks,diag,tasks,none,21,30,9,42.8571,shift
+stress,M3_no_ac_fb,runtime_s,MILP pipeline wall time,diag,s,lower,15.9698,40.2303,24.2606,151.916,worsened
+stress,M4_linked,curtailment_mwh,Curtailed renewable energy,core,MWh,lower,25.5597,23.345,-2.21475,-8.66498,improved
+stress,M4_linked,emissions_t,System emissions,core,tCO2,lower,1041.49,1193.79,152.295,14.6227,worsened
+stress,M4_linked,total_cost_cny,Total operating cost,core,CNY,lower,182336,197074,14738.7,8.08329,worsened
+stress,M4_linked,dc_carbon_responsibility_t,DC carbon responsibility,core,tCO2,lower,87.9795,139.76,51.7804,58.855,worsened
+stress,M4_linked,dc_green_matching_rate,Green power matching rate,core,%,higher,44.0918,41.7535,-2.3383,-5.30325,worsened
+stress,M4_linked,migrated_energy_mwh,Cross-site migrated energy,core,MWh,none,79.4162,102.531,23.1152,29.1063,shift
+stress,M4_linked,batch_completion_rate,Batch completion rate,core,%,higher,100,100,0,0,unchanged
+stress,M4_linked,renewable_available_mwh,Renewable available energy,diag,MWh,higher,2891.53,2891.53,0,0,unchanged
+stress,M4_linked,renewable_accepted_mwh,Renewable accepted energy,diag,MWh,higher,2865.97,2868.19,2.21475,0.0772773,improved
+stress,M4_linked,dc_energy_mwh,Data-centre electric energy,diag,MWh,lower,677.924,860.089,182.165,26.8711,worsened
+stress,M4_linked,dc_green_energy_mwh,Green energy attributed to DCs,diag,MWh,higher,298.908,359.117,60.2085,20.1428,improved
+stress,M4_linked,generation_cost_cny,Generation cost,diag,CNY,lower,151510,157075,5564.23,3.67251,worsened
+stress,M4_linked,server_cost_cny,Server cost,diag,CNY,lower,29792.4,38646.3,8853.9,29.7187,worsened
+stress,M4_linked,storage_cost_cny,Storage cost,diag,CNY,lower,968.029,1227.99,259.958,26.8544,worsened
+stress,M4_linked,migration_cost_cny,Migration cost,diag,CNY,lower,64.741,125.368,60.6265,93.6447,worsened
+stress,M4_linked,migration_overhead_mwh,Migration data-transfer overhead,diag,MWh,lower,0.257117,0.301174,0.0440565,17.1348,worsened
+stress,M4_linked,batch_planned_mwh,Batch planned energy,diag,MWh,none,206.928,297.632,90.704,43.8335,shift
+stress,M4_linked,batch_executed_mwh,Batch executed energy,diag,MWh,higher,206.928,297.632,90.704,43.8335,improved
+stress,M4_linked,ac_final_insecure_slots,Final AC-insecure slots,diag,slots,lower,0,0,0,,unchanged
+stress,M4_linked,ac_max_loading_after,Max final AC loading,diag,p.u.,lower,0.999971,0.999549,-0.000421567,-0.0421579,improved
+stress,M4_linked,fallback_count,Safety-fallback slots,diag,slots,lower,0,0,0,,unchanged
+stress,M4_linked,ac_feedback_rounds,AC feedback re-solve rounds,diag,rounds,lower,34,52,18,52.9412,worsened
+stress,M4_linked,id_solves,Intraday MILP solves,diag,solves,lower,58,81,23,39.6552,worsened
+stress,M4_linked,milp_time_s,MILP solve time,diag,s,lower,89.8336,1125.69,1035.85,1153.08,worsened
+stress,M4_linked,emissions_intensity_t_per_dcmwh,Emissions per DC electric energy,diag,tCO2/MWh,lower,1.5363,1.38798,-0.148316,-9.65415,improved
+stress,M4_linked,cost_intensity_cny_per_dcmwh,Cost per DC electric energy,diag,CNY/MWh,lower,268.962,229.132,-39.8294,-14.8086,improved
+stress,M4_linked,batch_per_dc_energy,Batch delivered per DC electric energy,diag,MWh/MWh,higher,0.305238,0.346048,0.0408099,13.3699,improved
+stress,M4_linked,tasks_total,Batch tasks,diag,tasks,none,21,30,9,42.8571,shift
+stress,M4_linked,runtime_s,MILP pipeline wall time,diag,s,lower,104.973,1144.6,1039.63,990.379,worsened
+stress_matched,M1_fixed_task,curtailment_mwh,Curtailed renewable energy,core,MWh,lower,24.1133,25.5314,1.41816,5.88126,worsened
+stress_matched,M1_fixed_task,emissions_t,System emissions,core,tCO2,lower,1067.5,1073.92,6.41706,0.601129,worsened
+stress_matched,M1_fixed_task,total_cost_cny,Total operating cost,core,CNY,lower,198286,199623,1337.36,0.674458,worsened
+stress_matched,M1_fixed_task,dc_carbon_responsibility_t,DC carbon responsibility,core,tCO2,lower,89.932,100.339,10.4073,11.5724,worsened
+stress_matched,M1_fixed_task,dc_green_matching_rate,Green power matching rate,core,%,higher,44.6345,45.0843,0.449852,1.00786,improved
+stress_matched,M1_fixed_task,migrated_energy_mwh,Cross-site migrated energy,core,MWh,none,0,-2.84217e-14,-2.84217e-14,,shift
+stress_matched,M1_fixed_task,batch_completion_rate,Batch completion rate,core,%,higher,100,100,0,0,unchanged
+stress_matched,M1_fixed_task,renewable_available_mwh,Renewable available energy,diag,MWh,higher,2891.53,2891.53,0,0,unchanged
+stress_matched,M1_fixed_task,renewable_accepted_mwh,Renewable accepted energy,diag,MWh,higher,2867.42,2866,-1.41816,-0.0494578,worsened
+stress_matched,M1_fixed_task,dc_energy_mwh,Data-centre electric energy,diag,MWh,lower,750.803,759.222,8.41889,1.12132,worsened
+stress_matched,M1_fixed_task,dc_green_energy_mwh,Green energy attributed to DCs,diag,MWh,higher,335.117,342.29,7.17311,2.14048,improved
+stress_matched,M1_fixed_task,generation_cost_cny,Generation cost,diag,CNY,lower,155566,156193,627.062,0.403083,worsened
+stress_matched,M1_fixed_task,server_cost_cny,Server cost,diag,CNY,lower,41708.7,42203.7,495,1.1868,worsened
+stress_matched,M1_fixed_task,storage_cost_cny,Storage cost,diag,CNY,lower,1010.91,1226.21,215.293,21.2969,worsened
+stress_matched,M1_fixed_task,migration_cost_cny,Migration cost,diag,CNY,lower,0,0,0,,unchanged
+stress_matched,M1_fixed_task,migration_overhead_mwh,Migration data-transfer overhead,diag,MWh,lower,0,0,0,,unchanged
+stress_matched,M1_fixed_task,batch_planned_mwh,Batch planned energy,diag,MWh,none,206.928,208.705,1.7766,0.858558,shift
+stress_matched,M1_fixed_task,batch_executed_mwh,Batch executed energy,diag,MWh,higher,206.928,208.705,1.7766,0.858558,improved
+stress_matched,M1_fixed_task,ac_final_insecure_slots,Final AC-insecure slots,diag,slots,lower,0,0,0,,unchanged
+stress_matched,M1_fixed_task,ac_max_loading_after,Max final AC loading,diag,p.u.,lower,0.999602,0.998772,-0.00082971,-0.0830041,improved
+stress_matched,M1_fixed_task,fallback_count,Safety-fallback slots,diag,slots,lower,0,0,0,,unchanged
+stress_matched,M1_fixed_task,ac_feedback_rounds,AC feedback re-solve rounds,diag,rounds,lower,32,34,2,6.25,worsened
+stress_matched,M1_fixed_task,id_solves,Intraday MILP solves,diag,solves,lower,56,58,2,3.57143,worsened
+stress_matched,M1_fixed_task,milp_time_s,MILP solve time,diag,s,lower,2.26454,2.02504,-0.2395,-10.5761,improved
+stress_matched,M1_fixed_task,emissions_intensity_t_per_dcmwh,Emissions per DC electric energy,diag,tCO2/MWh,lower,1.42181,1.4145,-0.0073141,-0.514421,improved
+stress_matched,M1_fixed_task,cost_intensity_cny_per_dcmwh,Cost per DC electric energy,diag,CNY/MWh,lower,264.098,262.931,-1.16706,-0.441905,improved
+stress_matched,M1_fixed_task,batch_per_dc_energy,Batch delivered per DC electric energy,diag,MWh/MWh,higher,0.275609,0.274893,-0.00071616,-0.259846,worsened
+stress_matched,M1_fixed_task,tasks_total,Batch tasks,diag,tasks,none,37,52,15,40.5405,shift
+stress_matched,M1_fixed_task,runtime_s,MILP pipeline wall time,diag,s,lower,19.5141,17.1018,-2.41221,-12.3614,improved
+stress_matched,M3_no_ac_fb,curtailment_mwh,Curtailed renewable energy,core,MWh,lower,26.9955,26.7402,-0.255258,-0.945557,improved
+stress_matched,M3_no_ac_fb,emissions_t,System emissions,core,tCO2,lower,1077.39,1079.42,2.0276,0.188196,worsened
+stress_matched,M3_no_ac_fb,total_cost_cny,Total operating cost,core,CNY,lower,181524,183730,2206.54,1.21557,worsened
+stress_matched,M3_no_ac_fb,dc_carbon_responsibility_t,DC carbon responsibility,core,tCO2,lower,87.0858,87.7084,0.622628,0.71496,worsened
+stress_matched,M3_no_ac_fb,dc_green_matching_rate,Green power matching rate,core,%,higher,44.2444,45.8233,1.57883,3.56844,improved
+stress_matched,M3_no_ac_fb,migrated_energy_mwh,Cross-site migrated energy,core,MWh,none,82.1989,96.0504,13.8515,16.8512,shift
+stress_matched,M3_no_ac_fb,batch_completion_rate,Batch completion rate,core,%,higher,99.0567,97.0514,-2.00528,-2.02438,worsened
+stress_matched,M3_no_ac_fb,renewable_available_mwh,Renewable available energy,diag,MWh,higher,2891.53,2891.53,0,0,unchanged
+stress_matched,M3_no_ac_fb,renewable_accepted_mwh,Renewable accepted energy,diag,MWh,higher,2864.54,2864.79,0.255258,0.00891097,improved
+stress_matched,M3_no_ac_fb,dc_energy_mwh,Data-centre electric energy,diag,MWh,lower,676.436,686.163,9.72609,1.43784,worsened
+stress_matched,M3_no_ac_fb,dc_green_energy_mwh,Green energy attributed to DCs,diag,MWh,higher,299.285,314.422,15.1366,5.05759,improved
+stress_matched,M3_no_ac_fb,generation_cost_cny,Generation cost,diag,CNY,lower,150660,151426,766.103,0.508499,worsened
+stress_matched,M3_no_ac_fb,server_cost_cny,Server cost,diag,CNY,lower,29792.4,31168.5,1376.1,4.61896,worsened
+stress_matched,M3_no_ac_fb,storage_cost_cny,Storage cost,diag,CNY,lower,998.038,1002.01,3.97162,0.397943,worsened
+stress_matched,M3_no_ac_fb,migration_cost_cny,Migration cost,diag,CNY,lower,73.5775,133.945,60.3675,82.0461,worsened
+stress_matched,M3_no_ac_fb,migration_overhead_mwh,Migration data-transfer overhead,diag,MWh,lower,0.253949,0.332936,0.0789865,31.1032,worsened
+stress_matched,M3_no_ac_fb,batch_planned_mwh,Batch planned energy,diag,MWh,none,206.928,208.705,1.7766,0.858558,shift
+stress_matched,M3_no_ac_fb,batch_executed_mwh,Batch executed energy,diag,MWh,higher,204.976,202.551,-2.42528,-1.1832,worsened
+stress_matched,M3_no_ac_fb,ac_final_insecure_slots,Final AC-insecure slots,diag,slots,lower,0,0,0,,unchanged
+stress_matched,M3_no_ac_fb,ac_max_loading_after,Max final AC loading,diag,p.u.,lower,0.992482,0.993418,0.000935887,0.0942977,worsened
+stress_matched,M3_no_ac_fb,fallback_count,Safety-fallback slots,diag,slots,lower,24,24,0,0,unchanged
+stress_matched,M3_no_ac_fb,ac_feedback_rounds,AC feedback re-solve rounds,diag,rounds,lower,0,0,0,,unchanged
+stress_matched,M3_no_ac_fb,id_solves,Intraday MILP solves,diag,solves,lower,32,32,0,0,unchanged
+stress_matched,M3_no_ac_fb,milp_time_s,MILP solve time,diag,s,lower,8.13241,41.5731,33.4407,411.202,worsened
+stress_matched,M3_no_ac_fb,emissions_intensity_t_per_dcmwh,Emissions per DC electric energy,diag,tCO2/MWh,lower,1.59275,1.57312,-0.0196216,-1.23193,improved
+stress_matched,M3_no_ac_fb,cost_intensity_cny_per_dcmwh,Cost per DC electric energy,diag,CNY/MWh,lower,268.353,267.765,-0.588029,-0.219125,improved
+stress_matched,M3_no_ac_fb,batch_per_dc_energy,Batch delivered per DC electric energy,diag,MWh/MWh,higher,0.303024,0.295194,-0.0078298,-2.58389,worsened
+stress_matched,M3_no_ac_fb,tasks_total,Batch tasks,diag,tasks,none,21,21,0,0,shift
+stress_matched,M3_no_ac_fb,runtime_s,MILP pipeline wall time,diag,s,lower,15.9698,47.055,31.0852,194.65,worsened
+stress_matched,M4_linked,curtailment_mwh,Curtailed renewable energy,core,MWh,lower,25.5597,24.6028,-0.956964,-3.74403,improved
+stress_matched,M4_linked,emissions_t,System emissions,core,tCO2,lower,1041.49,1049.07,7.58191,0.727986,worsened
+stress_matched,M4_linked,total_cost_cny,Total operating cost,core,CNY,lower,182336,185010,2674.67,1.46689,worsened
+stress_matched,M4_linked,dc_carbon_responsibility_t,DC carbon responsibility,core,tCO2,lower,87.9795,89.8263,1.84673,2.09904,worsened
+stress_matched,M4_linked,dc_green_matching_rate,Green power matching rate,core,%,higher,44.0918,45.6482,1.55643,3.52997,improved
+stress_matched,M4_linked,migrated_energy_mwh,Cross-site migrated energy,core,MWh,none,79.4162,144.618,65.2021,82.1018,shift
+stress_matched,M4_linked,batch_completion_rate,Batch completion rate,core,%,higher,100,100,0,0,unchanged
+stress_matched,M4_linked,renewable_available_mwh,Renewable available energy,diag,MWh,higher,2891.53,2891.53,0,0,unchanged
+stress_matched,M4_linked,renewable_accepted_mwh,Renewable accepted energy,diag,MWh,higher,2865.97,2866.93,0.956964,0.0333906,improved
+stress_matched,M4_linked,dc_energy_mwh,Data-centre electric energy,diag,MWh,lower,677.924,692.08,14.157,2.08828,worsened
+stress_matched,M4_linked,dc_green_energy_mwh,Green energy attributed to DCs,diag,MWh,higher,298.908,315.922,17.0138,5.69197,improved
+stress_matched,M4_linked,generation_cost_cny,Generation cost,diag,CNY,lower,151510,152563,1053.03,0.695024,worsened
+stress_matched,M4_linked,server_cost_cny,Server cost,diag,CNY,lower,29792.4,31168.5,1376.1,4.61896,worsened
+stress_matched,M4_linked,storage_cost_cny,Storage cost,diag,CNY,lower,968.029,1131.74,163.71,16.9117,worsened
+stress_matched,M4_linked,migration_cost_cny,Migration cost,diag,CNY,lower,64.741,146.566,81.8245,126.387,worsened
+stress_matched,M4_linked,migration_overhead_mwh,Migration data-transfer overhead,diag,MWh,lower,0.257117,0.529503,0.272385,105.938,worsened
+stress_matched,M4_linked,batch_planned_mwh,Batch planned energy,diag,MWh,none,206.928,208.705,1.7766,0.858558,shift
+stress_matched,M4_linked,batch_executed_mwh,Batch executed energy,diag,MWh,higher,206.928,208.705,1.7766,0.858558,improved
+stress_matched,M4_linked,ac_final_insecure_slots,Final AC-insecure slots,diag,slots,lower,0,0,0,,unchanged
+stress_matched,M4_linked,ac_max_loading_after,Max final AC loading,diag,p.u.,lower,0.999971,0.999331,-0.000639828,-0.0639847,improved
+stress_matched,M4_linked,fallback_count,Safety-fallback slots,diag,slots,lower,0,0,0,,unchanged
+stress_matched,M4_linked,ac_feedback_rounds,AC feedback re-solve rounds,diag,rounds,lower,34,37,3,8.82353,worsened
+stress_matched,M4_linked,id_solves,Intraday MILP solves,diag,solves,lower,58,61,3,5.17241,worsened
+stress_matched,M4_linked,milp_time_s,MILP solve time,diag,s,lower,89.8336,330.459,240.625,267.856,worsened
+stress_matched,M4_linked,emissions_intensity_t_per_dcmwh,Emissions per DC electric energy,diag,tCO2/MWh,lower,1.5363,1.51583,-0.0204707,-1.33247,improved
+stress_matched,M4_linked,cost_intensity_cny_per_dcmwh,Cost per DC electric energy,diag,CNY/MWh,lower,268.962,267.325,-1.63711,-0.608677,improved
+stress_matched,M4_linked,batch_per_dc_energy,Batch delivered per DC electric energy,diag,MWh/MWh,higher,0.305238,0.301562,-0.00367681,-1.20457,worsened
+stress_matched,M4_linked,tasks_total,Batch tasks,diag,tasks,none,21,21,0,0,shift
+stress_matched,M4_linked,runtime_s,MILP pipeline wall time,diag,s,lower,104.973,344.211,239.238,227.905,worsened

@@ -19,5 +19,38 @@
     ]
   },
   "total_runtime_s": 4334.884808778763,
-  "passed": true
+  "passed": true,
+  "exp5_ieee14_5dc": {
+    "passed": true,
+    "runs": [
+      {
+        "tag": "exp5_ieee14_5dc/base",
+        "output_dir": "R:\\支撑绿电消纳的电-算-碳协同联动机制--5\\results\\paper_final\\exp5_ieee14_5dc\\base",
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "tag": "exp5_ieee14_5dc/stress",
+        "output_dir": "R:\\支撑绿电消纳的电-算-碳协同联动机制--5\\results\\paper_final\\exp5_ieee14_5dc\\stress",
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "tag": "exp5_ieee14_5dc/stress_matched",
+        "output_dir": "R:\\支撑绿电消纳的电-算-碳协同联动机制--5\\results\\paper_final\\exp5_ieee14_5dc\\stress_matched",
+        "ok": true,
+        "errors": [],
+        "warnings": []
+      }
+    ]
+  },
+  "last_run": {
+    "experiments": [
+      "exp5_matched"
+    ],
+    "total_runtime_s": 410.62233710289,
+    "passed": true
+  }
 }

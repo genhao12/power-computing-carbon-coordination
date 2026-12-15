@@ -1,0 +1,29 @@
+{
+  "cases": 4,
+  "total": 96,
+  "reference_counts": {
+    "total": 16,
+    "by_status": {
+      "OPTIMAL": 13,
+      "TIME_LIMIT": 3
+    },
+    "by_outcome": {
+      "optimal": 13,
+      "incumbent": 3
+    }
+  },
+  "probe_counts": {
+    "total": 80,
+    "by_status": {
+      "NO_SOLUTION_4": 34,
+      "NO_SOLUTION_9": 10,
+      "OPTIMAL": 36
+    },
+    "by_outcome": {
+      "no_incumbent_unknown": 44,
+      "optimal": 36
+    }
+  },
+  "coverage_complete": true,
+  "all_references_optimal": false
+}

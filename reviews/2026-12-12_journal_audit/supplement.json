@@ -1,0 +1,88 @@
+{
+  "Risk": {
+    "full": {
+      "wind": 0.10195493137363264,
+      "pv_system": 0.6413558577690646,
+      "pv_idc": 0.603119254301621
+    },
+    "first_365": {
+      "wind": 0.11485270859797721,
+      "pv_system": 0.6412061153646433,
+      "pv_idc": 0.5890194338101017
+    },
+    "equal_2023": true,
+    "time": [
+      [
+        "Asia/Shanghai",
+        "2023-01-01T00:00"
+      ],
+      [
+        "Asia/Shanghai",
+        "2023-01-01T00:00"
+      ],
+      [
+        "Asia/Shanghai",
+        "2023-01-01T00:00"
+      ],
+      [
+        "Asia/Shanghai",
+        "2023-01-01T00:00"
+      ],
+      [
+        "Asia/Shanghai",
+        "2023-01-01T00:00"
+      ]
+    ]
+  },
+  "offset_hours": {
+    "14": 30
+  },
+  "too_small": [
+    "ALI-V2020-001",
+    "ALI-V2020-002",
+    "ALI-V2020-026"
+  ],
+  "scale": {
+    "before": 15,
+    "after": {
+      "30024.0": 20,
+      "30030.0": 15
+    }
+  },
+  "short_spans": {
+    "S4": 165
+  },
+  "regular_cef": {
+    "hours": 24,
+    "original_nonzero": 23,
+    "original_residual_sum": 18.995625140907457,
+    "max_residual": 2.800250987292891,
+    "adjusted_residual_max": 2.1316282072803006e-14,
+    "n_changed": 86,
+    "max_ci_delta": 0.00637028179920443
+  },
+  "weather_cef": {
+    "hours": 1200,
+    "original_nonzero": 1139,
+    "original_residual_sum": 1337.7506385350443,
+    "max_residual": 6.266819759665239,
+    "adjusted_residual_max": 8.526512829121202e-14,
+    "n_changed": 4355,
+    "max_ci_delta": 0.033924833060403364
+  },
+  "example": {
+    "substitution": 2.1782431819654775,
+    "errors": {
+      "vm": 0.0,
+      "va_deg": 0.0,
+      "qg": 0.0,
+      "loading": 0.0,
+      "total_loss_mw": 0.0
+    },
+    "loading": 0.9966825374400929,
+    "q1": 4.043252084891458,
+    "min_vm": 0.9700593515417577,
+    "max_vm": 1.0309646579974379,
+    "loss": 4.4149878289975
+  }
+}

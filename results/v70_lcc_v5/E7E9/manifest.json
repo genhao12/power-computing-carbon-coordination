@@ -1,0 +1,9 @@
+{
+  "experiment": "E7-E9",
+  "e7_arms": 10,
+  "e8_arms": 100,
+  "e8_days": 50,
+  "status": "completed",
+  "code": "v70_lcc_v5/exp_e7_e9.py",
+  "note": "W2 branch 7-8 40 vs 48 MVA; A/B groups; same cap and A40 schedule"
+}

@@ -1,0 +1,32 @@
+{
+  "runs": 200,
+  "A40-H": {
+    "runs": 50,
+    "failed": 24,
+    "accepted": 3,
+    "infeasible": 24,
+    "carbon_overrun": 23
+  },
+  "B40-H": {
+    "runs": 50,
+    "failed": 23,
+    "accepted": 7,
+    "infeasible": 23,
+    "carbon_overrun": 20
+  },
+  "A48-H": {
+    "runs": 50,
+    "failed": 8,
+    "accepted": 9,
+    "infeasible": 8,
+    "carbon_overrun": 33
+  },
+  "B48-H": {
+    "runs": 50,
+    "failed": 10,
+    "accepted": 9,
+    "infeasible": 10,
+    "carbon_overrun": 31
+  },
+  "accepted_total": 28
+}

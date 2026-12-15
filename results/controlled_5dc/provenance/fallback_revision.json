@@ -1,0 +1,5 @@
+{
+  "before": "ea78676173bd3373ae2aae38f542045e8ee22ad828ffd08850b321af7a78e847",
+  "after": "7393a34600d95b50f8823afe6a256ce417919c5483f6b23dcc3bce28f10bd976",
+  "condition": "Only before rows with zero actual batch and interactive shedding and consistent penalties may be reused. All other affected schedules must be recomputed."
+}

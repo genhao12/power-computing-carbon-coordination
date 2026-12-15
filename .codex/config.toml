@@ -1,0 +1,6 @@
+# 本项目的主会话与六个角色共用同一型号。
+model = "gpt-6.3-astra"
+
+[agents]
+max_threads = 6
+max_depth = 1

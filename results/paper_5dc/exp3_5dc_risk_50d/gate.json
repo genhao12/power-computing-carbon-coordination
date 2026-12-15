@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "errors": [],
+  "n_rows": 200,
+  "failed_days": [],
+  "missing_days": [],
+  "n_days_expected": 50,
+  "n_days_done": 50,
+  "resumed_days": 0,
+  "ac_insecure_days": 0
+}

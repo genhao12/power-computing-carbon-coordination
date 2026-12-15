@@ -1,0 +1,18 @@
+{
+  "row": {
+    "day": "2023-07-19",
+    "group": "B48-H",
+    "attempt": 2,
+    "cap_t": 2351.568492197649,
+    "failed": true,
+    "reason": "hard_infeasible_slot_13",
+    "curtail": null,
+    "emissions": null,
+    "completion": null,
+    "ac": null,
+    "hard_accept": false,
+    "fail_reason": "slot_infeasible",
+    "overrun": null
+  },
+  "attempts": 2
+}

@@ -1,0 +1,11 @@
+﻿experiment,status,eligible,n
+E1a,executed,False,3
+E1a,executed,True,45
+E1b,executed,False,1
+E1b,executed,True,11
+E2a,executed,True,28
+E2b,executed,True,16
+E2c,executed,True,16
+E3,executed,False,2
+E3,executed,True,7
+E4,executed,True,12

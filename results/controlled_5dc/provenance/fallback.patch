@@ -1,0 +1,73 @@
+--- initial/runner.py
++++ current/runner.py
+@@ -1365,7 +1365,8 @@
+             batt_ch = fb["batt_ch"]
+             ice_ch = fb["ice_ch"]
+             ren_exec = np.clip(fb["ren"], 0.0, avail_vec)
+-            batch_tasks = fb["batch_energy_by_task"]
++            # Keep the pre-shed amounts here. The state update below deducts
++            # shed_batch_by_task once; fb's batch_energy_by_task is already net.
+             interactive = (interactive if fb["interactive_mw"] is None else fb["interactive_mw"])
+             audit_exec = fb["final_audit"]
+             pg_exec = audit_exec["pg"]
+@@ -1804,6 +1805,8 @@
+             carbon_source = "exogenous carbon cap; actual executed emissions exceed the cap"
+     dc_carbon_cost = carbon_price * dc_carbon
+     task_shortfall = max(planned_batch - executed_batch, 0.0)
++    penalty = (task_shortfall * float(cfg["workload"]["drop_penalty_cny_per_mwh"])
++               + shed_int * float(cfg["workload"]["interactive_miss_penalty_cny_per_mwh"]))
+     sla_met = bool(on_time == len(scenario.tasks) and incomplete <= 1e-6
+                    and task_shortfall <= 1e-6 and shed_int <= 1e-6)
+     metrics = {
+@@ -1835,10 +1838,9 @@
+         "tasks_on_time": on_time,
+         "tasks_total": len(scenario.tasks),
+         "interactive_shed_mwh": shed_int,
+-        "sla_penalty_cny": (max(planned_batch - executed_batch, 0.0) + shed_int)
+-                           * float(cfg["workload"]["drop_penalty_cny_per_mwh"]),
++        "sla_penalty_cny": penalty,
+         "total_cost_incl_sla_cny": (gen_cost + server_cost + storage_cost + mig_cost
+-                                    + (dropped + shed_int) * float(cfg["workload"]["drop_penalty_cny_per_mwh"])),
++                                    + penalty),
+         "cost_basis": "generation+server+storage+migration; SLA penalty separate",
+         "fallback_count": len(fallbacks),
+         "fallback_shed_batch_mwh": shed_batch,
+--- initial/run_controlled.py
++++ current/run_controlled.py
+@@ -30,6 +30,23 @@
+         h.update(f.name.encode())
+         h.update(f.read_bytes())
+     return h.hexdigest()
++
++
++def checkpoint_valid(m, stamp):
++    if m["protocol"] == stamp:
++        return True
++    # The first batch was started before the correction of post-fallback
++    # bookkeeping. Reuse requires an explicitly recorded pair of revisions.
++    receipt = OUT / "provenance" / "fallback_revision.json"
++    if not receipt.exists():
++        return False
++    rev = json.loads(receipt.read_text(encoding="utf-8"))
++    if (m["protocol"], stamp) != (rev["before"], rev["after"]):
++        return False
++    if m["status"] != "executed":
++        return m["status"] in ("no_fixed_reference", "day_ahead_failed")
++    return (m["fallback_shed_batch_mwh"] == 0 and m["interactive_shed_mwh"] == 0
++            and abs(m["total_cost_incl_sla_cny"] - m["total_cost_cny"] - m["sla_penalty_cny"]) < 1e-6)
+ 
+ 
+ def evidence(path, sc, arm, profile):
+@@ -123,9 +140,9 @@
+             path = OUT/group/case.name/mode/"result.json"
+             if path.exists():
+                 old = json.loads(path.read_text(encoding="utf-8"))
+-                if old.get("protocol") != stamp:
+-                    raise RuntimeError("stale result, archive before recomputing: %s" % path)
+-                continue
++                if checkpoint_valid(old, stamp):
++                    continue
++                raise RuntimeError("incompatible checkpoint: %s" % path)
+             pending.append((group,case,mode,stamp))
+     # Get the diagnostic and both paired controls first, then distribute long cases.
+     pending.sort(key=lambda j: (j[1].name!="2023-04-10", j[0]!="main", j[0]!="weather"))

@@ -1,0 +1,11 @@
+{
+  "group": "window",
+  "case": "d2_s50",
+  "treatment": "S0",
+  "protocol": "9f83eed09b0e479852bcc6da368b3c1a1bbca8645a86f471cae36705d7fbc4f9",
+  "input_hash": "c77b9ea6d306c66b758ad544bf63c4dcb8d85fd6b11a6f49abb01c7a10a8710d",
+  "non_grid_hash": "09e1e6f5305e5675a931c0d257bcb91196dc045dae309ede118006825c13c253",
+  "requested_mwh": 356.4484999999999,
+  "gurobi": "10.0.1",
+  "status": "no_fixed_reference"
+}

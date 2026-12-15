@@ -1,0 +1,17 @@
+{
+  "verified_days": 542,
+  "verified_hours": 13008,
+  "original_bound_violations": 5947,
+  "corrected_hours": 8407,
+  "original_cases_affected": 486,
+  "original_q_violations": 2704,
+  "excluded_ac_days": 0,
+  "unresolved_slots": 0,
+  "sha256": {
+    "summary.csv": "ce52f82f05c10dc1d32c840b5c4ba20c4df6ecc4dd9df6850efb362daf7555e1",
+    "verified_summary.csv": "21bbff5036290de55bd7642cfefe87fba373ac175eb6edf244c08e46a706384d",
+    "power_corrections.csv": "8bca6f57ebd088213725a8c7f2c95545e21d74945544baa46a37405bce7206ce",
+    "power_check.csv": "54fce647fecda9857af922e15dd8437d5f87c48bd0da0f728c70e273f5714698",
+    "power_hourly.csv": "82c09b156cbed36675066f2a94b1125ab7d1b437131fb7ee8806c17b3f647167"
+  }
+}

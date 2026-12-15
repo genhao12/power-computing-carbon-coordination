@@ -1,0 +1,12 @@
+{
+  "protocol": "c56a3a52934286f6687257c2ea537400f6f7356927f1fb5e720e69941dfc46e0",
+  "created": "2026-12-14",
+  "task_suffix": "_w4",
+  "da_time_limit": 30.0,
+  "id_time_limit": 8.0,
+  "mip_gap": 0.001,
+  "pythonhashseed": "0",
+  "grid": "E1a/E1b/E2a/E2b/E2c/E3/E4 = 141 cells",
+  "source": "Alibaba task-level reconstruction with conservative 4h deadline aggregation",
+  "note": "aggregation group deadline is the minimum member deadline; exact-window validation is kept separately"
+}

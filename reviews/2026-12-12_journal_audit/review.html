@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投稿前同行评审 | 五站配对实验</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{--ink:#152f41;--ink2:#3f5564;--line:#d7dfdf;--green:#076d63;--red:#a03b2b;background:#f4f6f6;color:var(--ink);margin:0;font:16px/1.88 "Microsoft YaHei UI","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:242px minmax(0,1fr);max-width:1360px;margin:auto;background:white;min-height:100vh;box-shadow:0 2px 18px #16324b0b}
+aside{background:#102e40;color:white;min-width:0}nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:38px 16px 22px;font-size:14px}
+nav b{display:block;letter-spacing:2px;margin:0 12px 18px;font-size:16px}nav .tag{margin:0 12px 20px;color:#98c8c4;font-size:12px;letter-spacing:.6px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-color:#b5d1cb}a:hover{text-decoration-color:currentColor}
+nav a{display:block;padding:7px 10px;text-decoration:none;color:#eff7fb;border-radius:4px;line-height:1.55}
+nav .sub{padding:5px 10px 5px 23px;color:#bdd6de;font-size:13px}nav a:hover,nav a.here{background:#254d5d;color:white}nav hr{border:0;border-top:1px solid #335361;margin:19px 9px}
+article{min-width:0;padding:52px clamp(24px,5vw,78px) 80px;overflow-wrap:anywhere}h1{line-height:1.38;font-size:clamp(26px,2.6vw,40px);max-width:24em;letter-spacing:.02em;margin:.5em 0 .8em}
+h2{margin:2.3em 0 .8em;padding-top:18px;font-size:25px;border-top:2px solid #23465a;line-height:1.5}
+h3{font-size:20px;line-height:1.55;margin:1.85em 0 .7em}h3.crit{color:#893929}h3.major{color:#145858}
+p,li{color:var(--ink2)}p{margin:.9em 0}strong{color:var(--ink)}li{margin-bottom:8px}ul{padding-left:22px}
+.start{font-size:13px;display:flex;align-items:center;gap:12px;color:var(--green);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.start:before{content:'';width:32px;height:4px;background:var(--green)}article>p:first-of-type{display:none}
+article>p:nth-of-type(2){background:#fff6ef;color:#723926;padding:14px 18px;border-left:4px solid #b54b31}article>p:nth-of-type(2) strong{color:#883723}
+code{font:90% Consolas,monospace;background:#eef3f5;border-radius:4px;padding:2px 4px;word-break:break-word}
+.tablebox{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:11px 12px}tr:last-child td{border-bottom:0}th{background:#e6f0f0;color:#204958;white-space:nowrap}tr:nth-child(even) td{background:#f8fafa}td:first-child{min-width:95px;font-weight:600}td[style]{white-space:nowrap}td strong{color:#22495c}
+figure{margin:30px 0;border:1px solid #c7d7d9;border-radius:9px;padding:24px;background:linear-gradient(155deg,#f6faf9,#fff)}
+figure h2{border:none;margin:0;padding:0;font-size:21px}figure p{font-size:13px;margin:6px 0 14px;line-height:1.65}
+.buttons{display:flex;gap:6px;margin:17px 0;flex-wrap:wrap}button{font:inherit;font-size:14px;line-height:1.6;cursor:pointer;border-radius:5px;padding:7px 14px;border:1px solid #b3c7cc;color:#245162;background:#fff}
+button[aria-pressed=true]{background:#16495a;border-color:#16495a;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #db8937;outline-offset:2px}
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 8px}
+.vals>div{border-left:2px solid #cbddde;padding-left:11px}.vals b{display:block;font:600 clamp(20px,2vw,26px)/1.55 Consolas,monospace;letter-spacing:-.6px}
+.vals span,.vals small{display:block;color:#4c646e;font-size:13px;line-height:1.6}.vals small{font-size:12px}
+.charthead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin:16px 0 7px;font-size:14px}
+#chart{display:grid;grid-template-columns:repeat(50,1fr);height:142px;gap:2px;position:relative;padding:0 1px;background:linear-gradient(#0000 calc(50% - .5px),#96acb2 calc(50% - .5px),#96acb2 calc(50% + .5px),#0000 calc(50% + .5px))}
+#chart button{position:relative;margin:0;padding:0;border:0;background:none;min-width:0;border-radius:0}
+#chart button:hover,#chart button:focus{outline:1px solid #748d9c;background:#dde9ea77}#chart i{width:100%;left:0;position:absolute}
+#chart i.clip{outline:2px solid #284954;outline-offset:-1px}#readout{display:block;text-align:center;background:#edf4f4;padding:4px;margin:6px 0;font-size:14px;color:#244454;border-radius:4px}
+figcaption{font-size:13px;color:#465f68;margin-top:11px}label{font-size:13px;cursor:pointer}input{accent-color:#076d63}#down{color:var(--green)}#up{color:var(--red)}
+@media(max-width:980px){main{display:block}nav{position:relative;max-height:none;padding:10px;display:flex;white-space:nowrap;overflow-x:auto}nav a{flex-shrink:0;font-size:13px}nav .sub,nav b,nav hr,nav .tag{display:none}article{padding-top:29px}}
+@media(max-width:680px){body{font-size:15px}article{padding:24px 17px 42px}figure{padding:14px}.vals{grid-template-columns:repeat(2,minmax(0,1fr))}#chart{gap:1px}table{min-width:560px}h2{font-size:22px}h3{font-size:18px}.start{font-size:12px}button{font-size:13px;padding:6px 9px}}
+@media print{body{font-size:10pt;background:white;color:black}aside,.buttons,label{display:none}main{display:block;box-shadow:none}article{padding:0}h2,h3{break-after:avoid}h2{font-size:15pt}h3{font-size:12pt}table{font-size:8pt;min-width:0}.tablebox{overflow:visible}tr,figure{break-inside:avoid}th,td{padding:5px}a{text-decoration:none;color:inherit}*{print-color-adjust:exact}}
+h1{text-wrap:balance}#chart button{touch-action:manipulation}
+</style></head>
+<body><main><aside><nav aria-label="审查目录"><b>投稿前同行评审</b><div class="tag">IEEE 14 / 39　·　五站研究</div><a href="#top">结论与交互复核</a><a href="#s0">一、编辑决定与证据边界</a><a href="#s1">二、五项投稿阻断</a><a class="sub" href="#s2">C1　能量量纲</a><a class="sub" href="#s3">C2　共址发电替代</a><a class="sub" href="#s4">C3　物理限制</a><a class="sub" href="#s5">C4　日前碳信号</a><a class="sub" href="#s6">C5　学术增量</a><a href="#s7">三、十项必须补强的证据</a><a href="#s18">四、行文、摘要与章节修改</a><a href="#s19">五、建议的重构与复审顺序</a><a href="#s20">六、审查过程与复算入口</a><hr><a href="review.md">Markdown 原文 ↗</a><a href="README.md">复算说明 ↗</a><a href="dispatch_checks.csv">逐方案核算表 ↗</a></nav></aside>
+<article id="top"><div class="start">2026.12.12　 /　电力系统与综合能源</div><h1>电网约束下数据中心任务迁移与服务器排班对绿电消纳的影响</h1>
+<p><strong>投稿前同行评审报告 · 2026 年 12 月 12 日</strong></p>
+<p><strong>建议暂缓投稿，完成方法与算例大修后重新送审。</strong> 审稿准备度 <strong>4 / 10</strong>。共 <strong>5 项 CRITICAL 投稿阻断、10 项 MAJOR 重大问题、3 项 MINOR 文字与呈现问题</strong>。评分衡量本版证据能否支撑送审，不预测期刊录用概率。</p>
+<p>审查对象为<a href="../../paper_5dc_controlled/manuscript_zh.md">五站中文稿</a>、<a href="../../paper_5dc_controlled/manuscript_zh.docx">Word 稿</a>、<a href="../../paper_5dc_controlled/abstract_en.md">英文摘要</a>及其 S 组计算链。未指定目标期刊，按电力系统运行和综合能源研究的通行要求评议。下文 L 指中文 Markdown 稿行号，代码行号对应本次工作区快照。旧 M 组、v5 的 A/B/C 组及两篇机制复现均未并入结果。</p>
+<figure aria-label="反事实检验"><h2>固定算力轨迹，发电规则如何改变比较结果？</h2>
+<p>切换规则，比较 S4 相对 S0 的弃电变化。两组始终使用相同处理，负值表示 S4 少弃电。</p>
+<div aria-label="发电规则" class="buttons" role="group"><button aria-pressed="true" data-k="published">原执行结果</button><button aria-pressed="false" data-k="bus8">仅母线 8 替代</button><button aria-pressed="false" data-k="three">母线 3、6、8 替代</button></div>
+<div aria-live="polite" class="vals"><div><span>合成常规日</span><b id="reg">−3.069</b><small>MWh</small></div><div><span>合成收紧日</span><b id="tight">−2.987</b><small>MWh</small></div><div><span>气象日均值</span><b id="mean">−0.252</b><small>MWh / 日</small></div><div><span>达标天数</span><b id="gate">27 / 13</b><small>不限等待 / 限 1 h</small></div></div>
+<div class="charthead"><span>50 个气象日　<b id="down"></b> · <b id="up"></b> · <b id="tie"></b></span><label><input id="small" type="checkbox"/> 放大零点附近</label></div>
+<div aria-label="按日期排序的逐日差值，向上为增加，向下为减少" id="chart"></div><output id="readout"></output>
+<figcaption><span id="range"></span> 按日期从左至右排列，每列一天。悬停、点选或用 Tab 查看原值，极小差异以最小可见高度显示。达标指 S0–S4 中存在成本与排放不增且严格减弃的方案，限时列再要求首次等待 P95 ≤ 1 h。</figcaption>
+<figcaption>气象日沿用原稿工作量尺度。两种替代均是固定轨迹的离线诊断，放宽原反馈临时上界，未重新优化或修复无功与初值问题。<a href="daily.csv">逐日数据</a> · <a href="service_gates.csv">门槛明细</a></figcaption></figure><h2 id="s0">一、编辑决定与证据边界</h2>
+<p>这篇稿件最值得追问的是，<strong>固定计算交付后，如果先消除发电侧本可避免的弃风，开放排班还剩多少额外收益？</strong> 目前的常规日可复现，但一个不改变节点净注入的操作就能使原优势近乎消失。对公开作业的量纲复算还发现千倍偏差。需要在统一的物理和计算边界下重做对照。</p>
+<p>先做三件事。第一，修正公开工作量与逐作业验收，小任务零执行必须判失败。第二，统一日前信息、首小时初值和电网校验范围，给各策略增加同样的共址发电再调度对照。第三，在新基准下重新进行配对，决定论文保留排班效应、条件反转还是控制器局限作为主结论。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>稿件主张</th>
+<th>复核结果</th>
+<th>建议处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>摘要“弃电减少 3.07 MWh”</td>
+<td>重求合成常规日 S0、S4，与已发布弃电、排放、成本一致。同母线替代后差为 +0.000067 MWh</td>
+<td>可写为原控制规则下的观察。暂不据此主张排班的物理消纳增益</td>
+</tr>
+<tr>
+<td>§4.1 “站点用电减少 84.96 MWh”</td>
+<td>含制冷的空闲功耗项减少 85.348 MWh，其他项合计增加约 0.386 MWh</td>
+<td>在现有功率参数下保留。电量节约、系统少弃电、站点绿电归属分别报告</td>
+</tr>
+<tr>
+<td>§4.3 “弃电下降 20 天、上升 30 天”</td>
+<td>原输入下可复算。50 天共享同一份被放大 1000 倍的 GPU 能量估计</td>
+<td>原表作为尺度诊断存档，撤下原轨迹代表性解释</td>
+</tr>
+<tr>
+<td>§4.6 “余下 13 天”</td>
+<td>13 天全部由仅允许空间迁移的 S2 达成，联合策略 S4 为 0 天</td>
+<td>按策略列出成功日和逐日并集，声明事后筛选</td>
+</tr>
+<tr>
+<td>§4.4 “线路约束可以改变消纳收益的方向”</td>
+<td>风光 80% 的两档走廊在同母线替代后仍有反向差值</td>
+<td>可作为下一轮主假设，统一初值及信息后复验。两点不能给出连续阈值</td>
+</tr>
+<tr>
+<td>§4.7 “6 个方案中有 0 个满足可交付条件”</td>
+<td>收紧六站确无同服务对照，另有机组越界</td>
+<td>保留失配判断，不把失配写成零效应或已物理验证的缺额预测</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>复核规模。</strong> <a href="../../paper_5dc_controlled/manifest.json">稿件清单</a>的 30 项 SHA-256 全部匹配。五站 562 条方案记录中 502 条执行，60 条对应 30 个缺少固定基准的参数点，其中规模扫描 20 点、时窗扫描 10 点。重放五站 12,048 个时段、核对 15,060 条作业实例，另查六站 12 方案、288 时段。按原参数重求常规日和两个极端气象日的 S0、S4，另对三天做单位纠偏试算。没有重求全体 562 条，潮流重放复用项目求解器。项目及团队测试共 <a href="tests.log">143 项通过，5 条警告</a>。测试覆盖情况不足以排除下列科学问题。</p>
+<p><strong>读数约定。</strong> S0 固定时间、地点和排班。S1 只开放时间，S2 只开放地点，S3 同时开放两者，S4 再开放排班且总台时不超过 S0。差值 ΔQ = Q₄ − Q₀，负值表示少弃电。贡献 V 采用相反方向。量值均按 1 小时时段，除特别注明外以五站<a href="../../paper_5dc_controlled/tables/summary.csv">有功复核后表</a>为准。</p>
+<h2 id="s1">二、五项投稿阻断</h2>
+<h3 class="crit" id="s2">C1　公开作业能量扩大 1000 倍，修正后小作业会被误判</h3>
+<p><strong>原文与证据。</strong> §3 L68 “30 个作业，共 35.3999 MWh”。<a href="../../v70_lcc_v4/data_io/alibaba_v2020.py">数据转换</a> L112–133 将 GPU·h 乘单卡功率 W 后除以 1000，结果为 kWh，却写入 <code>energy_mwh</code>。<a href="../../data_processed/data_manifest.csv">样本登记</a> L10 还标为 <code>energy_scale=1.0</code>。<a href="energy_units.csv">逐项核算</a>显示 30 项均相差 1000 倍。按所用单卡功率代理应有</p>
+<p><strong>E (MWh) = GPU·h × W / 1,000,000。合计 0.035399917 MWh，即 35.399917 kWh。</strong></p>
+<p>例如 017 号为 59.1667 GPU·h × 300 W，折合 17.75 kWh。估算基于申请量、时长和卡功率，不能视作实测整机电量。合成主日 356.4485 MWh 来自另一条输入链，不受这一换算直接影响。</p>
+<p><a href="../../v70_lcc_v4/scenario_public.py">场景加载</a> L106 和 <a href="../../v70_lcc_v4/data_io/era5.py">ERA5 接口</a> L93–94、137 将该值带入天气组及规模扫描。受影响的是 352 条天气记录、70 条规模记录和 4 月 10 日前沿，含原来未生成基准的点。只在内存中将任务电量乘 0.001，再跑 <a href="../../v70_lcc_v4/controlled.py">fixed_reference</a>，原站算力基准由 <strong>15/35 变为 35/35</strong>。其中 20 点为 30,024 台时、15 点为 30,030 台时。<a href="scale_reference.csv">逐点记录</a>只证明算力基准存在，电网可行性仍须重求。</p>
+<p><strong>纠偏试算发现新的验收缺陷。</strong> 选择稿中 4 月 10 日诊断日和 5 月 22 日、7 月 19 日两个弃电差极值日，除任务电量外保持原设置。三日 S0 均交付 30 项。S4 结果如下，日期均为 2023 年。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th align="right">汇总按期</th>
+<th align="right">按原始 ID 独立核算</th>
+<th>零执行作业尾号</th>
+<th>原审计结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04-10</td>
+<td align="right">30</td>
+<td align="right">29</td>
+<td>002</td>
+<td>迁移能耗不一致，未通过</td>
+</tr>
+<tr>
+<td>05-22</td>
+<td align="right">30</td>
+<td align="right">28</td>
+<td>001、002</td>
+<td>通过，出现误判</td>
+</tr>
+<tr>
+<td>07-19</td>
+<td align="right">30</td>
+<td align="right">29</td>
+<td>002</td>
+<td>迁移能耗不一致，未通过</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="probe_jobs.csv">逐作业复核</a>与<a href="probe.csv">原探针输出</a>可对照。<a href="../../v70_lcc_v4/runner.py">runner.py</a> L1759–1761、1810–1811 与 <a href="../../v70_lcc_v4/audit_controlled.py">audit_controlled.py</a> L89–99 以绝对 10⁻⁶ MWh 判断交付，001、002、026 的整项工作量已低于此值。逐作业表在 runner.py L2352 又用相对完成率。4 月及 7 月出现分配站与执行站不符，逐任务和逐时搬运电量差均为 2.8984651×10⁻⁵ MWh。<strong>这三对不得用于计算新收益。</strong> 原尺度全部 15,060 条作业最大能量缺口约 1.10×10⁻¹³ MWh，勿把纠偏探针中的漏作业反推到原试验。</p>
+<p><strong>修正与验收。</strong> 重建目录并明确区分自然尺度、校准后的集群规模和人为压力场景。改用归一化完成比例或更合适的数值单位，正工作量作业如零执行一律失败。约束和报表采用同一容差规则，对微小任务、错站、漏搬运注入反例，确认逐 ID、截止期、站点、迁移电量和费用全部对账，再重求受影响各组。不能将系统差值直接除以 1000。</p>
+<h3 class="crit" id="s3">C2　发电侧尚有可替代空间，排班收益对反馈规则敏感</h3>
+<p><strong>原文与证据。</strong> §6 L234 “净收益主要来自开放排班后的联合调整”。<a href="../../v70_lcc_v4/configs/base_5dc.json">五站配置</a> L104–136 与 <a href="../../v70_lcc_v4/network14.py">IEEE 14 网络</a> L50–55、73 显示，风机 W2 和常规机组 G5 同接母线 8，唯一外送通道为第 14 支路 7–8，限额 40 MVA。G5 最小出力为 0，日内爬坡限额 60 MW/h。两种主工况都没有改变该支路限额。</p>
+<p>S0 与 S4 使用相同的反馈规则。<a href="../../v70_lcc_v4/ac_feedback.py">反馈实现</a> L161–265 的削减变量包括站点负荷和新能源，未直接为常规机组设向下调整量。随后的 MILP 会重调常规机组，但 <a href="../../v70_lcc_v4/runner.py">runner.py</a> L1275–1283 还会下发新能源单独上界和线路降额。<a href="../../v70_lcc_v4/model.py">model.py</a> L214–219 对上界取较小值。因而一旦风电被单独封顶，即使同母线机组还有下调能力，风电也可能无法回补。</p>
+<p><strong>可手算的反例。</strong> 对各方案逐时合入<a href="../../paper_5dc_controlled/tables/power_corrections.csv">有功更正</a>。令可用风电为 A、实际风电为 R、G5 出力为 P，取 x = min(P, max(0, A − R))，改为 R + x 和 P − x。常规 S0 第 17 时段，W2 从 35.406793 增至 37.585036 MW，G5 从 3.002686 降至 0.824443 MW。净注入仍为 38.409479 MW，少弃 <strong>2.178243 MWh</strong>。对该小时重新计算交流潮流，电压、相角、无功、负载率及网损的最大差均为零，平衡机无功 4.0433 MVAr 也在限内。见<a href="main_bus8.csv">逐时替代表</a>与<a href="supplement.json">潮流复算</a>。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>算例</th>
+<th align="right">原 S0</th>
+<th align="right">原 S4</th>
+<th align="right">原 ΔQ</th>
+<th align="right">替代后 S0</th>
+<th align="right">替代后 S4</th>
+<th align="right">替代后 ΔQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>常规日，MWh</td>
+<td align="right">27.441295</td>
+<td align="right">24.372067</td>
+<td align="right">−3.069228</td>
+<td align="right">3.558354</td>
+<td align="right">3.558421</td>
+<td align="right">+0.000067</td>
+</tr>
+<tr>
+<td>收紧日，MWh</td>
+<td align="right">26.546475</td>
+<td align="right">23.559608</td>
+<td align="right">−2.986867</td>
+<td align="right">3.047615</td>
+<td align="right">3.662165</td>
+<td align="right">+0.614549</td>
+</tr>
+</tbody>
+</table></div>
+<p>常规日的 +0.000067 MWh 约为 0.067 kWh，实际可视作近零。按原稿定义的排班增量 Vₙ = Q₃ − Q₄ 也从 +3.462819 变为 <strong>−0.783708 MWh</strong>。五站 502 个执行方案中 448 个可进一步少弃电，替代后 G5 的最大日内相邻爬坡为 32.076 MW/h。每一对比较都对双方施加同一规则，并按相同二次成本和排放因子更新。详见<a href="dispatch_checks.csv">逐方案核算</a>。</p>
+<p><strong>结论边界。</strong> 此操作保持任务、站点、母线净注入和原有潮流，允许突破反馈生成的临时风电上界。它检验原结果对控制规则的依赖，不能证明原 MILP 求解错误、替代方案全局最优或原来的无功和初值问题已经消除。原稿 L58 已承认排班增量包含交互，这一点应保留。</p>
+<p><strong>修正与验收。</strong> 同时报告当前控制器、共址机组联合反馈、给定算力轨迹的统一最小弃电再调度。保留相同信息、初值、服务和网架，允许共址净注入约束或联合调整 G5/W2。逐时检查可降机组与可增风光同时存在时的物理限制。若仍有可行替代，列出阻止替代的合同或技术约束。若要估计独立排班主效应，补齐只开排班、时间加排班、空间加排班三组，形成 2×2×2 对照。否则仅称“已开放时空调度后的条件增量”。</p>
+<h3 class="crit" id="s4">C3　电压与线路通过，尚不能支持全机组可执行性</h3>
+<p><strong>原文与证据。</strong> §4.1 L76、§4.7 L200 的“越限时段”以及 §5 L219 “所有时段均找到符合有功限额的出力”。<a href="../../v70_lcc_v4/ac_feedback.py">交流判据</a> L62–93 主要检查收敛、电压、支路。<a href="../../v70_lcc_v4/network14.py">network14.py</a> L299–301 跳过平衡机无功限额。按<a href="ac_replay.csv">本地重放</a>区分以下结论。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>复核结果</th>
+<th>对论文的含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原有功及补正</td>
+<td>原 446 方案、5902 小时有功超限，5904 条更正多出的两条为线路扫描 S0 的 p60_l60 时段 9、p80_l80 时段 16，均为零基编号</td>
+<td><a href="../../v70_lcc_v4/verify_generation.py">更正逻辑</a> L109–129 还修正相邻爬坡，记录数可对账</td>
+</tr>
+<tr>
+<td>更正后 12,048 时段</td>
+<td>有功超差最大 9.45×10⁻⁷ MW，日内相邻爬坡通过，电压 0.94645–1.05977 p.u.，支路负载率最高约 1.00000</td>
+<td>在论文已声明边界内有功复核成立</td>
+</tr>
+<tr>
+<td>平衡机无功</td>
+<td>按原表 0–10 MVAr、容差 10⁻⁴ MVAr，376 个方案共 2581 时段越界，最低 −33.514 MVAr。主工况两组 S0 各有 1 个，S4 均为 0</td>
+<td>天气 S0、S4 仅 4 月 10 日、10 月 3 日、11 月 23 日这 3 天均全天满足该限值。不能将 50 天称为已通过全部机组限制的配对</td>
+</tr>
+<tr>
+<td>首时段初值</td>
+<td>若统一沿用日前初值 [120, 40, 0, 0, 0] MW，423/502 条首时段爬坡超限，含天气 S0–S4 全部 250 条。常规 G4 从 0 到 100 MW，超 40 MW</td>
+<td><a href="../../v70_lcc_v4/model.py">model.py</a> L203–211 与 runner.py L1137 的起点不同，后者使用日前首时段出力。§5 L221 已限定相邻小时，初值检查属于新增边界试验</td>
+</tr>
+<tr>
+<td>六站收紧</td>
+<td><a href="replay39.csv">288 时段重放</a>中，收紧 144 时段内机组 P、Q 分别越界 35、16 次。S4 最大有功超差 414.34 MW。<a href="check39.csv">相邻爬坡表</a>显示 S4 有 6 次超限</td>
+<td>保留“无同服务配对”。不得将缺额直接当作满足所有机组约束时的供给缺口</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://matpower.org/docs/ref/matpower6.0/case14.html" rel="noreferrer" target="_blank">MATPOWER case14 原表</a>自身就同时列出 G1 的 −16.9 MVAr 和 0–10 MVAr 范围。<a href="https://matpower.app/manual/matpower/ACPowerFlow.html" rel="noreferrer" target="_blank">交流潮流说明</a>也区分求解潮流与执行限值。这里检出的是沿用该参数表时的冲突，不能据此断言物理系统无解。</p>
+<p><strong>修正与验收。</strong> 论证机组能力、无功支撑及初始状态的来源。将 P/Q、首小时与相邻爬坡、节点电压、两端视在容量、服务要求同时纳入一致的校核或多时段 AC 再调度。对不可修复点保留失败原因，重建双方共同分母。新增筛选若导致无配对，标“无可比证据”，不能填零。</p>
+<h3 class="crit" id="s5">C4　日前碳信号混入实现负荷，反馈时序需要重新界定</h3>
+<p><strong>原文与证据。</strong> §2.2 L32 “日前使用风光和用电预测”。<a href="../../v70_lcc_v4/model.py">model.py</a> L160、501–505 使用预测负荷并在母线 1 加入损耗预留。<a href="../../v70_lcc_v4/runner.py">runner.py</a> L1057–1095 日前迭代调用 <code>cef_for_slot</code>，L284 取实际基础负荷，并未将预测损耗预留作为同口径负荷传入。L1172 从当前时段开始切片，L1554 执行后只更新已经过去的那一列。该回写本身没有更新下一次滚动所读的未来碳强度。稿中 L34 已披露日内完美预见，应与日前混用分开处理。</p>
+<p><a href="cef.csv">固定日前末轮出力复算</a>中，常规 S4 的源碳减负荷分摊及损耗累计残差 +18.996 t，仅更换为预测负荷即有 86/120 站时碳强度改变超过 10⁻⁸ t/MWh。天气 S4 的 1200 小时内有 1139 小时残差绝对值超过 10⁻⁶ t。若按日前平衡式将预测基础负荷及其 3% 预留放回同一计算，最大绝对残差降至 8.53×10⁻¹⁴ t。此试验定位的是<strong>日前中间信号</strong>，没有测定重求后的决策效应，不能从最终系统排放扣掉 18.996 t。</p>
+<p><strong>修正与验收。</strong> 分离预测与实现数据接口，保存每轮输入、节点强度、阻尼和收敛误差。固定日前可用预测，扰动尚不可见的实际负荷，验证日前信号和排班不变。若主张在线碳反馈，需要展示下一窗口可读取的信号及其决策效应。再用逐小时可得预测执行一组滚动试验，保留完美预见作为信息优势对照。</p>
+<h3 class="crit" id="s6">C5　缺少最近邻研究与可复验的创新比较</h3>
+<p><strong>原文与证据。</strong> §1 L11–13 从“在发生弃风弃光的时段”直接进入“本文分别考察三个问题”，正文和文末没有文献综述或参考文献表。Word 的 9 条本地脚注有助于追溯内部文件，不能替代学术引用。下列为按时空负荷转移、消纳与网架约束、电算碳与排放权衡检索的五项相邻研究。比对限于可核验的题录和公开摘要，不据此断言首创或全面优于已有研究。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>已发表工作</th>
+<th>与本稿的交集</th>
+<th>需要回答的增量问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1016/j.apenergy.2022.119930" rel="noreferrer" target="_blank">Zhang 与 Zavala，Applied Energy，2022</a></td>
+<td>数据中心跨时空负荷转移与电力市场建模</td>
+<td>逐作业、逐站容量与原站时窗相对于聚合转移表示改变了哪些可行调度？</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.rser.2024.114793" rel="noreferrer" target="_blank">Zare Ghaleh Seyyedi 等，Renewable and Sustainable Energy Reviews，2024</a></td>
+<td>鲁棒时空负荷管理与减少可再生能源弃电</td>
+<td>同一网架下，计入交流执行反馈是否改变排序？</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.renene.2025.124626" rel="noreferrer" target="_blank">Liu 等，Renewable Energy，2026</a></td>
+<td>动态碳强度、电储能与蓄冰、数据调度、IEEE 14 节点，直接最近邻</td>
+<td>固定系统价后，节点引导、服务器开机与执行校核各自增加了什么证据？</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.apenergy.2026.128602" rel="noreferrer" target="_blank">Song 等，Applied Energy，2026</a></td>
+<td>双时间尺度电算碳协调与分布鲁棒调度</td>
+<td>本文的经验分位备用和完美预见分别处于哪个决策阶段，适用条件有何不同？</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.isci.2026.116497" rel="noreferrer" target="_blank">Senga 等，iScience，2026</a></td>
+<td>灵活性带来的成本与排放方向可能分离</td>
+<td>在相同服务和网络约束下，能否把弃电、减排与等待相互冲突的原因定位到控制动作？</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>修正与验收。</strong> 引言建立“已有时空转移和碳引导 → 现有比较中待辨认的效应 → 可证伪问题 → 对照设计”。至少实现一个同输入的聚合转移基准和一个碳感知调度基准，列明可比与不可比模块。不跨论文或跨仓库版本直接比较百分比。若定位电力系统运行，优先给出发电侧控制改进、物理可行性与跨网验证。若定位综合能源，优先给出可复验的成本、碳、消纳和服务权衡。两种定位都要交代公开作业到功率的校准。</p>
+<h2 id="s7">三、十项必须补强的证据</h2>
+<h3 class="major" id="s8">M1　轨迹时钟和气象产品的来源</h3>
+<p>§3 L68 “经 Open-Meteo 获取的 ERA5/ERA5-Land 再分析数据”。<a href="../../v70_lcc_v4/data_io/era5.py">接口代码</a> L62–72 指定北京时间且未显式指定模型。<a href="https://open-meteo.com/en/docs/historical-weather-api" rel="noreferrer" target="_blank">Open-Meteo 历史接口说明</a>说明默认 Best Match 可组合 IFS、ERA5、ERA5-Land。仅凭文件夹名不能证明归档响应来自单一产品。保留原缓存和请求参数，若需要纯 ERA5 对照，固定产品后重新取数并比较出力。</p>
+<p><a href="https://github.com/alibaba/clusterdata/blob/master/cluster-trace-gpu-v2020/README.md#pai_job_table" rel="noreferrer" target="_blank">Alibaba 官方数据说明</a>指出匿名时间戳仍保留 UTC+8 的日内时刻。样本采用相对 1350–1374 小时的窗口，模型将窗口起点置于气象日零时。30 项的“源本地小时减模拟到达小时”模 24 均为 14。017 号约占批能量 50.14%，源提交在 23 时 32 分左右，模型在零基第 9 小时进入。来源跨年拼接可以用于场景分析，但要明示相位。应补本地午夜取日、跨日任务衔接及错相敏感性。见<a href="supplement.json">时间与样本检查</a>。</p>
+<h3 class="major" id="s9">M2　等量电能与可执行计算任务的差别</h3>
+<p>§2.1 L19–28 “正常交付要求”“搬运耗电在到达时计入”。<a href="../../v70_lcc_v4/model.py">任务模型</a> L407–476 允许在单站内灵活分摊电量，缺少由任务并行度推得的单项速率上限和抢占代价。天气组 S4 有 165/1500 项的首末执行跨度短于源记录时长，S0 为 0。8 月 18 日 016 号由源记录 12.43 小时压至 3 格，峰格约为原平均速率 11.52 倍。见<a href="short_spans.csv">跨度清单</a>。这符合当前数学模型，实际可加速性仍需证据。</p>
+<p><a href="https://github.com/alibaba/clusterdata/blob/master/cluster-trace-gpu-v2020/README.md#pai_sensor_table" rel="noreferrer" target="_blank">传感器说明</a>将网络 I/O 描述为实例运行期的统计量。<a href="../../v70_lcc_v4/data_io/alibaba_v2020.py">转换代码</a> L88–100、144–154 将读写和换算为迁移 GB，需要说明代理关系。2555 次迁移有 1917 次在到达同一时段已开始执行，502 个模拟方案中，有向链路逐时利用率的全局最大值为 25.54%。应区分可并行和不可中断任务，限定单作业速率，增加更紧带宽、跨时段传输与迁移后才能执行的对照。验收应检查原始 ID、站点、先后关系和传输能量。</p>
+<h3 class="major" id="s10">M3　等待门槛与策略可用性</h3>
+<p>§2.4 L62 “首次执行与到达时刻之差”由 <a href="../../v70_lcc_v4/run_controlled.py">run_controlled.py</a> L68–83 以首次超过 10⁻⁹ MWh 计。它不进入当前 SLA 罚金。常规 S4 有 10/30 项出现执行中断。按首次累计完成 10% 的时段重算，P95 由 1.00 增至 2.55 小时。这是敏感性指标，未将其设为既有服务标准。</p>
+<p>按 §4.6 L185–194 的原筛选，排放与成本不得增加且弃电严格减少。下表使用同一组历史输入，计数单位为天。每一行都对所有策略和 S0 使用相同处理。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>比较口径</th>
+<th align="right">S1</th>
+<th align="right">S2</th>
+<th align="right">S3</th>
+<th align="right">S4</th>
+<th align="right">任一方案</th>
+<th align="right">再要求 P95 ≤ 1 h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原表</td>
+<td align="right">8</td>
+<td align="right">13</td>
+<td align="right">9</td>
+<td align="right">20</td>
+<td align="right">27</td>
+<td align="right">13</td>
+</tr>
+<tr>
+<td>仅母线 8 替代</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">5</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td>母线 3、6、8 联合替代</td>
+<td align="right">4</td>
+<td align="right">3</td>
+<td align="right">6</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>三行最后一列均只来自 S2。原表若把日减弃量门槛从 10⁻⁶ 提到 0.05 MWh，27/13 天缩至 17/7 天。见<a href="service_gates.csv">按门槛及策略拆分</a>。应报告首次执行、累计进度、周转和中断，并给定事前可用信息下的策略选择规则。事后“存在一个方案”不能换算成在线成功率。</p>
+<h3 class="major" id="s11">M4　50 天样本、极值与风险口径</h3>
+<p>§4.3 L120–138 “按日期成对、有放回重抽样 50000 次”。按日期升序和种子 2026 重算，原尺度日均 ΔQ 为 −0.251724 MWh，95% 百分位重抽样区间 [−2.353267, +1.477416]，中位数 +0.029151 MWh。20 天减少、30 天增加，49 个减排日有 29 天弃电反增。删去 5 月 22 日均值变为 +0.549984 MWh，同时去除正负极值为 +0.027711 MWh。<strong>保留全样本作为主统计</strong>，剔除值只诊断影响度。稿件已写出区间跨零和非全年外推，应保留。</p>
+<p><a href="daily.csv">气象单日表</a>显示 40/50 天的绝对差不超过 1 MWh，25 天不超过 0.1 MWh。配对差上尾 CVaR95 为 +12.397 MWh，原方案各自 CVaR95 之差约 −2.31 MWh，两个问题不同。50 天的最差 5% 只有 2.5 天的样本质量。后续应按作业日、气象日、预测误差种子形成交叉配对，预先指定主指标与实际意义门槛，说明日期如何抽取，按存在的依赖结构分层或分块，并单列尾部样本。不要将 50 天当作 50 个独立作业集。</p>
+<p>此外，“Risk 在 S4 基础上使用经验场景”对应 <a href="../../v70_lcc_v4/runner.py">runner.py</a> L241–269 与 <a href="../../v70_lcc_v4/dro_reserve.py">dro_reserve.py</a> L38–41、81–137。用五个本地缓存重建的 2023 年 365×4×24 数组与 730 日经验数组后半逐元素一致，包含全部评估日。全期风电折减系数 0.101955，仅前一年标定为 0.114853。将 Risk 标为样本内诊断，另用冻结的 2022 年参数重跑 2023 年。此重叠不直接污染未调用 Risk 的 S0/S4 比较。</p>
+<h3 class="major" id="s12">M5　首轮越限、限时解与前沿分母</h3>
+<p>§4.3 L124 “可以定位差异出现的阶段”。天气 S0–S4 的 6000 条逐时记录中，候选弃电都等于 max(0, W2 可用功率 − 40 MW) × 1 h，原执行最大负载支路均为 14。<a href="../../v70_lcc_v4/runner.py">runner.py</a> L1329–1333 记录的是多轮最大越限数。为避免误当作首轮，本次对两个极端日单独重求，截取<a href="first_candidates.csv">96 个首轮候选</a>，均只有第 14 支路越载，节点电压合格，执行弃电与存档逐时相同。</p>
+<p>7 月 19 日第 13 时段 S0 与 S4 的 G5 + W2 都是 40 MW，负载率分别为 102.443% 和 102.327%，反馈建议削减风光却为 19.112 和 43.088 MWh。S4 其中削减 W2、PV1、PV2 各 0.897、21.980、20.211 MWh。原反馈按局部灵敏度给各电源单独上界，又将越限线路降额 2%。<strong>越载程度一个数不足以解释削减量。</strong> 应保存逐轮灵敏度、反馈上界和收敛日志，在变换 14 支路容量、降额率及机组调节变量后复算极端日。96 个首轮结果不可外推到未重新截取的 6000 个首轮。</p>
+<p>§3 L70 的 16 条方案、52 次子问题触及时限可对账。20% 和 40% 风光的走廊扫描 S4 共 10 条均触及时限，需报告加时后解和差值方向。§4.6 L174–183 的“有解点”分母 20，而“限时有解次数”包含另 4 个参考解。<a href="../../v70_lcc_v4/frontier_5dc.py">frontier_5dc.py</a> L162–163 和<a href="frontier_check.csv">逐点核对</a>显示，表内 2/2/2/0 次限时有解全属参考解。80 个约束点有 41 个 OPTIMAL、7 个状态 9 无返回解、32 个状态 4。按 <a href="https://docs.gurobi.com/projects/optimizer/en/current/reference/numericcodes/statuscodes.html" rel="noreferrer" target="_blank">Gurobi 状态说明</a>，4 为不可行或无界，9 为触及时限。7 个状态 9 中至少 4 个可从已有灵活参考解见证满足上限。应分列求解结果、已有可行见证和未决点，热启动重求，并保存界、间隙及数值容差。</p>
+<h3 class="major" id="s13">M6　服务器节能、储能损耗与弃电需要分账</h3>
+<p>§4.1 L99 “少用 25230 台时”。由<a href="jobs.csv">逐站复算</a>，常规 S4−S0 含制冷的空闲用电 −85.347750 MWh，有效负荷与搬运合计 −0.141518 MWh，电池和蓄冰净用电 +0.527724 MWh，合计 −84.961544 MWh。服务器费用减少 13,876.5 元，约占净成本降低的 80.05%。这是站点用电与费用分解，不可当作系统弃电的因果分解。应加总台时严格相等、储能冻结、功耗和 PUE 敏感性，报告有效服务单位的用电变化。</p>
+<p>§2.1 L28 “电池和蓄冰净功率”。<a href="../../v70_lcc_v4/model.py">储能约束</a> L263–305 未强制充放互斥。按同一站、同一时段两方向均大于 10⁻⁶ MW，电池 109 个站时、蓄冰 71 个站时，涉及走廊 8 条和规模 6 条方案。主工况及天气组未见此现象。应加入互斥，或证明聚合设备可分单元实现，同时列示末端库存变化与转换损耗，复核受影响点。</p>
+<h3 class="major" id="s14">M7　碳价、节点引导与排放的识别</h3>
+<p>§4.2 L114 “NoPrice 关闭碳价与动态节点引导”。<a href="../../v70_lcc_v4/model.py">目标函数</a> L541–575 把系统排放和站点碳责任一起定价，另有小权重系统排放项。正文 L32 已正确地只用系统侧计物理总量。当前对照同时切换两个信号，不能单独估算动态节点引导的贡献。1 MWh 弃电的名义目标权重等同 100 万元货币项，需说明量纲、选择理由和数值容差。</p>
+<p><a href="../../paper_5dc_controlled/tables/generation.csv">机组分解</a>可还原常规 S4 相对 NoPrice 减排约 2163.19 t，主要来自替代排放因子最高的两机，不能把它全部解释成算力迁移减排。建议固定其他权重，跑系统价开关 × 节点价开关四格，再将动态与冻结强度对照。公开因子来源和灵敏度。并列系统排放、分摊责任、物理风光利用、站点绿电量和比例，不将分摊值当边际减排量。</p>
+<h3 class="major" id="s15">M8　方法自足性与符号</h3>
+<p>§2.1 L19–23 “执行站点”只给出和为 1，需明确 yⱼₛ ∈ {0,1}，说明禁迁移、到达锁站、时窗外零分配。§2.2 L36 与 §2.3 L48 两次使用 Q₁、Q₂、Q₃ 表示不同对象。建议以 Q(i,t,阶段) 表示候选、反馈、执行，再逐时加总为方案日弃电 Qᵢ。</p>
+<p>补一张决策时间表与网络配置图。用主文或附录列出完整目标和量纲、站点容量与 PUE、储能初末状态、网络近似与 AC 修复、碳流分摊、迭代停止和失败规则。现有两组展示公式和文字无法独立重建算法。验收以不读取求解器源代码即可写出同一优化问题、复算一个公开小时为准。</p>
+<h3 class="major" id="s16">M9　版本封存与自动生成稿的失效风险</h3>
+<p>§4.4 L155 “公开作业扩大至 4 倍”在纠偏后不再是缺基准例。<a href="../../v70_lcc_v4/controlled_manuscript.md">模板</a> L68 固定写入 35.3999 MWh，<a href="../../v70_lcc_v4/publish_controlled.py">生成器</a> L368–384 强取 <code>p20_k4</code> 缺口行，L420–422、508–515 预设变化方向。数据修正后会有空选和方向写反的风险。用输入总量填模板，对收益正负、近零、无配对、无缺口和无解分别做生成测试。</p>
+<p>工作树 HEAD 为 <code>952164754343283e39e72aeffd591c19113d64d0</code>，稿件、关键控制代码和结果尚未全部纳入该提交。现有<a href="sources.csv">源文件指纹</a>与稿件清单可复核当前快照。投稿前需冻结可重建版本、完整环境、数据获取与许可说明、参数替代登记和原结果到更正表的键。用空目录从归档重建至少一对结果，核对 Markdown、Word、英文摘要和图表是否同版。第三方限制数据可给获取脚本与哈希。</p>
+<h3 class="major" id="s17">M10　图表能否让读者看出反例</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置与原题</th>
+<th>审查发现</th>
+<th>复验要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>图1 L95 “执行弃电和分项贡献”</td>
+<td>离散策略与分项贡献的正负方向不同，容易把 Q₄ − Q₀ 和收益混用</td>
+<td>明标两面板方向、单位及 S 组含义。以点或柱展示离散方案，加入统一发电再调度对照</td>
+</tr>
+<tr>
+<td>图2 L126 “逐日弃电变化与系统碳排放变化”</td>
+<td>极值主导坐标，半数样本绝对差在 0.1 MWh 内</td>
+<td>保留全范围并加局部放大，标两个极端日、零线和各象限计数</td>
+</tr>
+<tr>
+<td>图3 L142 “输入条件与调度结果”</td>
+<td>现有独立色阶已披露。按插图宽度和绘图字号折算，格内字约 5.25 pt</td>
+<td>拆图放大，色外再用符号区分无基准、未决和触时限点，按最终栏宽及灰度检查</td>
+</tr>
+<tr>
+<td>图4 L181 “圆环标注已求得的非支配点”</td>
+<td><a href="../../v70_lcc_v4/frontier_5dc.py">判定</a> L104–112 纳入灵活参考解，<a href="../../v70_lcc_v4/figures_controlled.py">绘图</a> L151、163 只画约束点。四工况非支配记录为 6/8/8/11，画入 4/6/7/9，另 7 条参考记录未示</td>
+<td>加参考解标记或明确未画的判定集合，披露五位小数取整及点重合，不把离散解连成真实前沿</td>
+</tr>
+</tbody>
+</table></div>
+<p>Word 包含 10 张表、4 张嵌入 PNG、17 个公式对象，另有配套 PDF 图。投稿时优先提交矢量图，按期刊规范核对嵌入格式。表 8 跨页后缺少筛选条件，表 2、9 的“越限时段”须注明判据。中文 Markdown 十表应补编号、表题和来源。未指定期刊，未判定页数、栏宽或模板合规。</p>
+<h2 id="s18">四、行文、摘要与章节修改</h2>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>位置与原文</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MINOR 1</td>
+<td>摘要 L5 “50 个气象日中有 50 天”</td>
+<td>重算后写“共有 n 个气象日通过配对校核”，同时交代作业规模、信息边界和差值方向。不要保留旧样本数作为占位结论</td>
+</tr>
+<tr>
+<td>MINOR 2</td>
+<td>§1 L13 “变化占多大比例”</td>
+<td>原路径增量 3.4628 除以净减少量 3.0692 约为 112.8%，受反向项抵消影响。改问“开放时空调度后，调整排班使执行弃电变化多少？这一变化对发电再调度是否敏感？”</td>
+</tr>
+<tr>
+<td>MINOR 3</td>
+<td><a href="../../paper_5dc_controlled/abstract_en.md">英文摘要</a> “separately vary”“realized curtailment”</td>
+<td>写明固定排班的四格对照和额外开放排班的第五组，用 simulated curtailment 表示模拟量。未发现可确证的主谓、冠词或时态错误。缺少英文全文，未对正文作英语语法评价</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>可直接替换的研究问题。</strong> 在任务工作量、时窗和电网条件相同的情况下，允许服务器重新排班能否在发电侧已有调节能力之外进一步减少弃电？我们分别考察原反馈规则和统一发电再调度，并检查弃电、系统排放、站点用电及等待时间是否同向变化。第二句仅在完成统一再调度后使用。</p>
+<p><strong>当前证据允许的中文表述。</strong> 在合成常规日和既定反馈规则下，允许重新排班后，模拟执行弃电量比固定排班的时空调度方案少 3.46 MWh。该差值包括发电与储能决策的共同调整。允许同母线风电等量替代常规出力后，排班增量改变方向。日内计算采用剩余时段的实际风光和基础负荷。</p>
+<p><strong>英文方法句。</strong> Four policies vary job timing and placement under a fixed server schedule. A fifth policy also allows the server schedule to change under the same daily server-hour cap. Intraday optimization assumes perfect foresight of renewable output and base demand for the rest of the day.</p>
+<p><strong>全文检查范围。</strong> 已对中文稿、英文摘要和 Word 正文、表格、脚注执行完整英文夸饰词及连接性长破折号检索，未命中预设词表或 U+2014，见<a href="findings.json">扫描输出</a>。本版为 Markdown 与 Word，LaTeX 源码、标签、交叉引用命令不适用。正式稿仍需补作者与单位、数据和代码可用性、利益冲突、资助与贡献声明，并核对目标刊对生成式工具使用的披露要求。</p>
+<h2 id="s19">五、建议的重构与复审顺序</h2>
+<p>建议题目为 <strong>《电网约束下数据中心排班的增量消纳效应及其对发电再调度的敏感性》</strong>。按“服务等价条件 → 发电侧可替代性 → 排班条件增量 → 跨场景稳健性”组织正文。下面给出的实验是复审建议，未作为已完成结果计入。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>最小工作</th>
+<th>可核验的通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1　数据与验收</td>
+<td>用 017 号复核单位，以 001、002、026 做漏执行和错站回归，重建样本与时钟</td>
+<td>单位、任务总量、站点、逐时执行、迁移费用、能耗与汇总完全一致。三个纠偏日先通过逐作业验收</td>
+</tr>
+<tr>
+<td>2　日前与执行</td>
+<td>分离预测和实测，统一初始状态，检验平衡机无功及各机组 P、Q、爬坡</td>
+<td>固定预测时未来观测不影响日前计划。碳流平衡残差符合明示容差。每个对比点都有同一套物理和服务标记</td>
+</tr>
+<tr>
+<td>3　先证伪主机制</td>
+<td>对两主工况及 80% 风光两档走廊，比较原控制器、共址联合反馈和固定算力轨迹的统一发电再调度</td>
+<td>各策略具有相同发电调节权限。按同一轨迹核对可替代空间、弃电排序和限值，公布反转或消失的结果</td>
+</tr>
+<tr>
+<td>4　识别与外推</td>
+<td>按拟保留主张增加三组排班对照、碳信号因子对照、多作业日和预测误差种子。先试自然尺度，再单列校准集群</td>
+<td>正式主判据、剔除规则和作业抽样提前冻结。对缺基准、无解、限时可行、服务不达标和零收益分别计数</td>
+</tr>
+<tr>
+<td>5　重建稿件</td>
+<td>重跑受影响组、六站及前沿，重新产生图表、摘要和统计，新增文献定位与外部基准</td>
+<td>第二环境从封存包复算主表，逐案对账。稿件中的方向、区间、分母与各导出版本一致</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>值得保留的假设。</strong> 在尚未修订的合成输入上，风光占比 80% 时走廊容量由常规值降到 80%，原 ΔQ 从 +10.321 变为 −21.585 MWh，母线 8 替代后仍从 +8.043 变为 −21.854 MWh。两点均未触及时限或出现同站储能重叠。由于初值约束仍待统一，建议将此作为优先复验的方向反转假设。即使最终无法支持普遍减弃电，明确哪些条件会改变策略排序仍有研究价值。</p>
+<h2 id="s20">六、审查过程与复算入口</h2>
+<p>本轮使用工作区定义的六个角色，在当前会话中动态交接。统筹提出证伪命题，实验、算力和电网碳专家并行核查，论文角色收到上游发现后审读图文，独立验收者用另一种爬坡计算和原始台账复核核心反例。发现量纲问题后增派了三日纠偏验收，发现共址替代后增加了单小时 AC 校核和两日首次候选重求。角色之间的独立核对不等同于另一套潮流软件或外部同行评审。</p>
+<ul>
+<li><a href="README.md">六角色交接与复算说明</a>记录输入、脚本、环境、限制和复算命令。</li>
+<li><a href="findings.json">核心统计与物理检查</a>、<a href="supplement.json">补充机制检查</a>、<a href="replay39.csv">六站重放</a>、<a href="first_candidates.csv">首轮候选记录</a>对应本文关键证据。</li>
+<li><a href="daily.csv">逐日配对</a>、<a href="service_gates.csv">按策略筛选</a>、<a href="scale_reference.csv">固定基准重建</a>、<a href="probe_jobs.csv">小作业试算</a>供逐项复核。</li>
+</ul>
+<p><strong>最终判定。</strong> 原研究在逐时轨迹留存、差值方向、样本分母和负面结果披露上已有可用基础。当前暂缓投稿的决定主要由输入量纲、发电对照、物理边界、日前信息和学术定位五项决定。重新送审以这些问题取得可复查证据为准。</p></article></main>
+<script>
+const data={"published": {"regular": -3.069227924204469, "tight": -2.986866848634776, "days": [["01-04", -0.02507226134795104], ["01-11", 0.02842123589368839], ["01-14", 4.452896636844741], ["01-19", 0.007050833456681005], ["01-20", -0.06327775586053974], ["02-08", -0.002559610144047042], ["02-09", 0.0702155778187219], ["02-12", 0.21534939646760165], ["03-02", -0.02593746734787672], ["03-17", 0.02988163122313381], ["03-19", 0.08698401294955715], ["03-26", 0.07258923378194027], ["03-27", 0.09646289518377671], ["03-30", -0.5765186510191427], ["04-10", 1.5437989810301076], ["04-21", -0.07472705504156352], ["04-25", 0.05522893124854278], ["05-08", -0.02880012967486323], ["05-21", -0.08502548630086082], ["05-22", -39.535428600597214], ["05-25", 1.665302886292153], ["06-17", -1.6094042485261895], ["06-27", 0.7242075420317668], ["07-01", -1.3206205924241168], ["07-04", 0.42397770324254225], ["07-06", 0.013758786061696782], ["07-19", 25.619057813933523], ["07-22", -5.417016402394893], ["07-31", -1.7968947631149064], ["08-02", 0.3895391648157549], ["08-16", -0.04868615082619954], ["08-18", 0.019941485095102962], ["08-21", 1.8400111116483941], ["08-22", 0.11601104952006835], ["09-04", -0.6073449903148003], ["09-07", 0.1526513865113337], ["09-13", 0.14409164290673715], ["09-14", 0.26357782534870466], ["09-22", 0.005844952365407607], ["10-03", -0.038646557476511134], ["10-08", 0.03129020775620006], ["11-13", 0.3484914820577103], ["11-19", -0.023291780002921314], ["11-21", 0.05103380315159711], ["11-23", -0.017355297003277315], ["11-24", 0.17900319223299732], ["12-17", 0.19219402599348], ["12-19", -0.10318424038472074], ["12-24", 0.08924875891680983], ["12-31", -0.11454198027408324]], "gates": ["27", "13"]}, "bus8": {"regular": 6.723866390245803e-05, "tight": 0.6145494687072741, "days": [["01-04", 1.4210854715202004e-14], ["01-11", 0.0], ["01-14", 4.525649919284014], ["01-19", -0.00012308065551636105], ["01-20", -0.09511712073782785], ["02-08", -1.4210854715202004e-14], ["02-09", 2.2537527399890678e-14], ["02-12", -2.6645352591003757e-15], ["03-02", 0.0], ["03-17", 1.3100631690576847e-14], ["03-19", 0.0], ["03-26", 6.661338147750939e-15], ["03-27", 0.0], ["03-30", 0.0], ["04-10", 2.076943617021982], ["04-21", 0.0], ["04-25", 1.0658141036401503e-14], ["05-08", 0.0], ["05-21", 4.440892098500626e-16], ["05-22", -39.25676224616376], ["05-25", 8.881784197001252e-15], ["06-17", 5.329070518200751e-15], ["06-27", 0.5860517697603767], ["07-01", 2.4868995751603507e-14], ["07-04", 1.3322676295501878e-15], ["07-06", -0.39830408751563695], ["07-19", 25.21048614876068], ["07-22", -5.407538662720356], ["07-31", 5.10702591327572e-15], ["08-02", 9.769962616701378e-15], ["08-16", 0.0], ["08-18", 0.0], ["08-21", -1.5081026710106471e-05], ["08-22", 0.0], ["09-04", 0.0], ["09-07", -2.220446049250313e-15], ["09-13", -3.552713678800501e-15], ["09-14", -6.217248937900877e-15], ["09-22", 0.0], ["10-03", -3.552713678800501e-14], ["10-08", 1.2434497875801753e-14], ["11-13", 2.842170943040401e-14], ["11-19", 0.0], ["11-21", 0.0], ["11-23", -2.842170943040401e-14], ["11-24", 0.0], ["12-17", 3.552713678800501e-15], ["12-19", 7.105427357601002e-15], ["12-24", -3.552713678800501e-15], ["12-31", 0.0]], "gates": ["10", "4"]}, "three": {"regular": 6.723866390245803e-05, "tight": 0.6145494687072741, "days": [["01-04", 1.2434497875801753e-14], ["01-11", -2.842170943040401e-14], ["01-14", 4.525649919284028], ["01-19", -0.00012308065551636105], ["01-20", -0.09511712073782785], ["02-08", -7.105427357601002e-15], ["02-09", 2.2537527399890678e-14], ["02-12", -2.6645352591003757e-15], ["03-02", 0.0], ["03-17", 1.3100631690576847e-14], ["03-19", -1.4210854715202004e-14], ["03-26", 6.661338147750939e-15], ["03-27", 0.0], ["03-30", 0.0], ["04-10", 2.076943617021982], ["04-21", 0.0], ["04-25", 1.0658141036401503e-14], ["05-08", 0.0], ["05-21", 4.440892098500626e-16], ["05-22", -42.73756271156404], ["05-25", 8.881784197001252e-15], ["06-17", 3.552713678800501e-15], ["06-27", -1.1546319456101628e-14], ["07-01", 9.769962616701378e-15], ["07-04", 1.3322676295501878e-15], ["07-06", -0.39830408751563695], ["07-19", 3.764468293118142], ["07-22", -1.7131588748951572], ["07-31", 5.10702591327572e-15], ["08-02", 9.769962616701378e-15], ["08-16", 0.0], ["08-18", -1.4210854715202004e-14], ["08-21", -1.5081026710106471e-05], ["08-22", 0.0], ["09-04", 2.842170943040401e-14], ["09-07", -2.220446049250313e-15], ["09-13", -3.552713678800501e-15], ["09-14", -6.217248937900877e-15], ["09-22", -2.842170943040401e-14], ["10-03", -3.552713678800501e-14], ["10-08", 1.2434497875801753e-14], ["11-13", -1.4210854715202004e-14], ["11-19", -1.4210854715202004e-14], ["11-21", 0.0], ["11-23", -2.842170943040401e-14], ["11-24", -1.7763568394002505e-14], ["12-17", 3.552713678800501e-15], ["12-19", 7.105427357601002e-15], ["12-24", -3.552713678800501e-15], ["12-31", 0.0]], "gates": ["10", "3"]}};
+const by=id=>document.getElementById(id);
+let mode="published",selected=0;
+function fmt(v,d=3){return (v>1e-6?"+":"")+(Math.abs(v)<=1e-6?0:v).toFixed(d).replace("-","−")}
+function read(i){selected=i;const [d,x]=data[mode].days[i];by("readout").textContent="2023-"+d+"　S4 − S0　"+fmt(x,6)+" MWh"}
+function draw(){
+  const x=data[mode],arr=x.days.map(y=>y[1]),small=by("small").checked,max=small?1:40;
+  document.querySelectorAll(".buttons button").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.k===mode)));
+  by("reg").textContent=fmt(x.regular, Math.abs(x.regular)<0.001?6:3);
+  by("tight").textContent=fmt(x.tight);
+  by("mean").textContent=fmt(arr.reduce((a,b)=>a+b,0)/arr.length);
+  by("gate").textContent=x.gates.join(" / ");
+  const down=arr.filter(y=>y< -1e-6).length,up=arr.filter(y=>y>1e-6).length;
+  by("down").textContent="减少 "+down+" 天";by("up").textContent="增加 "+up+" 天";by("tie").textContent="持平 "+(50-down-up)+" 天";
+  const chart=by("chart");chart.replaceChildren();
+  x.days.forEach(([d,v],i)=>{
+    const b=document.createElement("button"),a=document.createElement("i"),tie=Math.abs(v)<=1e-6;
+    b.type="button";b.title="2023-"+d+"　"+fmt(v,6)+" MWh";b.setAttribute("aria-label",b.title);
+    a.style.background=tie?"#829aa4":v<0?"#0b796d":"#b74930";
+    a.style.height=tie?"2px":Math.max(2,Math.min(69,Math.abs(v)*69/max))+"px";
+    a.style[v>0&&!tie?"bottom":"top"]="50%";if(Math.abs(v)>max)a.className="clip";
+    b.appendChild(a);["focus","mouseenter","click"].forEach(e=>b.addEventListener(e,()=>read(i)));chart.appendChild(b);
+  });
+  by("range").textContent=small?"纵轴 ±1 MWh，描边表示超范围。":"纵轴 ±40 MWh。";
+  read(selected);
+}
+document.querySelectorAll(".buttons button").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.k;draw()}));
+by("small").addEventListener("change",draw);selected=data[mode].days.findIndex(x=>x[0]==="05-22");draw();
+if("IntersectionObserver" in window){const ob=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("here",a.hash==="#"+e.target.id))}})},{rootMargin:"0px 0px -70% 0px"});document.querySelectorAll("article h2[id],article h3.crit").forEach(h=>ob.observe(h))}
+</script></body></html>

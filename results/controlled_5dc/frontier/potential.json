@@ -1,0 +1,46 @@
+[
+  {
+    "case": "regular",
+    "fixed_mwh": 5.323243513703545,
+    "flex_mwh": 5.323243513703545,
+    "estimated_potential_mwh": 0.0,
+    "lower_mwh": 0.0,
+    "upper_mwh": 0.0,
+    "probes": 20,
+    "feasible": 11,
+    "limited": 2
+  },
+  {
+    "case": "congested",
+    "fixed_mwh": 5.323243513703545,
+    "flex_mwh": 5.323243513703545,
+    "estimated_potential_mwh": 0.0,
+    "lower_mwh": 0.0,
+    "upper_mwh": 0.0,
+    "probes": 20,
+    "feasible": 8,
+    "limited": 2
+  },
+  {
+    "case": "p80_l100",
+    "fixed_mwh": 279.6412633648333,
+    "flex_mwh": 274.3426788615428,
+    "estimated_potential_mwh": 5.298584503290499,
+    "lower_mwh": 5.298584503285042,
+    "upper_mwh": 5.298584503294478,
+    "probes": 20,
+    "feasible": 12,
+    "limited": 2
+  },
+  {
+    "case": "2023-04-10",
+    "fixed_mwh": 119.86091533426794,
+    "flex_mwh": 119.86091533426794,
+    "estimated_potential_mwh": 0.0,
+    "lower_mwh": 0.0,
+    "upper_mwh": 0.0,
+    "probes": 20,
+    "feasible": 10,
+    "limited": 0
+  }
+]

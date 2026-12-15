@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "R:\支撑绿电消纳的电-算-碳协同联动机制--5\reviews\2026-12-12_journal_audit\probe.py", line 47, in worker
+    ok=audit_executed(sc,co.fixed_reference(sc),arm,folder,m)
+  File "R:\支撑绿电消纳的电-算-碳协同联动机制--5\v70_lcc_v4\audit_controlled.py", line 120, in audit_executed
+    equal(
+  File "R:\支撑绿电消纳的电-算-碳协同联动机制--5\v70_lcc_v4\audit_controlled.py", line 40, in equal
+    raise ValueError(
+ValueError: job transfer cost basis mismatch, max absolute difference 2.898465e-05

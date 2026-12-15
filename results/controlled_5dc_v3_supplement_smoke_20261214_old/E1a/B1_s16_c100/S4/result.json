@@ -1,0 +1,23 @@
+{
+  "experiment": "E1a",
+  "group": "E1a",
+  "case": "B1_s16_c100",
+  "treatment": "S4",
+  "protocol": "38acebf82021c7739cac463a367423747e8620c07c0adc0b2c139e3e076cf78d",
+  "input_hash": "5c6258a2e8fecca6bb6e0739c7a503a5370c3617dfe4bb45fde78e4f62af71e9",
+  "non_grid_hash": "950c94ae12cd0f3d072425bcd946ad27913d0d79dfdd43d13eeee48a6c4aeee9",
+  "requested_mwh": 348.0013803502654,
+  "n_tasks": 1156,
+  "gurobi": "10.0.1",
+  "block": 1,
+  "kind": "public",
+  "scale": 16,
+  "corridor": 1.0,
+  "penetration": 80,
+  "line19": null,
+  "line14": null,
+  "delay_slots": 0,
+  "weather_date": "2023-02-15",
+  "status": "day_ahead_failed",
+  "reason": "day-ahead infeasible"
+}

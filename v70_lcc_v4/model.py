@@ -39,6 +39,17 @@ PENALTY_REN_PER_MW = 10.0
 
 
 @dataclass
+class DispatchControls:
+    """Optional paired-study restrictions. All profiles use absolute slot indices."""
+    capacity: np.ndarray = None
+    server_hours: float = None
+    fixed_time: dict = None
+    da_cost_limit: float = None
+    da_emission_limit: float = None
+    minimize_curtailment: bool = False
+
+
+@dataclass
 class SolveInputs:
     mode: str                                  # "da" | "id"
     horizon: list                              # absolute slot indices
@@ -63,6 +74,8 @@ class SolveInputs:
     mip_gap: float = 1e-4
     threads: int = 0                            # Gurobi threads; 0 = automatic
     output_flag: int = 0
+    controls: DispatchControls = None
+    assigned_sites: dict = None  # irrevocable destination from the release slot
 
 
 @dataclass
@@ -142,6 +155,7 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
     ren_bus_idx = np.asarray([net.idx[r.bus] for r in scenario.renewables], dtype=int)
     ef = np.asarray(cfg["generation"]["emission_factor_t_per_mwh"], dtype=float)
     objw = cfg["objective"]
+    ctrl = inp.controls
 
     base_load = (scenario.base_load_forecast_mw if inp.use_forecast
                  else scenario.base_load_mw)[slots]
@@ -158,6 +172,13 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
     if inp.log_file:
         m.Params.LogFile = inp.log_file
         m.Params.LogToConsole = 0
+    # Internally use Wh for small controlled jobs. Keep network, service,
+    # transfer and objective terms in their original MW/MWh units.
+    units = (1e6 if ctrl is not None and any(
+        0 < task.energy_mwh < 1e-4 for task in scenario.tasks) else 1.0)
+    if units > 1:
+        m.Params.FeasibilityTol = 1e-9
+        m.Params.IntFeasTol = 1e-9
     m.Params.MIPGap = float(inp.mip_gap)
     m.Params.TimeLimit = float(inp.time_limit)
     m.Params.Threads = int(inp.threads or 0)
@@ -221,6 +242,21 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
 
         def s_count(s, t):
             return S_var[(s, int(slots[t]) // slow)]
+        if ctrl is not None:
+            if ctrl.capacity is not None:
+                plan = np.asarray(ctrl.capacity, dtype=float)
+                if (plan.shape != (nsites, scenario.slots) or not np.isfinite(plan).all()
+                        or not np.allclose(plan, np.rint(plan), atol=1e-6, rtol=0)):
+                    raise ValueError("expected an integer server plan for every site and slot")
+                for (s, p), var in S_var.items():
+                    block = np.rint(plan[s, p*slow:(p+1)*slow])
+                    if np.ptp(block):
+                        raise ValueError("server plan changes inside a slow period")
+                    m.addConstr(var == float(block[0]))
+            if ctrl.server_hours is not None:
+                m.addConstr(dt * gp.quicksum(s_count(s, t) for s in range(nsites)
+                                             for t in range(T)) <= ctrl.server_hours,
+                            name="daily_server_hours")
     else:
         if inp.capacity is None:
             raise ValueError("intraday mode requires a fixed capacity plan")
@@ -345,6 +381,8 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
     task_earliest = dict(inp.task_earliest or {})
     task_energy_vars = {}
     task_site_vars = {}
+    transfer_load = {}
+    assigned = inp.assigned_sites or {}
     wan_usage = {}
     mig_cost_expr = gp.LinExpr()
     mig_coef_e = float(cfg["workload"]["migration_energy_mwh_per_gb"])
@@ -354,16 +392,20 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
         tid = task.task_id
         if tid not in task_remaining:
             continue
-        remaining = float(task_remaining[tid])
-        if remaining <= 1e-9:
+        remaining = float(task_remaining[tid]) * units
+        if remaining <= 1e-12 * units:
             continue
         earliest = max(int(task_earliest.get(tid, task.arrival)), int(slots[0]))
         latest = int(task.deadline)
         window = [t for t in range(T) if earliest <= int(slots[t]) <= latest]
         if not window:
             continue
-        mig_energy = float(task.data_gb) * mig_coef_e
+        # Controlled studies account for the transfer at release. Its energy
+        # never counts as delivered compute and is not charged again in ID.
+        mig_energy = float(task.data_gb) * mig_coef_e if ctrl is None else 0.0
         allowed = list(range(nsites)) if task.migratable else [task.origin_site]
+        if tid in assigned:
+            allowed = [assigned[tid]]
         effective = remaining + mig_energy
         drop = None
         if inp.allow_task_drop:
@@ -393,8 +435,12 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
                 mig_cost_expr += mig_coef_c * float(task.data_gb) * y[s]
                 key = (task.origin_site, s, max(int(task.arrival), int(slots[0])))
                 wan_usage[key] = wan_usage.get(key, 0.0) + float(task.data_gb) * y[s]
+                if ctrl is not None:
+                    dest = (s, key[2])
+                    transfer_load[dest] = (transfer_load.get(dest, 0.0)
+                                           + float(task.data_gb) * mig_coef_e * y[s])
         else:
-            s = task.origin_site
+            s = allowed[0]
             for t in window:
                 xv = m.addVar(lb=0.0, ub=remaining,
                               name="x_%s_%d_%d" % (tid, s, int(slots[t])))
@@ -406,19 +452,28 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
                 m.addConstr(total + drop == remaining)
             else:
                 m.addConstr(total == remaining)
+        if ctrl is not None and ctrl.fixed_time is not None:
+            # One site per job, even for S2 (space-only). Relaxing a slot
+            # may lose service but cannot move work to a different hour.
+            for t in window:
+                u = int(slots[t])
+                amount = float(ctrl.fixed_time[tid][u]) * units
+                delivered = gp.quicksum(task_energy_vars[tid, s, u] for s in allowed)
+                m.addConstr(delivered <= amount if drop is not None else delivered == amount)
         # aggregation into per-site / per-slot batch energy
         for s in range(nsites):
             for t in range(T):
                 xv = task_energy_vars.get((tid, s, int(slots[t])))
                 if xv is not None:
-                    m.addConstr(x_batch_vars[s, t] >= xv)
+                    m.addConstr(x_batch_vars[s, t] >= xv / units)
     # x_batch equals the sum of task energy at that site/slot
     for s in range(nsites):
         for t in range(T):
             exprs = [task_energy_vars[(tid, s, int(slots[t]))]
                      for (tid, ss, slot) in task_energy_vars
                      if ss == s and slot == int(slots[t])]
-            m.addConstr(x_batch_vars[s, t] == gp.quicksum(exprs) if exprs else x_batch_vars[s, t] == 0.0)
+            m.addConstr(x_batch_vars[s, t] == gp.quicksum(exprs) / units
+                        + transfer_load.get((s, int(slots[t])), 0.0))
     for s in range(nsites):
         for t in range(T):
             m.addConstr((float(interactive[s, t]) + x_batch_vars[s, t]) / dt
@@ -516,7 +571,7 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
         raise ValueError("unknown carbon scope %r (expected system_plus_dc|dc_only)"
                          % (inp.carbon_scope,))
     ac_slack_expr = gp.quicksum(ac_slack) if ac_slack else gp.LinExpr()
-    drop_mwh_expr = gp.quicksum(task_drop_vars.values()) if task_drop_vars else gp.LinExpr()
+    drop_mwh_expr = gp.quicksum(task_drop_vars.values()) / units if task_drop_vars else gp.LinExpr()
     objective = (float(objw["w_curtail"]) * curtail_expr
                  + float(objw["w_cost"]) * (gen_cost_expr + server_cost_expr
                                             + storage_cost_expr + mig_cost_expr
@@ -526,6 +581,14 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
                  + PENALTY_CARBON_PER_T * carbon_slack
                  + PENALTY_AC_PER_MW * ac_slack_expr
                  + PENALTY_DROP_PER_MWH * drop_mwh_expr)
+    if ctrl is not None and inp.mode == "da":
+        if ctrl.da_cost_limit is not None:
+            m.addConstr(gen_cost_expr + server_cost_expr + storage_cost_expr
+                        + mig_cost_expr <= ctrl.da_cost_limit, name="epsilon_cost")
+        if ctrl.da_emission_limit is not None:
+            m.addConstr(emissions_expr <= ctrl.da_emission_limit, name="epsilon_carbon")
+        if ctrl.minimize_curtailment:
+            objective = curtail_expr
     m.setObjective(objective, GRB.MINIMIZE)
     m.update()
     m.optimize()
@@ -580,17 +643,17 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
     res.ice_soc = np.array([[ice_soc[s, t].X if hasattr(ice_soc[s, t], "X")
                              else float(ice_soc[s, t]) for t in range(T + 1)]
                             for s in range(nsites)])
-    res.drop_mwh = {tid: float(var.X) for tid, var in task_drop_vars.items()}
+    res.drop_mwh = {tid: float(var.X) / units for tid, var in task_drop_vars.items()}
     res.task_energy = {tid: np.zeros((nsites, T)) for tid in
                        {k[0] for k in task_energy_vars}}
     for (tid, s, slot), var in task_energy_vars.items():
         pos = int(np.where(slots == slot)[0][0])
-        res.task_energy[tid][s, pos] = var.X
+        res.task_energy[tid][s, pos] = var.X / units
     res.task_site = {}
     for tid, yvars in task_site_vars.items():
         if yvars is None:
             task = next(tt for tt in scenario.tasks if tt.task_id == tid)
-            res.task_site[tid] = task.origin_site
+            res.task_site[tid] = assigned.get(tid, task.origin_site)
         else:
             chosen = [s for s in yvars if yvars[s].X > 0.5]
             res.task_site[tid] = int(chosen[0]) if chosen else -1
@@ -613,6 +676,8 @@ def solve_horizon(cfg: dict, scenario: Scenario, inp: SolveInputs, verbose: bool
         "carbon_slack_t": float(carbon_slack.X),
         "ac_slack_mw": res.ac_slack_mw,
         "objective": float(m.ObjVal),
+        "mip_gap": float(m.MIPGap) if m.IsMIP else 0.0,
+        "lower_bound": float(m.ObjBound),
     }
     res.log_excerpt = "status=%s obj=%.3f runtime=%.2fs" % (res.status, res.objective, res.runtime)
     return res

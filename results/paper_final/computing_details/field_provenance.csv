@@ -1,0 +1,15 @@
+﻿field,source,status,note
+site net grid purchase,dispatch.csv `site_X_net_mw`,landed,exact export of the rolling-dispatch site net load
+battery charging power,dispatch.csv `site_X_batt_ch_mw`,landed,charging variable only; discharge power is not written by the frozen run
+ice-storage making power,dispatch.csv `site_X_ice_ch_mw`,landed,ice-making variable only; melting power is not written
+active servers,dispatch.csv `site_X_servers`,landed,day-ahead capacity plan per site and slot
+batch execution by site,task_schedule.csv,landed,"per task, site and slot executed energy"
+cross-site migration flow,tasks.csv + task_schedule.csv,derived,origin site joined to executed site; exact partition of the landed schedule
+batch turnaround / lateness,tasks.csv + task_schedule.csv,derived,finish slot minus arrival / deadline slot
+nodal carbon intensity,nodal_ci.csv,landed,bus-level tCO2/MWh per slot from the carbon-emission-flow module
+DC carbon responsibility,nodal_ci.csv x site net purchase,derived,reproduces `slots.dc_carbon_t` to 1e-15 (validated)
+cost items,summary.csv + metrics.json,landed,generation / server / storage / migration / SLA / carbon-price terms
+IT load (interactive + batch + cooling split),-,not_landed,the frozen outputs write only total site net purchase; per-site IT load is not stored
+battery / ice discharge power,-,not_landed,only charging power is exported
+battery / ice SOC trajectory,-,not_landed,SOC is a model variable but is not written to disk; only terminal SOC values are kept in metrics.json
+per-site green matching,-,not_landed,only the system-level rate is stored in slots.csv

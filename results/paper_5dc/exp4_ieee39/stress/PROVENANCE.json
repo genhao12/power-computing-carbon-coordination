@@ -1,0 +1,10 @@
+{
+  "tag": "exp4_ieee39/stress",
+  "source": "R:\\支撑绿电消纳的电-算-碳协同联动机制--5\\results\\paper_final\\exp4_ieee39\\stress",
+  "destination": "R:\\支撑绿电消纳的电-算-碳协同联动机制--5\\results\\paper_5dc\\exp4_ieee39\\stress",
+  "source_summary_sha256": "a5f8870e68f9d3c3fd270d40d93e9db4ec6b812e2c4088f7aacb4e4d5766f170",
+  "source_acceptance_passed": true,
+  "copied_at": "2026-12-10 18:05:04",
+  "action": "copied",
+  "note": "copied verbatim from the frozen 3-DC / 5-DC delivery; the study was NOT re-solved. acceptance.py is re-run on the copy to prove the evidence still re-derives in its new location."
+}

@@ -1,0 +1,39 @@
+1 regular EqualHours True
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "D:\Anaconda\lib\concurrent\futures\process.py", line 246, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "D:\Anaconda\lib\concurrent\futures\process.py", line 205, in _process_chunk
+    return [fn(*args) for args in chunk]
+  File "D:\Anaconda\lib\concurrent\futures\process.py", line 205, in <listcomp>
+    return [fn(*args) for args in chunk]
+  File "R:\支撑绿电消纳的电-算-碳协同联动机制--5\v70_lcc_v4\mechanism_checks.py", line 107, in run
+    accepted=audit_executed(sc,ref,mode,path,metrics)
+  File "R:\支撑绿电消纳的电-算-碳协同联动机制--5\v70_lcc_v4\audit_controlled.py", line 118, in audit_executed
+    require(runtime["arm"] == mode, "runtime from another mode")
+  File "R:\支撑绿电消纳的电-算-碳协同联动机制--5\v70_lcc_v4\audit_controlled.py", line 36, in require
+    raise ValueError(msg)
+ValueError: runtime from another mode
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\Anaconda\lib\runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "D:\Anaconda\lib\runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "R:\支撑绿电消纳的电-算-碳协同联动机制--5\v70_lcc_v4\mechanism_checks.py", line 160, in <module>
+    main()
+  File "R:\支撑绿电消纳的电-算-碳协同联动机制--5\v70_lcc_v4\mechanism_checks.py", line 153, in main
+    for r in pool.map(run,pending):
+  File "D:\Anaconda\lib\concurrent\futures\process.py", line 562, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "D:\Anaconda\lib\concurrent\futures\_base.py", line 609, in result_iterator
+    yield fs.pop().result()
+  File "D:\Anaconda\lib\concurrent\futures\_base.py", line 439, in result
+    return self.__get_result()
+  File "D:\Anaconda\lib\concurrent\futures\_base.py", line 391, in __get_result
+    raise self._exception
+ValueError: runtime from another mode

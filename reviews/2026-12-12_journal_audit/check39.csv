@@ -1,0 +1,13 @@
+﻿case,arm,reported_eligible,p_slots,max_excess_mw,ramp_steps,max_ramp_excess_mw
+base,S0,True,0,0.0,0,0.0
+base,S1,True,0,0.0,0,0.0
+base,S2,True,0,0.0,0,0.0
+base,S3,True,0,0.0,0,0.0
+base,S4,True,0,0.0,0,0.0
+base,NoAC,False,0,0.0,2,132.0
+stress,S0,False,4,462.6890344338508,6,512.5183875878024
+stress,S1,False,4,462.37870428282713,6,562.7091492163411
+stress,S2,False,5,711.1845302926313,6,603.5869757407268
+stress,S3,False,4,446.4849542776126,6,562.7117937294407
+stress,S4,False,4,414.3359605458288,6,608.2448820740502
+stress,NoAC,False,14,748.7134256048748,7,851.3580217985511

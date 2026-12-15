@@ -1,0 +1,4 @@
+18:05:02 | == exp1_5dc: copy verified IEEE14 5-DC base/stress ==
+18:05:03 | [exp1_5dc] passed=True
+18:05:03 | == exp4_ieee39: copy verified IEEE39 6-DC base/stress ==
+18:05:04 | [exp4] passed=True

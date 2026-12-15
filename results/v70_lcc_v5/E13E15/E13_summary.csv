@@ -1,0 +1,5 @@
+﻿day,group,attempt,cap_t,failed,reason,curtail,emissions,completion,ac,hard_accept,fail_reason,overrun
+2023-12-19,A48-H,2,2194.474488663427,True,hard_infeasible_slot_6,,,,,False,slot_infeasible,
+2023-12-19,B48-H,2,2194.9053064967316,True,hard_infeasible_slot_6,,,,,False,slot_infeasible,
+2023-03-27,A40-H,1,2466.1460285814533,True,hard_infeasible_slot_10,,,,,False,slot_infeasible,
+2023-04-10,B48-H,2,774.6292203673144,False,,50.27037915564979,774.6397277557429,1.0,True,False,carbon_overrun,0.010507388428550257

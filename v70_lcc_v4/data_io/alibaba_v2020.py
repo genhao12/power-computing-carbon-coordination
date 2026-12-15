@@ -55,6 +55,40 @@ DEFAULT_GPU_POWER_W = {
 DEFAULT_POWER_W = 300.0
 
 
+def gpu_energy_mwh(gpu_h, gpu_power_w):
+    """Card-hours times watts per card give Wh. One MWh contains 1,000,000 Wh."""
+    return gpu_h * gpu_power_w / 1_000_000.0
+
+
+def validate_gpu_energy(frame):
+    """Validate the unscaled trace before applying any experiment multiplier."""
+    required = {"task_id", "gpu_h", "gpu_power_w", "energy_mwh"}
+    if frame.empty or not required.issubset(frame):
+        raise ValueError("GPU energy validation requires task_id, gpu_h, gpu_power_w and energy_mwh")
+    if frame.task_id.isna().any() or frame.task_id.duplicated().any():
+        raise ValueError("GPU trace must have a unique ID for each job")
+    if "energy_unit" in frame and not frame.energy_unit.eq("MWh").all():
+        raise ValueError("Expected energy_unit MWh")
+    vals = frame[["gpu_h", "gpu_power_w", "energy_mwh"]].astype(float)
+    expected = gpu_energy_mwh(vals.gpu_h, vals.gpu_power_w)
+    valid = (np.isfinite(vals) & (vals > 0)).all(axis=1)
+    valid &= np.isclose(vals.energy_mwh, expected, rtol=1e-10, atol=0.0)
+    if not valid.all():
+        raise ValueError("GPU energy must equal gpu_h * gpu_power_w / 1e6 MWh, check %s"
+                         % frame.loc[~valid, "task_id"].iloc[0])
+
+
+def rebuild_sample(source, target):
+    """Preserve the exact sample and all original data fields except the energy estimate."""
+    if Path(source).resolve() == Path(target).resolve():
+        raise ValueError("Keep the source trace and write to a separate output file")
+    sample = pd.read_csv(source, dtype=str, keep_default_na=False)
+    sample["energy_mwh"] = gpu_energy_mwh(sample.gpu_h.astype(float), sample.gpu_power_w.astype(float))
+    sample["energy_unit"] = "MWh"
+    validate_gpu_energy(sample)
+    return write_catalog(sample, target)
+
+
 def _read_csv(path, names=None, usecols=None, chunksize=500_000):
     return pd.read_csv(path, header=None, names=names, usecols=usecols,
                        chunksize=chunksize, low_memory=False)
@@ -130,7 +164,7 @@ def build_job_catalog(task_path, job_path=None, sensor_path=None,
         tasks.drop_duplicates("job_name").set_index("job_name")["gpu_type"])
     cat["gpu_type"] = cat["gpu_type"].fillna("").astype(str)
     cat["gpu_power_w"] = cat["gpu_type"].map(power).fillna(DEFAULT_POWER_W)
-    cat["energy_mwh"] = cat["gpu_h"] * cat["gpu_power_w"] / 1000.0
+    cat["energy_mwh"] = gpu_energy_mwh(cat["gpu_h"], cat["gpu_power_w"])
 
     jobs = load_jobs(job_path)
     if jobs is not None and not jobs.empty:
@@ -254,7 +288,9 @@ def write_catalog(cat, out_csv):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Build 24 h task sample from Alibaba v2020 PAI tables")
-    ap.add_argument("--tasks", required=True, help="pai_task_table.csv")
+    source = ap.add_mutually_exclusive_group(required=True)
+    source.add_argument("--tasks", help="pai_task_table.csv")
+    source.add_argument("--rebuild-sample", help="recalculate energy from a frozen sample without resampling")
     ap.add_argument("--jobs", default=None, help="pai_job_table.csv")
     ap.add_argument("--sensor", default=None, help="pai_sensor_table.csv")
     ap.add_argument("--out", required=True, help="output 24 h workload CSV")
@@ -264,6 +300,9 @@ def main(argv=None):
     ap.add_argument("--window-start", type=float, default=None,
                     help="window start in relative seconds; default = densest 24 h")
     args = ap.parse_args(argv)
+    if args.rebuild_sample:
+        print("Corrected GPU workload", rebuild_sample(args.rebuild_sample, args.out))
+        return
     cat = build_job_catalog(args.tasks, args.jobs, args.sensor)
     if args.catalog:
         write_catalog(cat, args.catalog)
@@ -273,6 +312,8 @@ def main(argv=None):
         ws, we = float(args.window_start), float(args.window_start) + 24 * 3600
     cat.attrs["window_start"] = ws
     tasks = build_24h_tasks(cat, ws, n=args.n, seed=args.seed)
+    tasks["energy_unit"] = "MWh"
+    validate_gpu_energy(tasks)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     tasks.to_csv(out, index=False, encoding="utf-8-sig")

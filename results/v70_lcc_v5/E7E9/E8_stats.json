@@ -1,0 +1,18 @@
+{
+  "n_days": 50,
+  "mean_A40_curt": 57.16082475634459,
+  "mean_B40_curt": 58.26586714212162,
+  "mean_A48_curt": 42.37735380655067,
+  "mean_B48_curt": 43.14204690757596,
+  "mean_B40_minus_A40": 1.1050423857770317,
+  "mean_B48_minus_A48": 0.7646931010252812,
+  "mean_A48_minus_A40": -14.78347094979391,
+  "mean_B48_minus_B40": -15.123820234545661,
+  "mean_A40_emis": 2295.0359861062598,
+  "mean_B40_emis": 2288.505702170185,
+  "mean_A48_emis": 2316.8038493927943,
+  "mean_B48_emis": 2315.891144753717,
+  "days_flex_effect_improved": 26,
+  "days_B48_minus_A48_negative": 25,
+  "days_B40_minus_A40_negative": 24
+}

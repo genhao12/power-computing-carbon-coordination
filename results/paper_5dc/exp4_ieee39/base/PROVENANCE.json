@@ -1,0 +1,10 @@
+{
+  "tag": "exp4_ieee39/base",
+  "source": "R:\\支撑绿电消纳的电-算-碳协同联动机制--5\\results\\paper_final\\exp4_ieee39\\base",
+  "destination": "R:\\支撑绿电消纳的电-算-碳协同联动机制--5\\results\\paper_5dc\\exp4_ieee39\\base",
+  "source_summary_sha256": "96b4601484ae29842aec48f4262530c55e3e4779c29aa05719f3cfa60fd67755",
+  "source_acceptance_passed": true,
+  "copied_at": "2026-12-10 18:05:03",
+  "action": "copied",
+  "note": "copied verbatim from the frozen 3-DC / 5-DC delivery; the study was NOT re-solved. acceptance.py is re-run on the copy to prove the evidence still re-derives in its new location."
+}

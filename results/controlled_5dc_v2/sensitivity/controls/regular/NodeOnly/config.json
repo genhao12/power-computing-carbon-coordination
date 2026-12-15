@@ -1,0 +1,22 @@
+{
+  "objective": {
+    "w_curtail": 1.0,
+    "w_cost": 1e-06,
+    "w_emissions": 2e-06,
+    "w_migration": 1e-06,
+    "w_nodal": 0.0,
+    "w_drop": 0.005,
+    "w_interactive_miss": 0.5,
+    "w_slack": 1000000.0
+  },
+  "carbon": {
+    "mechanism": "price_driven",
+    "scope": "dc_only",
+    "carbon_price_cny_per_t": 150.0,
+    "exogenous_cap_reduction": 0.03,
+    "budget_slack_penalty_cny_per_t": 500000.0,
+    "nodal_signal_weight_t_per_mwh": 0.0002,
+    "budget_enabled": false,
+    "budget_reduction": 0.03
+  }
+}

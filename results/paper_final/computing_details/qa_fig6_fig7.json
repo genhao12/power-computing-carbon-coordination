@@ -1,0 +1,35 @@
+{
+  "figures": [
+    {
+      "n_texts": 120,
+      "n_text_overlaps": 0,
+      "text_overlaps": [],
+      "n_text_outside": 0,
+      "text_outside": [],
+      "n_cjk_texts": 0,
+      "cjk_texts": [],
+      "name": "fig6_dc_spatiotemporal_dispatch",
+      "png": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig6_dc_spatiotemporal_dispatch.png",
+      "pdf": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig6_dc_spatiotemporal_dispatch.pdf",
+      "png_bytes": 352330,
+      "pdf_bytes": 64593,
+      "ok": true
+    },
+    {
+      "n_texts": 82,
+      "n_text_overlaps": 0,
+      "text_overlaps": [],
+      "n_text_outside": 0,
+      "text_outside": [],
+      "n_cjk_texts": 0,
+      "cjk_texts": [],
+      "name": "fig7_nodal_carbon_migration",
+      "png": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig7_nodal_carbon_migration.png",
+      "pdf": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig7_nodal_carbon_migration.pdf",
+      "png_bytes": 226321,
+      "pdf_bytes": 69972,
+      "ok": true
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,5 @@
+{
+  "protocol": "c56a3a52934286f6687257c2ea537400f6f7356927f1fb5e720e69941dfc46e0",
+  "change": "recompute derived total_cost_incl_sla_cny/curtailment_rate/etc after verify_day; solver results and authoritative verified metrics unchanged",
+  "affected": 141
+}

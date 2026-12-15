@@ -1,0 +1,435 @@
+2026-12-08 12:05:44,219 | INFO    | ==============================================================================
+2026-12-08 12:05:44,219 | INFO    | E1 diagnostic day 2023-03-27
+2026-12-08 12:05:44,314 | INFO    | ==============================================================================
+2026-12-08 12:05:44,314 | INFO    | ARM reference_fixed_task_no_budget | carbon_budget=False cap=None | line_feedback=True
+2026-12-08 12:05:44,414 | INFO    | DA iteration 1: OPTIMAL obj=0.328 curtail=0.0 MWh emissions=1740.9 t signal_change=0.4083 tCO2/MWh
+2026-12-08 12:05:44,511 | INFO    | DA iteration 2: OPTIMAL obj=0.333 curtail=0.0 MWh emissions=1734.3 t signal_change=0.1257 tCO2/MWh
+2026-12-08 12:05:44,613 | INFO    | DA iteration 3: OPTIMAL obj=0.336 curtail=0.0 MWh emissions=1733.6 t signal_change=0.0740 tCO2/MWh
+2026-12-08 12:05:45,021 | INFO    | slot 00 executed | load 5.8 MW | curtail 0.00 MWh | emis 184.0 t | AC before(maxL 1.001) after(maxL 0.668) | iters 1 | budget left None
+2026-12-08 12:05:45,244 | INFO    | slot 01 executed | load 12.3 MW | curtail 0.00 MWh | emis 178.3 t | AC before(maxL 1.001) after(maxL 0.644) | iters 1 | budget left None
+2026-12-08 12:05:45,428 | INFO    | slot 02 executed | load 11.6 MW | curtail 0.00 MWh | emis 170.6 t | AC before(maxL 1.001) after(maxL 0.620) | iters 1 | budget left None
+2026-12-08 12:05:45,663 | INFO    | slot 03 executed | load 18.1 MW | curtail 0.00 MWh | emis 174.3 t | AC before(maxL 1.001) after(maxL 0.608) | iters 1 | budget left None
+2026-12-08 12:05:47,024 | INFO    | slot 4 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:05:47,938 | INFO    | slot 04 executed | load 9.2 MW | curtail 0.00 MWh | emis 175.9 t | AC before(maxL 1.001) after(maxL 0.598) | iters 2 | budget left None
+2026-12-08 12:05:49,326 | INFO    | slot 5 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:05:50,301 | INFO    | slot 05 executed | load 7.5 MW | curtail 0.00 MWh | emis 194.4 t | AC before(maxL 1.001) after(maxL 0.630) | iters 2 | budget left None
+2026-12-08 12:05:51,790 | INFO    | slot 6 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=1 derated=3
+2026-12-08 12:05:52,081 | INFO    | slot 06 executed | load 9.3 MW | curtail 0.00 MWh | emis 111.8 t | AC before(maxL 0.985) after(maxL 0.985) | iters 2 | budget left None
+2026-12-08 12:05:53,458 | INFO    | slot 7 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=3 derated=3
+2026-12-08 12:05:53,728 | INFO    | slot 07 executed | load 6.0 MW | curtail 0.00 MWh | emis 78.9 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left None
+2026-12-08 12:05:54,777 | INFO    | slot 8 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=5 derated=3
+2026-12-08 12:05:54,978 | INFO    | slot 08 executed | load 13.4 MW | curtail 0.20 MWh | emis 84.6 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left None
+2026-12-08 12:05:55,812 | INFO    | slot 9 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=6 derated=3
+2026-12-08 12:05:56,025 | INFO    | slot 09 executed | load 12.4 MW | curtail 18.48 MWh | emis 92.3 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left None
+2026-12-08 12:05:57,069 | INFO    | slot 10 iter 1: 3 violation slot(s); feedback bounds: load=7 ren=5 derated=3
+2026-12-08 12:05:57,374 | INFO    | slot 10 executed | load 9.5 MW | curtail 30.33 MWh | emis 91.9 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left None
+2026-12-08 12:05:58,571 | INFO    | slot 11 iter 1: 3 violation slot(s); feedback bounds: load=8 ren=4 derated=3
+2026-12-08 12:05:58,833 | INFO    | slot 11 executed | load 19.2 MW | curtail 38.92 MWh | emis 96.4 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left None
+2026-12-08 12:06:00,064 | INFO    | slot 12 iter 1: 3 violation slot(s); feedback bounds: load=8 ren=4 derated=3
+2026-12-08 12:06:00,352 | INFO    | slot 12 executed | load 15.5 MW | curtail 13.90 MWh | emis 75.2 t | AC before(maxL 1.001) after(maxL 0.999) | iters 2 | budget left None
+2026-12-08 12:06:01,389 | INFO    | slot 13 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=4 derated=3
+2026-12-08 12:06:01,788 | INFO    | slot 13: AC violations cleared by generator voltage set-point adjustment {15: 1.04} (no load/curtailment change)
+2026-12-08 12:06:01,828 | INFO    | slot 13 executed | load 18.2 MW | curtail 2.90 MWh | emis 71.5 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left None
+2026-12-08 12:06:02,651 | INFO    | slot 14 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=4 derated=3
+2026-12-08 12:06:03,029 | INFO    | slot 14: AC violations cleared by generator voltage set-point adjustment {15: 1.04, 16: 1.04} (no load/curtailment change)
+2026-12-08 12:06:03,117 | INFO    | slot 14 executed | load 22.8 MW | curtail 5.37 MWh | emis 72.5 t | AC before(maxL 1.001) after(maxL 0.999) | iters 2 | budget left None
+2026-12-08 12:06:03,891 | INFO    | slot 15 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:06:04,413 | INFO    | slot 15: AC violations cleared by generator voltage set-point adjustment {15: 1.04, 16: 1.04, 17: 1.05} (no load/curtailment change)
+2026-12-08 12:06:04,444 | INFO    | slot 15 executed | load 36.2 MW | curtail 0.56 MWh | emis 81.4 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left None
+2026-12-08 12:06:05,201 | INFO    | slot 16 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:06:05,716 | INFO    | slot 16: AC violations cleared by generator voltage set-point adjustment {16: 1.04, 17: 1.05, 18: 1.04} (no load/curtailment change)
+2026-12-08 12:06:05,742 | INFO    | slot 16 executed | load 22.8 MW | curtail 0.57 MWh | emis 80.5 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left None
+2026-12-08 12:06:06,468 | INFO    | slot 17 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:06:06,877 | INFO    | slot 17: AC violations cleared by generator voltage set-point adjustment {17: 1.05, 18: 1.04} (no load/curtailment change)
+2026-12-08 12:06:06,914 | INFO    | slot 17 executed | load 17.6 MW | curtail 0.58 MWh | emis 81.8 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left None
+2026-12-08 12:06:07,696 | INFO    | slot 18 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:06:07,895 | INFO    | slot 18: AC violations cleared by generator voltage set-point adjustment {18: 1.04} (no load/curtailment change)
+2026-12-08 12:06:07,926 | INFO    | slot 18 executed | load 17.1 MW | curtail 0.43 MWh | emis 78.6 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left None
+2026-12-08 12:06:08,903 | INFO    | slot 19 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=1 derated=3
+2026-12-08 12:06:09,039 | INFO    | slot 19 executed | load 15.3 MW | curtail 0.24 MWh | emis 80.0 t | AC before(maxL 1.000) after(maxL 0.998) | iters 2 | budget left None
+2026-12-08 12:06:10,240 | INFO    | slot 20 iter 1: 3 violation slot(s); feedback bounds: load=1 ren=1 derated=3
+2026-12-08 12:06:10,464 | INFO    | slot 20 executed | load 14.4 MW | curtail 0.00 MWh | emis 76.7 t | AC before(maxL 0.994) after(maxL 0.994) | iters 2 | budget left None
+2026-12-08 12:06:11,921 | INFO    | slot 21 iter 1: 3 violation slot(s); feedback bounds: load=1 ren=0 derated=3
+2026-12-08 12:06:12,138 | INFO    | slot 21 executed | load 18.5 MW | curtail 0.00 MWh | emis 71.9 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left None
+2026-12-08 12:06:13,311 | INFO    | slot 22 iter 1: 2 violation slot(s); feedback bounds: load=0 ren=0 derated=2
+2026-12-08 12:06:13,484 | INFO    | slot 22 executed | load 20.6 MW | curtail 0.00 MWh | emis 69.5 t | AC before(maxL 0.988) after(maxL 0.988) | iters 2 | budget left None
+2026-12-08 12:06:14,309 | INFO    | slot 23 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:06:14,396 | INFO    | slot 23 executed | load 26.8 MW | curtail 0.00 MWh | emis 69.5 t | AC before(maxL 0.987) after(maxL 0.987) | iters 2 | budget left None
+2026-12-08 12:06:14,412 | INFO    | ==============================================================================
+2026-12-08 12:06:14,412 | INFO    | ARM A_fixed_task | carbon_budget=True cap=2466.1 | line_feedback=True
+2026-12-08 12:06:14,803 | INFO    | DA iteration 1: OPTIMAL obj=0.328 curtail=0.0 MWh emissions=1740.9 t signal_change=0.4083 tCO2/MWh
+2026-12-08 12:06:15,175 | INFO    | DA iteration 2: OPTIMAL obj=0.333 curtail=0.0 MWh emissions=1734.1 t signal_change=0.1369 tCO2/MWh
+2026-12-08 12:06:15,501 | INFO    | DA iteration 3: OPTIMAL obj=0.336 curtail=0.0 MWh emissions=1733.3 t signal_change=0.0685 tCO2/MWh
+2026-12-08 12:06:17,044 | INFO    | slot 00 executed | load 5.8 MW | curtail 0.00 MWh | emis 184.0 t | AC before(maxL 1.001) after(maxL 0.668) | iters 1 | budget left 2282.1
+2026-12-08 12:06:17,690 | INFO    | slot 01 executed | load 11.4 MW | curtail 0.00 MWh | emis 177.4 t | AC before(maxL 1.001) after(maxL 0.639) | iters 1 | budget left 2104.8
+2026-12-08 12:06:18,600 | INFO    | slot 02 executed | load 11.8 MW | curtail 0.00 MWh | emis 170.7 t | AC before(maxL 1.001) after(maxL 0.621) | iters 1 | budget left 1934.1
+2026-12-08 12:06:19,743 | INFO    | slot 03 executed | load 16.6 MW | curtail 0.00 MWh | emis 172.7 t | AC before(maxL 1.001) after(maxL 0.599) | iters 1 | budget left 1761.4
+2026-12-08 12:06:21,482 | INFO    | slot 4 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:06:22,666 | INFO    | slot 04 executed | load 11.4 MW | curtail 0.00 MWh | emis 178.2 t | AC before(maxL 1.001) after(maxL 0.611) | iters 2 | budget left 1583.2
+2026-12-08 12:06:24,954 | INFO    | slot 5 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:06:26,174 | INFO    | slot 05 executed | load 9.2 MW | curtail 0.00 MWh | emis 196.1 t | AC before(maxL 1.001) after(maxL 0.639) | iters 2 | budget left 1387.1
+2026-12-08 12:06:28,567 | INFO    | slot 6 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=1 derated=3
+2026-12-08 12:06:29,178 | INFO    | slot 06 executed | load 8.7 MW | curtail 0.00 MWh | emis 109.6 t | AC before(maxL 0.985) after(maxL 0.985) | iters 2 | budget left 1277.6
+2026-12-08 12:06:31,167 | INFO    | slot 7 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=3 derated=3
+2026-12-08 12:06:31,583 | INFO    | slot 07 executed | load 6.0 MW | curtail 0.00 MWh | emis 77.8 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 1199.7
+2026-12-08 12:06:33,387 | INFO    | slot 8 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=5 derated=3
+2026-12-08 12:06:33,838 | INFO    | slot 08 executed | load 12.6 MW | curtail 0.19 MWh | emis 82.3 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left 1117.4
+2026-12-08 12:06:35,339 | INFO    | slot 9 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=6 derated=3
+2026-12-08 12:06:35,713 | INFO    | slot 09 executed | load 12.4 MW | curtail 18.48 MWh | emis 92.3 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left 1025.1
+2026-12-08 12:06:37,397 | INFO    | slot 10 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=6 derated=3
+2026-12-08 12:06:37,798 | INFO    | slot 10 executed | load 7.9 MW | curtail 30.33 MWh | emis 91.0 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left 934.1
+2026-12-08 12:06:39,570 | INFO    | slot 11 iter 1: 3 violation slot(s); feedback bounds: load=7 ren=5 derated=3
+2026-12-08 12:06:39,973 | INFO    | slot 11 executed | load 16.0 MW | curtail 38.92 MWh | emis 92.7 t | AC before(maxL 1.001) after(maxL 0.999) | iters 2 | budget left 841.3
+2026-12-08 12:06:41,902 | INFO    | slot 12 iter 1: 3 violation slot(s); feedback bounds: load=8 ren=4 derated=3
+2026-12-08 12:06:42,323 | INFO    | slot 12 executed | load 28.8 MW | curtail 33.37 MWh | emis 87.2 t | AC before(maxL 1.002) after(maxL 1.000) | iters 2 | budget left 754.2
+2026-12-08 12:06:44,184 | INFO    | slot 13 iter 1: 3 violation slot(s); feedback bounds: load=7 ren=3 derated=3
+2026-12-08 12:06:44,773 | INFO    | slot 13: AC violations cleared by generator voltage set-point adjustment {15: 1.04} (no load/curtailment change)
+2026-12-08 12:06:44,817 | INFO    | slot 13 executed | load 13.4 MW | curtail 12.89 MWh | emis 66.1 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left 688.1
+2026-12-08 12:06:46,498 | INFO    | slot 14 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=3 derated=3
+2026-12-08 12:06:47,349 | INFO    | slot 14: AC violations cleared by generator voltage set-point adjustment {15: 1.04, 16: 1.04} (no load/curtailment change)
+2026-12-08 12:06:47,407 | INFO    | slot 14 executed | load 14.6 MW | curtail 0.46 MWh | emis 63.9 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left 624.2
+2026-12-08 12:06:48,635 | INFO    | slot 15 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:06:49,600 | INFO    | slot 15: AC violations cleared by generator voltage set-point adjustment {15: 1.04, 16: 1.04, 17: 1.05} (no load/curtailment change)
+2026-12-08 12:06:49,677 | INFO    | slot 15 executed | load 31.1 MW | curtail 0.51 MWh | emis 75.9 t | AC before(maxL 0.997) after(maxL 0.997) | iters 2 | budget left 548.3
+2026-12-08 12:06:50,984 | INFO    | slot 16 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:06:51,957 | INFO    | slot 16: AC violations cleared by generator voltage set-point adjustment {16: 1.04, 17: 1.05, 18: 1.04} (no load/curtailment change)
+2026-12-08 12:06:52,031 | INFO    | slot 16 executed | load 22.5 MW | curtail 0.53 MWh | emis 77.6 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left 470.7
+2026-12-08 12:06:53,824 | INFO    | slot 17 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:06:54,582 | INFO    | slot 17: AC violations cleared by generator voltage set-point adjustment {17: 1.05, 18: 1.04} (no load/curtailment change)
+2026-12-08 12:06:54,669 | INFO    | slot 17 executed | load 17.6 MW | curtail 0.59 MWh | emis 79.5 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left 391.2
+2026-12-08 12:06:56,516 | INFO    | slot 18 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:06:56,995 | INFO    | slot 18: AC violations cleared by generator voltage set-point adjustment {18: 1.04} (no load/curtailment change)
+2026-12-08 12:06:57,040 | INFO    | slot 18 executed | load 17.1 MW | curtail 0.48 MWh | emis 75.8 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left 315.4
+2026-12-08 12:06:59,484 | INFO    | slot 19 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=2 derated=3
+2026-12-08 12:06:59,876 | INFO    | slot 19 executed | load 15.3 MW | curtail 0.28 MWh | emis 77.5 t | AC before(maxL 1.000) after(maxL 0.998) | iters 2 | budget left 237.9
+2026-12-08 12:07:02,763 | INFO    | slot 20 iter 1: 3 violation slot(s); feedback bounds: load=1 ren=1 derated=3
+2026-12-08 12:07:03,098 | INFO    | slot 20 executed | load 14.4 MW | curtail 0.03 MWh | emis 73.4 t | AC before(maxL 0.993) after(maxL 0.993) | iters 2 | budget left 164.5
+2026-12-08 12:07:05,340 | INFO    | slot 21 iter 1: 3 violation slot(s); feedback bounds: load=0 ren=0 derated=3
+2026-12-08 12:07:05,637 | INFO    | slot 21 executed | load 19.7 MW | curtail 0.00 MWh | emis 68.2 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 96.3
+2026-12-08 12:07:07,463 | INFO    | slot 22 iter 1: 2 violation slot(s); feedback bounds: load=0 ren=0 derated=2
+2026-12-08 12:07:07,791 | INFO    | slot 22 executed | load 24.6 MW | curtail 0.00 MWh | emis 66.7 t | AC before(maxL 0.987) after(maxL 0.987) | iters 2 | budget left 29.6
+2026-12-08 12:07:08,955 | INFO    | slot 23 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:07:09,132 | INFO    | slot 23 executed | load 30.7 MW | curtail 0.00 MWh | emis 66.7 t | AC before(maxL 0.986) after(maxL 0.986) | iters 2 | budget left -37.1
+2026-12-08 12:07:09,149 | INFO    | ==============================================================================
+2026-12-08 12:07:09,149 | INFO    | ARM B_flexible_locked_schedule | carbon_budget=True cap=2466.1 | line_feedback=True
+2026-12-08 12:07:09,883 | INFO    | DA iteration 1: OPTIMAL obj=0.327 curtail=0.0 MWh emissions=1738.4 t signal_change=0.3985 tCO2/MWh
+2026-12-08 12:07:10,572 | INFO    | DA iteration 2: OPTIMAL obj=0.333 curtail=0.0 MWh emissions=1732.8 t signal_change=0.1364 tCO2/MWh
+2026-12-08 12:07:11,329 | INFO    | DA iteration 3: OPTIMAL obj=0.335 curtail=0.0 MWh emissions=1731.6 t signal_change=0.0745 tCO2/MWh
+2026-12-08 12:07:11,329 | INFO    | server-count plan pinned to an external (group-A) schedule
+2026-12-08 12:07:14,207 | INFO    | slot 00 executed | load 7.5 MW | curtail 0.00 MWh | emis 185.8 t | AC before(maxL 1.002) after(maxL 0.688) | iters 1 | budget left 2280.4
+2026-12-08 12:07:15,872 | INFO    | slot 01 executed | load 12.3 MW | curtail 0.00 MWh | emis 178.3 t | AC before(maxL 1.001) after(maxL 0.667) | iters 1 | budget left 2102.1
+2026-12-08 12:07:17,387 | INFO    | slot 02 executed | load 11.0 MW | curtail 0.00 MWh | emis 169.9 t | AC before(maxL 1.001) after(maxL 0.639) | iters 1 | budget left 1932.2
+2026-12-08 12:07:18,686 | INFO    | slot 03 executed | load 13.8 MW | curtail 0.00 MWh | emis 169.8 t | AC before(maxL 1.001) after(maxL 0.611) | iters 1 | budget left 1762.4
+2026-12-08 12:07:20,516 | INFO    | slot 4 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:07:21,958 | INFO    | slot 04 executed | load 11.5 MW | curtail 0.00 MWh | emis 178.3 t | AC before(maxL 1.001) after(maxL 0.635) | iters 2 | budget left 1584.1
+2026-12-08 12:07:24,444 | INFO    | slot 5 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:07:25,603 | INFO    | slot 05 executed | load 9.2 MW | curtail 0.00 MWh | emis 196.1 t | AC before(maxL 1.001) after(maxL 0.644) | iters 2 | budget left 1387.9
+2026-12-08 12:07:28,009 | INFO    | slot 6 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=1 derated=3
+2026-12-08 12:07:28,762 | INFO    | slot 06 executed | load 8.7 MW | curtail 0.00 MWh | emis 111.9 t | AC before(maxL 0.985) after(maxL 0.985) | iters 2 | budget left 1276.1
+2026-12-08 12:07:30,998 | INFO    | slot 7 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=3 derated=3
+2026-12-08 12:07:31,628 | INFO    | slot 07 executed | load 6.0 MW | curtail 0.00 MWh | emis 78.9 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 1197.2
+2026-12-08 12:07:33,850 | INFO    | slot 8 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=5 derated=3
+2026-12-08 12:07:34,471 | INFO    | slot 08 executed | load 11.8 MW | curtail 0.19 MWh | emis 81.9 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left 1115.3
+2026-12-08 12:07:36,430 | INFO    | slot 9 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=6 derated=3
+2026-12-08 12:07:37,172 | INFO    | slot 09 executed | load 12.4 MW | curtail 18.48 MWh | emis 92.3 t | AC before(maxL 1.000) after(maxL 0.998) | iters 2 | budget left 1023.0
+2026-12-08 12:07:38,765 | INFO    | slot 10 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=6 derated=3
+2026-12-08 12:07:39,396 | INFO    | slot 10 executed | load 9.1 MW | curtail 30.33 MWh | emis 91.7 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left 931.3
+2026-12-08 12:07:41,348 | INFO    | slot 11 iter 1: 3 violation slot(s); feedback bounds: load=7 ren=5 derated=3
+2026-12-08 12:07:41,998 | INFO    | slot 11 executed | load 16.0 MW | curtail 38.92 MWh | emis 92.8 t | AC before(maxL 1.001) after(maxL 0.999) | iters 2 | budget left 838.5
+2026-12-08 12:07:44,014 | INFO    | slot 12 iter 1: 3 violation slot(s); feedback bounds: load=7 ren=5 derated=3
+2026-12-08 12:07:44,427 | INFO    | slot 12 executed | load 27.5 MW | curtail 34.88 MWh | emis 87.2 t | AC before(maxL 1.001) after(maxL 0.999) | iters 2 | budget left 751.3
+2026-12-08 12:07:46,377 | INFO    | slot 13 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=4 derated=3
+2026-12-08 12:07:47,013 | INFO    | slot 13: AC violations cleared by generator voltage set-point adjustment {15: 1.04} (no load/curtailment change)
+2026-12-08 12:07:47,062 | INFO    | slot 13 executed | load 12.5 MW | curtail 15.92 MWh | emis 66.1 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left 685.2
+2026-12-08 12:07:48,859 | INFO    | slot 14 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=4 derated=3
+2026-12-08 12:07:49,881 | INFO    | slot 14: AC violations cleared by generator voltage set-point adjustment {15: 1.04, 16: 1.04} (no load/curtailment change)
+2026-12-08 12:07:49,971 | INFO    | slot 14 executed | load 22.1 MW | curtail 12.24 MWh | emis 70.6 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left 614.6
+2026-12-08 12:07:51,611 | INFO    | slot 15 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:07:53,676 | INFO    | slot 15 iter 2: 3 violation slot(s); feedback bounds: load=1 ren=0 derated=3
+2026-12-08 12:07:54,034 | INFO    | slot 15 executed | load 28.9 MW | curtail 0.53 MWh | emis 75.2 t | AC before(maxL 0.988) after(maxL 0.988) | iters 3 | budget left 539.4
+2026-12-08 12:07:55,560 | INFO    | slot 16 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:07:57,080 | INFO    | slot 16 iter 2: 3 violation slot(s); feedback bounds: load=1 ren=0 derated=3
+2026-12-08 12:07:57,356 | INFO    | slot 16 executed | load 15.9 MW | curtail 0.55 MWh | emis 74.4 t | AC before(maxL 0.989) after(maxL 0.989) | iters 3 | budget left 464.9
+2026-12-08 12:07:58,899 | INFO    | slot 17 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:08:00,004 | INFO    | slot 17 iter 2: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:08:00,348 | INFO    | slot 17 executed | load 21.3 MW | curtail 0.57 MWh | emis 82.2 t | AC before(maxL 0.994) after(maxL 0.994) | iters 3 | budget left 382.7
+2026-12-08 12:08:01,851 | INFO    | slot 18 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:08:02,256 | INFO    | slot 18: AC violations cleared by generator voltage set-point adjustment {18: 1.04} (no load/curtailment change)
+2026-12-08 12:08:02,287 | INFO    | slot 18 executed | load 16.8 MW | curtail 0.47 MWh | emis 75.7 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left 307.0
+2026-12-08 12:08:04,187 | INFO    | slot 19 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=2 derated=3
+2026-12-08 12:08:04,533 | INFO    | slot 19 executed | load 15.0 MW | curtail 0.28 MWh | emis 77.3 t | AC before(maxL 1.000) after(maxL 0.998) | iters 2 | budget left 229.7
+2026-12-08 12:08:06,802 | INFO    | slot 20 iter 1: 3 violation slot(s); feedback bounds: load=1 ren=1 derated=3
+2026-12-08 12:08:07,291 | INFO    | slot 20 executed | load 14.0 MW | curtail 0.03 MWh | emis 73.2 t | AC before(maxL 0.993) after(maxL 0.993) | iters 2 | budget left 156.5
+2026-12-08 12:08:09,859 | INFO    | slot 21 iter 1: 3 violation slot(s); feedback bounds: load=0 ren=0 derated=3
+2026-12-08 12:08:10,273 | INFO    | slot 21 executed | load 19.8 MW | curtail 0.00 MWh | emis 68.2 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 88.2
+2026-12-08 12:08:12,162 | INFO    | slot 22 iter 1: 2 violation slot(s); feedback bounds: load=0 ren=0 derated=2
+2026-12-08 12:08:12,476 | INFO    | slot 22 executed | load 24.6 MW | curtail 0.00 MWh | emis 66.7 t | AC before(maxL 0.988) after(maxL 0.988) | iters 2 | budget left 21.6
+2026-12-08 12:08:13,677 | INFO    | slot 23 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:08:13,861 | INFO    | slot 23 executed | load 30.7 MW | curtail 0.00 MWh | emis 66.7 t | AC before(maxL 0.986) after(maxL 0.986) | iters 2 | budget left -45.2
+2026-12-08 12:08:13,886 | INFO    | ==============================================================================
+2026-12-08 12:08:13,886 | INFO    | ARM C_full_linkage | carbon_budget=True cap=2466.1 | line_feedback=True
+2026-12-08 12:08:15,203 | INFO    | DA iteration 1: OPTIMAL obj=0.325 curtail=0.0 MWh emissions=1729.8 t signal_change=0.3971 tCO2/MWh
+2026-12-08 12:08:15,961 | INFO    | DA iteration 2: OPTIMAL obj=0.330 curtail=0.0 MWh emissions=1724.2 t signal_change=0.1386 tCO2/MWh
+2026-12-08 12:08:17,088 | INFO    | DA iteration 3: OPTIMAL obj=0.333 curtail=0.0 MWh emissions=1723.5 t signal_change=0.0693 tCO2/MWh
+2026-12-08 12:08:19,662 | INFO    | slot 00 executed | load 8.5 MW | curtail 0.00 MWh | emis 186.8 t | AC before(maxL 1.002) after(maxL 0.693) | iters 1 | budget left 2279.4
+2026-12-08 12:08:20,971 | INFO    | slot 01 executed | load 12.1 MW | curtail 0.00 MWh | emis 178.1 t | AC before(maxL 1.001) after(maxL 0.667) | iters 1 | budget left 2101.3
+2026-12-08 12:08:22,304 | INFO    | slot 02 executed | load 11.6 MW | curtail 0.00 MWh | emis 170.5 t | AC before(maxL 1.001) after(maxL 0.644) | iters 1 | budget left 1930.8
+2026-12-08 12:08:23,500 | INFO    | slot 03 executed | load 10.0 MW | curtail 0.00 MWh | emis 165.9 t | AC before(maxL 1.002) after(maxL 0.620) | iters 1 | budget left 1764.9
+2026-12-08 12:08:25,245 | INFO    | slot 4 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:08:26,615 | INFO    | slot 04 executed | load 11.3 MW | curtail 0.00 MWh | emis 178.1 t | AC before(maxL 1.001) after(maxL 0.635) | iters 2 | budget left 1586.8
+2026-12-08 12:08:28,352 | INFO    | slot 5 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:08:29,527 | INFO    | slot 05 executed | load 10.1 MW | curtail 0.00 MWh | emis 197.0 t | AC before(maxL 1.001) after(maxL 0.651) | iters 2 | budget left 1389.7
+2026-12-08 12:08:31,535 | INFO    | slot 6 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=1 derated=3
+2026-12-08 12:08:32,199 | INFO    | slot 06 executed | load 8.9 MW | curtail 0.00 MWh | emis 113.2 t | AC before(maxL 0.985) after(maxL 0.985) | iters 2 | budget left 1276.5
+2026-12-08 12:08:33,876 | INFO    | slot 7 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=3 derated=3
+2026-12-08 12:08:34,495 | INFO    | slot 07 executed | load 5.9 MW | curtail 0.00 MWh | emis 78.8 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 1197.7
+2026-12-08 12:08:35,890 | INFO    | slot 8 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=5 derated=3
+2026-12-08 12:08:36,375 | INFO    | slot 08 executed | load 14.3 MW | curtail 0.22 MWh | emis 85.0 t | AC before(maxL 0.997) after(maxL 0.997) | iters 2 | budget left 1112.8
+2026-12-08 12:08:37,676 | INFO    | slot 9 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=6 derated=3
+2026-12-08 12:08:38,156 | INFO    | slot 09 executed | load 14.6 MW | curtail 18.48 MWh | emis 93.6 t | AC before(maxL 0.997) after(maxL 0.997) | iters 2 | budget left 1019.2
+2026-12-08 12:08:39,450 | INFO    | slot 10 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=6 derated=3
+2026-12-08 12:08:39,839 | INFO    | slot 10 executed | load 13.8 MW | curtail 30.33 MWh | emis 94.4 t | AC before(maxL 0.996) after(maxL 0.996) | iters 2 | budget left 924.8
+2026-12-08 12:08:41,300 | INFO    | slot 11 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=5 derated=3
+2026-12-08 12:08:41,712 | INFO    | slot 11 executed | load 17.8 MW | curtail 38.92 MWh | emis 93.7 t | AC before(maxL 0.996) after(maxL 0.996) | iters 2 | budget left 831.2
+2026-12-08 12:08:43,324 | INFO    | slot 12 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=5 derated=3
+2026-12-08 12:08:43,765 | INFO    | slot 12 executed | load 18.4 MW | curtail 42.06 MWh | emis 85.9 t | AC before(maxL 0.996) after(maxL 0.996) | iters 2 | budget left 745.3
+2026-12-08 12:08:45,447 | INFO    | slot 13 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=5 derated=3
+2026-12-08 12:08:46,230 | INFO    | slot 13: AC violations cleared by generator voltage set-point adjustment {15: 1.04} (no load/curtailment change)
+2026-12-08 12:08:46,296 | INFO    | slot 13 executed | load 21.1 MW | curtail 29.41 MWh | emis 77.8 t | AC before(maxL 0.996) after(maxL 0.996) | iters 2 | budget left 667.4
+2026-12-08 12:08:47,906 | INFO    | slot 14 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=4 derated=3
+2026-12-08 12:08:48,807 | INFO    | slot 14: AC violations cleared by generator voltage set-point adjustment {15: 1.04, 16: 1.04} (no load/curtailment change)
+2026-12-08 12:08:48,873 | INFO    | slot 14 executed | load 16.7 MW | curtail 12.41 MWh | emis 67.7 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left 599.7
+2026-12-08 12:08:50,296 | INFO    | slot 15 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:08:51,254 | INFO    | slot 15: AC violations cleared by generator voltage set-point adjustment {15: 1.04, 16: 1.04, 17: 1.04} (no load/curtailment change)
+2026-12-08 12:08:51,324 | INFO    | slot 15 executed | load 23.2 MW | curtail 0.47 MWh | emis 71.5 t | AC before(maxL 0.995) after(maxL 0.995) | iters 2 | budget left 528.3
+2026-12-08 12:08:52,827 | INFO    | slot 16 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:08:53,444 | INFO    | slot 16: AC violations cleared by generator voltage set-point adjustment {16: 1.04, 17: 1.04, 18: 1.04} (no load/curtailment change)
+2026-12-08 12:08:53,476 | INFO    | slot 16 executed | load 15.5 MW | curtail 0.55 MWh | emis 73.6 t | AC before(maxL 0.997) after(maxL 0.997) | iters 2 | budget left 454.6
+2026-12-08 12:08:54,511 | INFO    | slot 17 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:08:54,703 | INFO    | slot 17: AC violations cleared by generator voltage set-point adjustment {17: 1.04, 18: 1.04} (no load/curtailment change)
+2026-12-08 12:08:54,712 | INFO    | slot 17 executed | load 15.8 MW | curtail 0.59 MWh | emis 78.5 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left 376.1
+2026-12-08 12:08:55,102 | INFO    | slot 18 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:08:55,201 | INFO    | slot 18: AC violations cleared by generator voltage set-point adjustment {18: 1.04} (no load/curtailment change)
+2026-12-08 12:08:55,208 | INFO    | slot 18 executed | load 16.4 MW | curtail 0.47 MWh | emis 75.5 t | AC before(maxL 0.997) after(maxL 0.997) | iters 2 | budget left 300.6
+2026-12-08 12:08:55,632 | INFO    | slot 19 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=2 derated=3
+2026-12-08 12:08:55,724 | INFO    | slot 19 executed | load 14.6 MW | curtail 0.28 MWh | emis 77.2 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left 223.5
+2026-12-08 12:08:56,182 | INFO    | slot 20 iter 1: 3 violation slot(s); feedback bounds: load=1 ren=1 derated=3
+2026-12-08 12:08:56,253 | INFO    | slot 20 executed | load 13.7 MW | curtail 0.03 MWh | emis 73.0 t | AC before(maxL 0.993) after(maxL 0.993) | iters 2 | budget left 150.4
+2026-12-08 12:08:56,722 | INFO    | slot 21 iter 1: 3 violation slot(s); feedback bounds: load=0 ren=0 derated=3
+2026-12-08 12:08:56,796 | INFO    | slot 21 executed | load 19.9 MW | curtail 0.00 MWh | emis 68.3 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 82.2
+2026-12-08 12:08:57,153 | INFO    | slot 22 iter 1: 2 violation slot(s); feedback bounds: load=0 ren=0 derated=2
+2026-12-08 12:08:57,207 | INFO    | slot 22 executed | load 24.6 MW | curtail 0.00 MWh | emis 66.7 t | AC before(maxL 0.988) after(maxL 0.988) | iters 2 | budget left 15.5
+2026-12-08 12:08:57,438 | INFO    | slot 23 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:08:57,475 | INFO    | slot 23 executed | load 30.7 MW | curtail 0.00 MWh | emis 66.7 t | AC before(maxL 0.986) after(maxL 0.986) | iters 2 | budget left -51.3
+2026-12-08 12:08:57,487 | INFO    | E1_2023-03-27 finished in 193.3 s
+2026-12-08 12:08:57,487 | INFO    | ==============================================================================
+2026-12-08 12:08:57,487 | INFO    | E2 diagnostic day 2023-12-19
+2026-12-08 12:08:57,600 | INFO    | ==============================================================================
+2026-12-08 12:08:57,600 | INFO    | ARM reference_fixed_task_no_budget | carbon_budget=False cap=None | line_feedback=True
+2026-12-08 12:08:57,750 | INFO    | DA iteration 1: OPTIMAL obj=0.331 curtail=0.0 MWh emissions=1756.4 t signal_change=0.3678 tCO2/MWh
+2026-12-08 12:08:58,141 | INFO    | DA iteration 2: OPTIMAL obj=0.336 curtail=0.0 MWh emissions=1753.5 t signal_change=0.1498 tCO2/MWh
+2026-12-08 12:08:58,700 | INFO    | DA iteration 3: OPTIMAL obj=0.339 curtail=0.0 MWh emissions=1753.4 t signal_change=0.0751 tCO2/MWh
+2026-12-08 12:08:59,321 | INFO    | slot 00 executed | load 10.7 MW | curtail 0.00 MWh | emis 115.8 t | AC before(maxL 1.002) after(maxL 0.964) | iters 1 | budget left None
+2026-12-08 12:08:59,602 | INFO    | slot 01 executed | load 16.6 MW | curtail 0.00 MWh | emis 115.9 t | AC before(maxL 1.001) after(maxL 0.871) | iters 1 | budget left None
+2026-12-08 12:08:59,867 | INFO    | slot 02 executed | load 23.8 MW | curtail 0.00 MWh | emis 122.3 t | AC before(maxL 1.001) after(maxL 0.813) | iters 1 | budget left None
+2026-12-08 12:09:00,114 | INFO    | slot 03 executed | load 19.4 MW | curtail 0.00 MWh | emis 143.6 t | AC before(maxL 1.001) after(maxL 0.699) | iters 1 | budget left None
+2026-12-08 12:09:00,418 | INFO    | slot 4 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:09:00,646 | INFO    | slot 04 executed | load 11.4 MW | curtail 0.00 MWh | emis 186.5 t | AC before(maxL 1.001) after(maxL 0.599) | iters 2 | budget left None
+2026-12-08 12:09:01,039 | INFO    | slot 5 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:09:01,657 | INFO    | slot 05 executed | load 10.0 MW | curtail 0.00 MWh | emis 201.1 t | AC before(maxL 1.001) after(maxL 0.636) | iters 2 | budget left None
+2026-12-08 12:09:03,109 | INFO    | slot 6 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=0 derated=3
+2026-12-08 12:09:03,504 | INFO    | slot 06 executed | load 12.0 MW | curtail 0.00 MWh | emis 117.6 t | AC before(maxL 0.986) after(maxL 0.986) | iters 2 | budget left None
+2026-12-08 12:09:04,976 | INFO    | slot 7 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=2 derated=3
+2026-12-08 12:09:05,318 | INFO    | slot 07 executed | load 8.8 MW | curtail 0.00 MWh | emis 81.4 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left None
+2026-12-08 12:09:06,652 | INFO    | slot 8 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=4 derated=3
+2026-12-08 12:09:06,960 | INFO    | slot 08 executed | load 8.4 MW | curtail 0.00 MWh | emis 86.9 t | AC before(maxL 0.996) after(maxL 0.996) | iters 2 | budget left None
+2026-12-08 12:09:08,248 | INFO    | slot 9 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=7 derated=3
+2026-12-08 12:09:08,620 | INFO    | slot 09 executed | load 12.7 MW | curtail 3.29 MWh | emis 92.6 t | AC before(maxL 1.000) after(maxL 0.998) | iters 2 | budget left None
+2026-12-08 12:09:10,122 | INFO    | slot 10 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=6 derated=3
+2026-12-08 12:09:10,419 | INFO    | slot 10 executed | load 10.0 MW | curtail 11.43 MWh | emis 92.4 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left None
+2026-12-08 12:09:12,115 | INFO    | slot 11 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=5 derated=3
+2026-12-08 12:09:12,385 | INFO    | slot 11 executed | load 8.6 MW | curtail 17.58 MWh | emis 87.8 t | AC before(maxL 0.997) after(maxL 0.997) | iters 2 | budget left None
+2026-12-08 12:09:14,255 | INFO    | slot 12 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:14,647 | INFO    | slot 12 executed | load 21.6 MW | curtail 0.17 MWh | emis 74.1 t | AC before(maxL 1.002) after(maxL 1.000) | iters 2 | budget left None
+2026-12-08 12:09:16,550 | INFO    | slot 13 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:17,002 | INFO    | slot 13 executed | load 34.1 MW | curtail 0.21 MWh | emis 74.5 t | AC before(maxL 1.004) after(maxL 1.000) | iters 2 | budget left None
+2026-12-08 12:09:18,725 | INFO    | slot 14 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:19,249 | INFO    | slot 14: AC violations cleared by generator voltage set-point adjustment {16: 1.04} (no load/curtailment change)
+2026-12-08 12:09:19,355 | INFO    | slot 14 executed | load 25.3 MW | curtail 0.26 MWh | emis 70.4 t | AC before(maxL 1.001) after(maxL 0.999) | iters 2 | budget left None
+2026-12-08 12:09:20,891 | INFO    | slot 15 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:21,507 | INFO    | slot 15: AC violations cleared by generator voltage set-point adjustment {16: 1.04, 17: 1.04} (no load/curtailment change)
+2026-12-08 12:09:21,589 | INFO    | slot 15 executed | load 16.7 MW | curtail 0.29 MWh | emis 74.5 t | AC before(maxL 1.002) after(maxL 0.998) | iters 2 | budget left None
+2026-12-08 12:09:21,968 | INFO    | slot 16 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:22,105 | INFO    | slot 16: AC violations cleared by generator voltage set-point adjustment {16: 1.04, 17: 1.04} (no load/curtailment change)
+2026-12-08 12:09:22,116 | INFO    | slot 16 executed | load 17.1 MW | curtail 0.38 MWh | emis 85.5 t | AC before(maxL 0.996) after(maxL 0.996) | iters 2 | budget left None
+2026-12-08 12:09:22,384 | INFO    | slot 17 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:22,460 | INFO    | slot 17: AC violations cleared by generator voltage set-point adjustment {17: 1.04} (no load/curtailment change)
+2026-12-08 12:09:22,470 | INFO    | slot 17 executed | load 11.7 MW | curtail 0.42 MWh | emis 93.2 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left None
+2026-12-08 12:09:22,902 | INFO    | slot 18 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=2 derated=3
+2026-12-08 12:09:22,983 | INFO    | slot 18 executed | load 7.1 MW | curtail 0.34 MWh | emis 93.2 t | AC before(maxL 1.003) after(maxL 0.999) | iters 2 | budget left None
+2026-12-08 12:09:23,347 | INFO    | slot 19 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=1 derated=3
+2026-12-08 12:09:23,405 | INFO    | slot 19 executed | load 15.3 MW | curtail 0.26 MWh | emis 92.2 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left None
+2026-12-08 12:09:23,832 | INFO    | slot 20 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=0 derated=3
+2026-12-08 12:09:23,895 | INFO    | slot 20 executed | load 14.4 MW | curtail 0.00 MWh | emis 84.1 t | AC before(maxL 0.994) after(maxL 0.994) | iters 2 | budget left None
+2026-12-08 12:09:24,341 | INFO    | slot 21 iter 1: 3 violation slot(s); feedback bounds: load=1 ren=0 derated=3
+2026-12-08 12:09:24,408 | INFO    | slot 21 executed | load 18.5 MW | curtail 0.00 MWh | emis 80.0 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left None
+2026-12-08 12:09:24,743 | INFO    | slot 22 iter 1: 2 violation slot(s); feedback bounds: load=0 ren=0 derated=2
+2026-12-08 12:09:24,785 | INFO    | slot 22 executed | load 21.6 MW | curtail 0.00 MWh | emis 76.8 t | AC before(maxL 0.988) after(maxL 0.988) | iters 2 | budget left None
+2026-12-08 12:09:25,015 | INFO    | slot 23 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:09:25,050 | INFO    | slot 23 executed | load 22.6 MW | curtail 0.00 MWh | emis 73.8 t | AC before(maxL 0.986) after(maxL 0.986) | iters 2 | budget left None
+2026-12-08 12:09:25,056 | INFO    | ==============================================================================
+2026-12-08 12:09:25,057 | INFO    | ARM A_fixed_task | carbon_budget=True cap=2343.7 | line_feedback=True
+2026-12-08 12:09:25,170 | INFO    | DA iteration 1: OPTIMAL obj=0.331 curtail=0.0 MWh emissions=1756.4 t signal_change=0.3678 tCO2/MWh
+2026-12-08 12:09:25,296 | INFO    | DA iteration 2: OPTIMAL obj=0.336 curtail=0.0 MWh emissions=1753.5 t signal_change=0.1498 tCO2/MWh
+2026-12-08 12:09:25,418 | INFO    | DA iteration 3: OPTIMAL obj=0.339 curtail=0.0 MWh emissions=1753.4 t signal_change=0.0751 tCO2/MWh
+2026-12-08 12:09:25,890 | INFO    | slot 00 executed | load 10.7 MW | curtail 0.00 MWh | emis 115.8 t | AC before(maxL 1.002) after(maxL 0.964) | iters 1 | budget left 2227.8
+2026-12-08 12:09:26,141 | INFO    | slot 01 executed | load 16.6 MW | curtail 0.00 MWh | emis 115.9 t | AC before(maxL 1.001) after(maxL 0.871) | iters 1 | budget left 2112.0
+2026-12-08 12:09:26,393 | INFO    | slot 02 executed | load 23.8 MW | curtail 0.00 MWh | emis 122.3 t | AC before(maxL 1.001) after(maxL 0.813) | iters 1 | budget left 1989.7
+2026-12-08 12:09:26,622 | INFO    | slot 03 executed | load 19.4 MW | curtail 0.00 MWh | emis 143.6 t | AC before(maxL 1.001) after(maxL 0.699) | iters 1 | budget left 1846.1
+2026-12-08 12:09:26,929 | INFO    | slot 4 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:09:27,149 | INFO    | slot 04 executed | load 11.4 MW | curtail 0.00 MWh | emis 186.5 t | AC before(maxL 1.001) after(maxL 0.599) | iters 2 | budget left 1659.6
+2026-12-08 12:09:27,540 | INFO    | slot 5 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:09:27,788 | INFO    | slot 05 executed | load 10.0 MW | curtail 0.00 MWh | emis 201.1 t | AC before(maxL 1.001) after(maxL 0.636) | iters 2 | budget left 1458.5
+2026-12-08 12:09:28,238 | INFO    | slot 6 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=0 derated=3
+2026-12-08 12:09:28,341 | INFO    | slot 06 executed | load 12.0 MW | curtail 0.00 MWh | emis 114.8 t | AC before(maxL 0.986) after(maxL 0.986) | iters 2 | budget left 1343.7
+2026-12-08 12:09:28,835 | INFO    | slot 7 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=2 derated=3
+2026-12-08 12:09:28,963 | INFO    | slot 07 executed | load 8.2 MW | curtail 0.00 MWh | emis 78.6 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 1265.2
+2026-12-08 12:09:29,391 | INFO    | slot 8 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=4 derated=3
+2026-12-08 12:09:29,501 | INFO    | slot 08 executed | load 8.4 MW | curtail 0.00 MWh | emis 85.6 t | AC before(maxL 0.996) after(maxL 0.996) | iters 2 | budget left 1179.5
+2026-12-08 12:09:29,879 | INFO    | slot 9 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=7 derated=3
+2026-12-08 12:09:29,979 | INFO    | slot 09 executed | load 12.7 MW | curtail 3.29 MWh | emis 92.5 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left 1087.0
+2026-12-08 12:09:30,398 | INFO    | slot 10 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=6 derated=3
+2026-12-08 12:09:30,502 | INFO    | slot 10 executed | load 9.9 MW | curtail 11.43 MWh | emis 92.4 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left 994.6
+2026-12-08 12:09:30,996 | INFO    | slot 11 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=5 derated=3
+2026-12-08 12:09:31,104 | INFO    | slot 11 executed | load 15.3 MW | curtail 18.01 MWh | emis 90.8 t | AC before(maxL 1.001) after(maxL 0.999) | iters 2 | budget left 903.8
+2026-12-08 12:09:31,645 | INFO    | slot 12 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:31,795 | INFO    | slot 12 executed | load 21.2 MW | curtail 0.20 MWh | emis 69.7 t | AC before(maxL 1.002) after(maxL 0.998) | iters 2 | budget left 834.1
+2026-12-08 12:09:32,384 | INFO    | slot 13 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:32,544 | INFO    | slot 13 executed | load 27.2 MW | curtail 0.03 MWh | emis 66.5 t | AC before(maxL 1.003) after(maxL 0.999) | iters 2 | budget left 767.5
+2026-12-08 12:09:33,063 | INFO    | slot 14 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:33,228 | INFO    | slot 14: AC violations cleared by generator voltage set-point adjustment {16: 1.04} (no load/curtailment change)
+2026-12-08 12:09:33,282 | INFO    | slot 14 executed | load 27.1 MW | curtail 0.09 MWh | emis 66.4 t | AC before(maxL 1.002) after(maxL 0.998) | iters 2 | budget left 701.1
+2026-12-08 12:09:33,698 | INFO    | slot 15 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:33,905 | INFO    | slot 15: AC violations cleared by generator voltage set-point adjustment {16: 1.04, 17: 1.04} (no load/curtailment change)
+2026-12-08 12:09:33,951 | INFO    | slot 15 executed | load 16.7 MW | curtail 0.34 MWh | emis 70.4 t | AC before(maxL 1.003) after(maxL 0.999) | iters 2 | budget left 630.7
+2026-12-08 12:09:34,364 | INFO    | slot 16 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:34,563 | INFO    | slot 16: AC violations cleared by generator voltage set-point adjustment {16: 1.04, 17: 1.04} (no load/curtailment change)
+2026-12-08 12:09:34,581 | INFO    | slot 16 executed | load 17.1 MW | curtail 0.42 MWh | emis 84.0 t | AC before(maxL 0.996) after(maxL 0.996) | iters 2 | budget left 546.8
+2026-12-08 12:09:34,953 | INFO    | slot 17 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:09:35,083 | INFO    | slot 17: AC violations cleared by generator voltage set-point adjustment {17: 1.04} (no load/curtailment change)
+2026-12-08 12:09:35,096 | INFO    | slot 17 executed | load 11.7 MW | curtail 0.42 MWh | emis 92.8 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left 453.9
+2026-12-08 12:09:35,522 | INFO    | slot 18 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=2 derated=3
+2026-12-08 12:09:35,617 | INFO    | slot 18 executed | load 10.8 MW | curtail 0.36 MWh | emis 95.0 t | AC before(maxL 1.003) after(maxL 0.999) | iters 2 | budget left 358.9
+2026-12-08 12:09:36,168 | INFO    | slot 19 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=1 derated=3
+2026-12-08 12:09:36,256 | INFO    | slot 19 executed | load 15.3 MW | curtail 0.26 MWh | emis 92.1 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left 266.8
+2026-12-08 12:09:36,829 | INFO    | slot 20 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:09:37,177 | INFO    | slot 20 iter 2: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:09:37,260 | INFO    | slot 20 executed | load 14.4 MW | curtail 0.00 MWh | emis 82.3 t | AC before(maxL 0.994) after(maxL 0.994) | iters 3 | budget left 184.5
+2026-12-08 12:09:37,699 | INFO    | slot 21 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:09:37,779 | INFO    | slot 21 executed | load 18.0 MW | curtail 0.00 MWh | emis 76.9 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 107.6
+2026-12-08 12:09:38,057 | INFO    | slot 22 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:09:38,118 | INFO    | slot 22 executed | load 20.6 MW | curtail 0.00 MWh | emis 72.7 t | AC before(maxL 0.988) after(maxL 0.988) | iters 2 | budget left 34.9
+2026-12-08 12:09:38,302 | INFO    | slot 23 executed | load 18.8 MW | curtail 0.00 MWh | emis 218.5 t | AC before(maxL 1.005) after(maxL 0.737) | iters 1 | budget left -183.6
+2026-12-08 12:09:38,310 | INFO    | ==============================================================================
+2026-12-08 12:09:38,310 | INFO    | ARM B_flexible_locked_schedule | carbon_budget=True cap=2343.7 | line_feedback=True
+2026-12-08 12:09:38,495 | INFO    | DA iteration 1: OPTIMAL obj=0.330 curtail=0.0 MWh emissions=1753.3 t signal_change=0.3068 tCO2/MWh
+2026-12-08 12:09:38,664 | INFO    | DA iteration 2: OPTIMAL obj=0.336 curtail=0.0 MWh emissions=1750.6 t signal_change=0.1644 tCO2/MWh
+2026-12-08 12:09:38,835 | INFO    | DA iteration 3: OPTIMAL obj=0.339 curtail=0.0 MWh emissions=1751.8 t signal_change=0.0899 tCO2/MWh
+2026-12-08 12:09:38,835 | INFO    | server-count plan pinned to an external (group-A) schedule
+2026-12-08 12:09:40,138 | INFO    | slot 00 executed | load 11.1 MW | curtail 0.00 MWh | emis 116.1 t | AC before(maxL 1.002) after(maxL 0.969) | iters 1 | budget left 2227.6
+2026-12-08 12:09:41,257 | INFO    | slot 01 executed | load 14.5 MW | curtail 0.00 MWh | emis 114.7 t | AC before(maxL 1.001) after(maxL 0.895) | iters 1 | budget left 2112.9
+2026-12-08 12:09:41,822 | INFO    | slot 02 executed | load 23.2 MW | curtail 0.00 MWh | emis 122.0 t | AC before(maxL 1.001) after(maxL 0.836) | iters 1 | budget left 1990.9
+2026-12-08 12:09:42,162 | INFO    | slot 03 executed | load 19.5 MW | curtail 0.00 MWh | emis 143.8 t | AC before(maxL 1.001) after(maxL 0.722) | iters 1 | budget left 1847.2
+2026-12-08 12:09:42,591 | INFO    | slot 4 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:09:42,895 | INFO    | slot 04 executed | load 10.1 MW | curtail 0.00 MWh | emis 185.1 t | AC before(maxL 1.001) after(maxL 0.596) | iters 2 | budget left 1662.0
+2026-12-08 12:09:43,392 | INFO    | slot 5 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:09:44,009 | INFO    | slot 05 executed | load 10.7 MW | curtail 0.00 MWh | emis 201.8 t | AC before(maxL 1.002) after(maxL 0.641) | iters 2 | budget left 1460.2
+2026-12-08 12:09:46,112 | INFO    | slot 6 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=0 derated=3
+2026-12-08 12:09:46,773 | INFO    | slot 06 executed | load 13.0 MW | curtail 0.00 MWh | emis 115.6 t | AC before(maxL 0.986) after(maxL 0.986) | iters 2 | budget left 1344.6
+2026-12-08 12:09:48,763 | INFO    | slot 7 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=2 derated=3
+2026-12-08 12:09:49,439 | INFO    | slot 07 executed | load 8.5 MW | curtail 0.00 MWh | emis 78.7 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 1265.8
+2026-12-08 12:09:51,122 | INFO    | slot 8 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=4 derated=3
+2026-12-08 12:09:51,618 | INFO    | slot 08 executed | load 8.0 MW | curtail 0.00 MWh | emis 85.4 t | AC before(maxL 0.996) after(maxL 0.996) | iters 2 | budget left 1180.4
+2026-12-08 12:09:53,242 | INFO    | slot 9 iter 1: 3 violation slot(s); feedback bounds: load=6 ren=7 derated=3
+2026-12-08 12:09:53,718 | INFO    | slot 09 executed | load 12.7 MW | curtail 3.29 MWh | emis 92.6 t | AC before(maxL 1.000) after(maxL 0.999) | iters 2 | budget left 1087.8
+2026-12-08 12:09:55,435 | INFO    | slot 10 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=6 derated=3
+2026-12-08 12:09:55,891 | INFO    | slot 10 executed | load 10.0 MW | curtail 11.43 MWh | emis 92.4 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left 995.4
+2026-12-08 12:09:57,968 | INFO    | slot 11 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=5 derated=3
+2026-12-08 12:09:58,460 | INFO    | slot 11 executed | load 12.6 MW | curtail 18.12 MWh | emis 89.4 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left 906.1
+2026-12-08 12:10:00,783 | INFO    | slot 12 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:10:01,388 | INFO    | slot 12 executed | load 17.9 MW | curtail 0.19 MWh | emis 67.8 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left 838.3
+2026-12-08 12:10:03,705 | INFO    | slot 13 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:10:04,388 | INFO    | slot 13 executed | load 27.2 MW | curtail 0.05 MWh | emis 66.5 t | AC before(maxL 1.002) after(maxL 0.999) | iters 2 | budget left 771.7
+2026-12-08 12:10:06,070 | INFO    | slot 14 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:10:06,548 | INFO    | slot 14 executed | load 27.1 MW | curtail 0.13 MWh | emis 66.4 t | AC before(maxL 1.001) after(maxL 1.000) | iters 2 | budget left 705.3
+2026-12-08 12:10:08,070 | INFO    | slot 15 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:10:08,665 | INFO    | slot 15: AC violations cleared by generator voltage set-point adjustment {16: 1.04, 17: 1.04} (no load/curtailment change)
+2026-12-08 12:10:08,750 | INFO    | slot 15 executed | load 15.4 MW | curtail 0.32 MWh | emis 69.7 t | AC before(maxL 1.002) after(maxL 1.000) | iters 2 | budget left 635.6
+2026-12-08 12:10:09,819 | INFO    | slot 16 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:10:10,394 | INFO    | slot 16: AC violations cleared by generator voltage set-point adjustment {16: 1.04, 17: 1.04} (no load/curtailment change)
+2026-12-08 12:10:10,455 | INFO    | slot 16 executed | load 21.7 MW | curtail 0.40 MWh | emis 86.6 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left 549.1
+2026-12-08 12:10:11,621 | INFO    | slot 17 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:10:12,135 | INFO    | slot 17: AC violations cleared by generator voltage set-point adjustment {17: 1.04} (no load/curtailment change)
+2026-12-08 12:10:12,178 | INFO    | slot 17 executed | load 12.4 MW | curtail 0.45 MWh | emis 93.2 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left 455.9
+2026-12-08 12:10:13,668 | INFO    | slot 18 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=2 derated=3
+2026-12-08 12:10:13,923 | INFO    | slot 18 executed | load 14.7 MW | curtail 0.41 MWh | emis 97.2 t | AC before(maxL 1.004) after(maxL 1.000) | iters 2 | budget left 358.7
+2026-12-08 12:10:15,651 | INFO    | slot 19 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=1 derated=3
+2026-12-08 12:10:15,994 | INFO    | slot 19 executed | load 15.0 MW | curtail 0.26 MWh | emis 91.9 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left 266.8
+2026-12-08 12:10:17,585 | INFO    | slot 20 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:10:18,612 | INFO    | slot 20 iter 2: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:10:18,915 | INFO    | slot 20 executed | load 14.0 MW | curtail 0.00 MWh | emis 82.1 t | AC before(maxL 0.994) after(maxL 0.994) | iters 3 | budget left 184.7
+2026-12-08 12:10:20,559 | INFO    | slot 21 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:10:20,818 | INFO    | slot 21 executed | load 17.8 MW | curtail 0.00 MWh | emis 76.8 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 107.8
+2026-12-08 12:10:21,981 | INFO    | slot 22 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:10:22,258 | INFO    | slot 22 executed | load 20.4 MW | curtail 0.00 MWh | emis 72.6 t | AC before(maxL 0.988) after(maxL 0.988) | iters 2 | budget left 35.2
+2026-12-08 12:10:22,823 | INFO    | slot 23 executed | load 18.8 MW | curtail 0.00 MWh | emis 218.5 t | AC before(maxL 1.005) after(maxL 0.741) | iters 1 | budget left -183.2
+2026-12-08 12:10:22,839 | INFO    | ==============================================================================
+2026-12-08 12:10:22,839 | INFO    | ARM C_full_linkage | carbon_budget=True cap=2343.7 | line_feedback=True
+2026-12-08 12:10:23,588 | INFO    | DA iteration 1: OPTIMAL obj=0.328 curtail=0.0 MWh emissions=1754.6 t signal_change=0.3621 tCO2/MWh
+2026-12-08 12:10:24,253 | INFO    | DA iteration 2: OPTIMAL obj=0.334 curtail=0.0 MWh emissions=1751.9 t signal_change=0.1545 tCO2/MWh
+2026-12-08 12:10:25,251 | INFO    | DA iteration 3: OPTIMAL obj=0.337 curtail=0.0 MWh emissions=1752.0 t signal_change=0.0753 tCO2/MWh
+2026-12-08 12:10:27,287 | INFO    | slot 00 executed | load 12.6 MW | curtail 0.00 MWh | emis 116.9 t | AC before(maxL 1.003) after(maxL 0.985) | iters 1 | budget left 2226.7
+2026-12-08 12:10:28,327 | INFO    | slot 01 executed | load 14.1 MW | curtail 0.00 MWh | emis 114.4 t | AC before(maxL 1.001) after(maxL 0.895) | iters 1 | budget left 2112.3
+2026-12-08 12:10:29,486 | INFO    | slot 02 executed | load 22.9 MW | curtail 0.00 MWh | emis 121.8 t | AC before(maxL 1.001) after(maxL 0.836) | iters 1 | budget left 1990.5
+2026-12-08 12:10:30,741 | INFO    | slot 03 executed | load 19.4 MW | curtail 0.00 MWh | emis 143.6 t | AC before(maxL 1.001) after(maxL 0.722) | iters 1 | budget left 1847.0
+2026-12-08 12:10:32,170 | INFO    | slot 4 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:10:33,430 | INFO    | slot 04 executed | load 9.9 MW | curtail 0.00 MWh | emis 184.9 t | AC before(maxL 1.001) after(maxL 0.596) | iters 2 | budget left 1662.0
+2026-12-08 12:10:35,291 | INFO    | slot 5 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:10:36,343 | INFO    | slot 05 executed | load 10.5 MW | curtail 0.00 MWh | emis 201.6 t | AC before(maxL 1.001) after(maxL 0.641) | iters 2 | budget left 1460.4
+2026-12-08 12:10:38,469 | INFO    | slot 6 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=0 derated=3
+2026-12-08 12:10:39,315 | INFO    | slot 06 executed | load 13.8 MW | curtail 0.00 MWh | emis 116.0 t | AC before(maxL 0.987) after(maxL 0.987) | iters 2 | budget left 1344.4
+2026-12-08 12:10:41,189 | INFO    | slot 7 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=2 derated=3
+2026-12-08 12:10:41,901 | INFO    | slot 07 executed | load 8.4 MW | curtail 0.00 MWh | emis 78.7 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 1265.7
+2026-12-08 12:10:43,961 | INFO    | slot 8 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=4 derated=3
+2026-12-08 12:10:44,698 | INFO    | slot 08 executed | load 10.1 MW | curtail 0.00 MWh | emis 86.7 t | AC before(maxL 0.997) after(maxL 0.997) | iters 2 | budget left 1179.0
+2026-12-08 12:10:46,402 | INFO    | slot 9 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=7 derated=3
+2026-12-08 12:10:47,127 | INFO    | slot 09 executed | load 12.6 MW | curtail 3.29 MWh | emis 92.5 t | AC before(maxL 1.000) after(maxL 0.998) | iters 2 | budget left 1086.5
+2026-12-08 12:10:49,325 | INFO    | slot 10 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=6 derated=3
+2026-12-08 12:10:49,872 | INFO    | slot 10 executed | load 9.9 MW | curtail 11.43 MWh | emis 92.3 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left 994.2
+2026-12-08 12:10:52,068 | INFO    | slot 11 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=5 derated=3
+2026-12-08 12:10:53,016 | INFO    | slot 11 executed | load 18.3 MW | curtail 13.65 MWh | emis 90.1 t | AC before(maxL 1.004) after(maxL 0.994) | iters 2 | budget left 904.1
+2026-12-08 12:10:55,024 | INFO    | slot 12 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:10:55,530 | INFO    | slot 12 executed | load 15.9 MW | curtail 0.22 MWh | emis 66.7 t | AC before(maxL 0.998) after(maxL 0.998) | iters 2 | budget left 837.4
+2026-12-08 12:10:57,059 | INFO    | slot 13 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:10:57,319 | INFO    | slot 13 executed | load 27.4 MW | curtail 0.20 MWh | emis 66.5 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left 770.9
+2026-12-08 12:10:58,656 | INFO    | slot 14 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:10:59,062 | INFO    | slot 14 executed | load 27.1 MW | curtail 0.13 MWh | emis 66.4 t | AC before(maxL 1.000) after(maxL 0.999) | iters 2 | budget left 704.5
+2026-12-08 12:11:00,325 | INFO    | slot 15 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:11:00,587 | INFO    | slot 15 executed | load 15.3 MW | curtail 0.34 MWh | emis 69.6 t | AC before(maxL 1.001) after(maxL 0.999) | iters 2 | budget left 634.9
+2026-12-08 12:11:01,614 | INFO    | slot 16 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:11:01,875 | INFO    | slot 16 executed | load 15.5 MW | curtail 0.42 MWh | emis 83.1 t | AC before(maxL 1.004) after(maxL 1.000) | iters 2 | budget left 551.8
+2026-12-08 12:11:02,807 | INFO    | slot 17 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=3 derated=3
+2026-12-08 12:11:03,145 | INFO    | slot 17 executed | load 11.0 MW | curtail 0.44 MWh | emis 92.4 t | AC before(maxL 1.005) after(maxL 0.997) | iters 2 | budget left 459.4
+2026-12-08 12:11:04,397 | INFO    | slot 18 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=2 derated=3
+2026-12-08 12:11:04,669 | INFO    | slot 18 executed | load 6.5 MW | curtail 0.37 MWh | emis 92.6 t | AC before(maxL 1.002) after(maxL 0.999) | iters 2 | budget left 366.8
+2026-12-08 12:11:06,418 | INFO    | slot 19 iter 1: 3 violation slot(s); feedback bounds: load=2 ren=1 derated=3
+2026-12-08 12:11:06,638 | INFO    | slot 19 executed | load 14.6 MW | curtail 0.26 MWh | emis 91.7 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left 275.1
+2026-12-08 12:11:08,165 | INFO    | slot 20 iter 1: 2 violation slot(s); feedback bounds: load=2 ren=0 derated=2
+2026-12-08 12:11:09,331 | INFO    | slot 20 iter 2: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:11:09,611 | INFO    | slot 20 executed | load 13.7 MW | curtail 0.00 MWh | emis 81.9 t | AC before(maxL 0.994) after(maxL 0.994) | iters 3 | budget left 193.2
+2026-12-08 12:11:11,105 | INFO    | slot 21 iter 1: 2 violation slot(s); feedback bounds: load=1 ren=0 derated=2
+2026-12-08 12:11:11,378 | INFO    | slot 21 executed | load 17.9 MW | curtail 0.00 MWh | emis 76.9 t | AC before(maxL 0.990) after(maxL 0.990) | iters 2 | budget left 116.3
+2026-12-08 12:11:12,266 | INFO    | slot 22 iter 1: 1 violation slot(s); feedback bounds: load=0 ren=0 derated=1
+2026-12-08 12:11:12,432 | INFO    | slot 22 executed | load 22.1 MW | curtail 0.00 MWh | emis 73.6 t | AC before(maxL 0.988) after(maxL 0.988) | iters 2 | budget left 42.7
+2026-12-08 12:11:12,992 | INFO    | slot 23 executed | load 19.2 MW | curtail 0.00 MWh | emis 218.9 t | AC before(maxL 1.005) after(maxL 0.746) | iters 1 | budget left -176.2
+2026-12-08 12:11:13,022 | INFO    | E2_2023-12-19 finished in 135.5 s

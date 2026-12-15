@@ -1,0 +1,9 @@
+﻿day,pair,left,right,w2_increment_mwh,w2_inc_hours,task_change_hours,same_hours,same_ratio_of_inc
+2023-03-27,B40-A40 task flexibility at 40,A40_fixed,B40_flexible,-0.0013809906258579474,2,24,2,1.0
+2023-03-27,B48-A48 task flexibility at 48,A48_fixed,B48_flexible,0.183663893844544,2,24,2,1.0
+2023-03-27,A48-A40 rating 40->48,A40_fixed,A48_fixed,0.7178886958722006,7,0,0,0.0
+2023-03-27,B48-B40 rating 40->48,B40_flexible,B48_flexible,0.9029335803426026,8,13,5,0.625
+2023-12-19,B40-A40 task flexibility at 40,A40_fixed,B40_flexible,-0.0869003212915338,2,23,2,1.0
+2023-12-19,B48-A48 task flexibility at 48,A48_fixed,B48_flexible,0.025245415487933354,0,24,0,0.0
+2023-12-19,A48-A40 rating 40->48,A40_fixed,A48_fixed,0.5769821275101823,6,0,0,0.0
+2023-12-19,B48-B40 rating 40->48,B40_flexible,B48_flexible,0.6891278642896494,6,14,5,0.8333

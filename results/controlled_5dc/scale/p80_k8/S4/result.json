@@ -1,0 +1,11 @@
+{
+  "group": "scale",
+  "case": "p80_k8",
+  "treatment": "S4",
+  "protocol": "ea78676173bd3373ae2aae38f542045e8ee22ad828ffd08850b321af7a78e847",
+  "input_hash": "f644b544d2c2f437286db468ff4453cec739b85ea17821f96741ef200975b862",
+  "non_grid_hash": "10e179920a1614539d11b95f9d67c258b42605c2ff76e6bd8bfb4d931d0f16ad",
+  "requested_mwh": 283.1993371111112,
+  "gurobi": "10.0.1",
+  "status": "no_fixed_reference"
+}

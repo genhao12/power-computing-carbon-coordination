@@ -69,27 +69,40 @@ def build_a2_scenario(cfg, name="a2_interface", seed=None, a2_csv="data_processe
         ren.available_mw = actual
         # zero-error interface test: forecast = realised
         ren.forecast_mw = actual.copy()
-    tasks = _load_tasks(tasks_csv, energy_scale=energy_scale, slots=T,
-                        site_buses=[int(s["bus"]) for s in sc.sites])
+    tasks = _load_tasks(tasks_csv, energy_scale=energy_scale, slots=T, sites=sc.sites)
     sc.tasks = tasks
     sc.metadata.update({
         "data_source": "Liu Appendix A Fig. A2 (digitized) + Alibaba cluster-trace-gpu-v2020",
         "renewable_source": "Liu A2 digitized; five IDC irradiance curves approximated as shared PV shape",
         "task_source": "Alibaba cluster-trace-gpu-v2020 pai_task_table/job/sensor; 30-job stratified sample",
         "task_energy_scale": float(energy_scale),
+        "total_renewable_available_mwh": float(sum(r.available_mw.sum() for r in sc.renewables) * sc.dt),
         "total_batch_mwh": float(sum(t.energy_mwh for t in tasks)),
         "n_tasks": len(tasks),
     })
     return sc
 
 
-def _load_tasks(path, energy_scale=1.0, slots=24, site_buses=None):
-    df = pd.read_csv(path)
-    site_index = {"DC-N": 0, "DC-C": 1, "DC-S": 2}
+def _load_tasks(path, *, sites, energy_scale=1.0, slots=24):
+    # The archived unmarked CSV is still used to reproduce legacy runs.
+    checked = Path(path).name == "alibaba_v2020_24h_mwh.csv"
+    df = pd.read_csv(path, float_precision="round_trip" if checked else None)
+    if checked or "energy_unit" in df:
+        from .data_io.alibaba_v2020 import validate_gpu_energy
+        validate_gpu_energy(df)
+        if not np.isfinite(energy_scale) or energy_scale <= 0:
+            raise ValueError("A positive finite energy scale is required")
+    site_index = {site["name"]: i for i, site in enumerate(sites)}
+    if len(site_index) != len(sites):
+        raise ValueError("duplicate site name in scenario")
+    if "origin_site" not in df or df["task_id"].duplicated().any():
+        raise ValueError("task catalogue requires origin_site and unique task_id")
     tasks = []
     for i, row in df.iterrows():
-        site = str(row.get("origin_site", "DC-N"))
-        s = site_index.get(site, 0)
+        site = str(row["origin_site"]).strip()
+        if site not in site_index:
+            raise ValueError("unknown origin_site %r for %s" % (site, row["task_id"]))
+        s = site_index[site]
         arrival = int(np.clip(int(row["arrival_slot"]), 0, slots - 1))
         deadline = int(np.clip(int(row["deadline_slot"]), arrival + 1, slots - 1))
         tasks.append(BatchTask(
@@ -100,7 +113,7 @@ def _load_tasks(path, energy_scale=1.0, slots=24, site_buses=None):
             energy_mwh=float(row["energy_mwh"]) * float(energy_scale),
             data_gb=float(row["data_gb"]),
             migratable=bool(row.get("migratable", True)),
-            origin_bus=(site_buses[s] if site_buses else 0),
+            origin_bus=int(sites[s]["bus"]),
         ))
     tasks.sort(key=lambda t: (t.arrival, t.task_id))
     return tasks

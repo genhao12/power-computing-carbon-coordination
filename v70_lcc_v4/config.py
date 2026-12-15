@@ -458,6 +458,152 @@ def load_config(path=None, stress: bool = False) -> dict:
     return cfg
 
 
+# --------------------------------------------------------------------------- #
+# IEEE 14-bus FIVE data-centre split of the exp1_main 3-DC case
+# --------------------------------------------------------------------------- #
+# ``configs/base_5dc.json`` and ``configs/stress_5dc.json`` are the frozen
+# artifacts; the helpers below are the code-side access points used by the
+# runner, the tests and the comparison export.  The split is a strict
+# *total-conservation* re-partition of the 3-DC system:
+#
+#   interactive energy  150 MWh/day = 60 + 50 + 40            (3-DC)
+#                                    = 25 + 35 + 30 + 30 + 30  (5-DC)
+#   batch tasks          30         = 3 x 10                  (3-DC)
+#                                    = 5 x 6                   (5-DC)
+#   server ceiling     6400         = 2400 + 2200 + 1800       (3-DC)
+#                                    = 1200 + 1400 + 1400 + 1200 + 1200 (5-DC)
+#   EES capacity        19 MW / 76 MWh   (battery, 5-DC)
+#   ISAC capacity      9.5 MW / 57 MWh   (ice storage, 5-DC)
+#
+# Everything else that drives the physics - IEEE14 branch ratings, generator
+# cost/emission data, renewable sites and capacities, storage efficiencies and
+# SOC limits, lambda_c = 150 CNY/t, carbon_scope = system_plus_dc,
+# heat.enabled = false - is inherited unchanged from ``configs/base.json`` /
+# ``configs/stress.json`` so that 3-DC and 5-DC share one grid boundary.
+FIVE_DC_CONFIG = ROOT / "v70_lcc_v4" / "configs" / "base_5dc.json"
+FIVE_DC_STRESS_CONFIG = ROOT / "v70_lcc_v4" / "configs" / "stress_5dc.json"
+FIVE_DC_STRESS_MATCHED_CONFIG = (ROOT / "v70_lcc_v4" / "configs"
+                                 / "stress_5dc_matched.json")
+
+# Per-site batch-task counts of the workload-matched 5-DC stress case.  The
+# frozen 3-DC ``exp1_main/stress`` case runs ``task_count_override = 7`` on three
+# sites, i.e. exactly 21 batch tasks; the matched 5-DC case reproduces that
+# number so the 3-DC vs 5-DC congested comparison is task-count aligned.
+FIVE_DC_MATCHED_TASK_COUNTS = {"DC-NW": 4, "DC-N": 5, "DC-C": 4,
+                               "DC-S": 4, "DC-E": 4}
+FIVE_DC_MATCHED_TASKS = sum(FIVE_DC_MATCHED_TASK_COUNTS.values())   # 21
+
+# Canonical total-conservation targets of the 5-DC split (used by
+# ``tests/test_5dc_config.py`` and by ``export_5dc_comparison.py``).
+FIVE_DC_TOTALS = {
+    "interactive_daily_mwh": 150.0,
+    "task_count": 30,
+    "server_max": 6400,
+    "battery_power_mw": 19.0,
+    "battery_energy_mwh": 76.0,
+    "ice_power_mw": 9.5,
+    "ice_energy_mwh": 57.0,
+    "n_sites": 5,
+    "n_wan_links": 10,
+}
+
+# The 10 bidirectional WAN links between the five sites.  Near / adjacent links
+# carry 180-200 GB/h, the four long north-south links 140-160 GB/h; the three
+# pairs that also exist in the 3-DC case keep their exp1_main value
+# (DC-N|DC-C = 200, DC-C|DC-S = 180, DC-N|DC-S = 160).
+FIVE_DC_WAN_LINKS = (
+    ("DC-NW", "DC-N", 190.0, "near"),
+    ("DC-NW", "DC-C", 185.0, "near"),
+    ("DC-NW", "DC-S", 150.0, "long"),
+    ("DC-NW", "DC-E", 155.0, "long"),
+    ("DC-N", "DC-C", 200.0, "near"),
+    ("DC-N", "DC-S", 160.0, "long"),
+    ("DC-N", "DC-E", 145.0, "long"),
+    ("DC-C", "DC-S", 180.0, "near"),
+    ("DC-C", "DC-E", 195.0, "near"),
+    ("DC-S", "DC-E", 185.0, "near"),
+)
+
+
+def five_dc_site_names() -> list:
+    """Site order of the 5-DC case (also the order of the model's site index)."""
+    return ["DC-NW", "DC-N", "DC-C", "DC-S", "DC-E"]
+
+
+def five_dc_config_path(stress: bool = False, matched_stress: bool = False) -> Path:
+    """Path of the 5-DC configuration (base, 30-task stress, 21-task stress)."""
+    if matched_stress:
+        return FIVE_DC_STRESS_MATCHED_CONFIG
+    return FIVE_DC_STRESS_CONFIG if stress else FIVE_DC_CONFIG
+
+
+def build_5dc_config(stress: bool = False, matched_stress: bool = False) -> dict:
+    """Return the IEEE-14 five-data-centre configuration.
+
+    ``stress``         : congested case whose south-corridor ratings are *the same
+                         numbers* as :func:`stress_overrides` (i.e.
+                         ``configs/stress.json``), so the 3-DC and 5-DC
+                         comparisons live on one physical network boundary.
+    ``matched_stress`` : the same congested case with the workload of the frozen
+                         3-DC stress arm - exactly 21 batch tasks
+                         (4/5/4/4/4 across the five sites) instead of 5x6 = 30 -
+                         so that the congested 3-DC vs 5-DC comparison is
+                         task-count aligned.  Implies ``stress=True``.
+
+    Both boundaries are re-checked here instead of trusted: a drifted JSON file
+    (branch ratings, task counts) raises.
+    """
+    if matched_stress:
+        stress = True
+    cfg = load_config(str(five_dc_config_path(stress, matched_stress)))
+    if stress:
+        expected = list(stress_overrides()["network"]["branch_rating_mva"])
+        got = [float(v) for v in cfg["network"]["branch_rating_mva"]]
+        if got != [float(v) for v in expected]:
+            raise ValueError(
+                "stress_5dc.json branch ratings differ from the 3-DC stress "
+                "boundary in stress_overrides(): %r != %r" % (got, expected))
+    if matched_stress:
+        counts = {s["name"]: int(s["task_count"]) for s in cfg["sites"]}
+        if counts != dict(FIVE_DC_MATCHED_TASK_COUNTS):
+            raise ValueError(
+                "stress_5dc_matched.json per-site task_count %r differs from the "
+                "3-DC stress workload alignment %r"
+                % (counts, dict(FIVE_DC_MATCHED_TASK_COUNTS)))
+        if "task_count_override" in (cfg.get("workload") or {}):
+            raise ValueError(
+                "stress_5dc_matched.json must not set workload.task_count_override; "
+                "the 21 tasks are specified per site so the 5-DC split is explicit")
+    return cfg
+
+
+def build_5dc_matched_stress_config() -> dict:
+    """5-DC congested case with the frozen 3-DC stress workload (21 tasks)."""
+    return build_5dc_config(stress=True, matched_stress=True)
+
+
+def five_dc_totals(cfg: dict = None) -> dict:
+    """Compute the conserved aggregates of a 5-DC config (for tests / exports)."""
+    cfg = build_5dc_config() if cfg is None else cfg
+    sites = list(cfg["sites"])
+    return {
+        "n_sites": len(sites),
+        "site_names": [s["name"] for s in sites],
+        "interactive_daily_mwh": float(
+            sum(float(cfg["workload"]["interactive_daily_mwh"][s["name"]])
+                for s in sites)),
+        "task_count": int(sum(int(s["task_count"]) for s in sites)),
+        "server_min": int(sum(int(s["s_min"]) for s in sites)),
+        "server_max": int(sum(int(s["s_max"]) for s in sites)),
+        "battery_power_mw": float(sum(float(s["battery"]["power_mw"]) for s in sites)),
+        "battery_energy_mwh": float(sum(float(s["battery"]["energy_mwh"]) for s in sites)),
+        "ice_power_mw": float(sum(float(s["ice"]["power_mw"]) for s in sites)),
+        "ice_energy_mwh": float(sum(float(s["ice"]["energy_mwh"]) for s in sites)),
+        "n_wan_links": len(cfg["workload"]["wan_bandwidth_gb_per_h"]),
+        "wan_links": sorted(cfg["workload"]["wan_bandwidth_gb_per_h"]),
+    }
+
+
 def parameter_registry(cfg: dict = None) -> list:
     """Return a list of parameter-provenance rows for the deliverable tables."""
     cfg = default_config() if cfg is None else cfg

@@ -1,0 +1,169 @@
+2026-12-09 20:36:49,020 | INFO    | v70 LCC study | package=v70_lcc_v4 | config=liu_ieee39_lcc_extension | output=R:\支撑绿电消纳的电-算-碳协同联动机制\results\paper_final\exp4_ieee39\base
+2026-12-09 20:36:49,021 | INFO    | Modes: M1_fixed_task, M3_no_ac_fb, M4_linked | carbon mechanism: price_driven | scope: system_plus_dc | heat enabled: False
+2026-12-09 20:36:49,037 | INFO    | Stage 0/4: validation (AC PF + carbon flow)
+2026-12-09 20:36:50,118 | INFO    | AC PF reference check: False
+2026-12-09 20:36:50,118 | INFO    | CEF conservation rel. error: 2.42e-15
+2026-12-09 20:36:50,118 | INFO    | MODE M1_fixed_task | same objective function and storage dispatch as the linked model, fixed site/slot task plan, AC feedback on | cap=None | lambda_c=150.00 | scope=system_plus_dc
+2026-12-09 20:36:50,119 | INFO    | ==============================================================================
+2026-12-09 20:36:50,119 | INFO    | ARM M1_fixed_task | carbon_signal=True carbon_price=150.00 cap=None | line_feedback=True | fixed_tasks=True | risk_aware=False
+2026-12-09 20:36:50,508 | INFO    | DA iteration 1: OPTIMAL obj=9.928 curtail=0.0 MWh emissions=37592.9 t signal_change=0.9500 tCO2/MWh
+2026-12-09 20:36:50,875 | INFO    | DA iteration 2: OPTIMAL obj=10.058 curtail=0.0 MWh emissions=37611.1 t signal_change=0.5056 tCO2/MWh
+2026-12-09 20:36:51,331 | INFO    | DA iteration 3: OPTIMAL obj=10.124 curtail=0.0 MWh emissions=37619.5 t signal_change=0.3355 tCO2/MWh
+2026-12-09 20:37:18,502 | INFO    | slot 0: AC violations cleared by generator voltage set-point adjustment {0: 1.01, 1: 1.01, 2: 1.01} (no load/curtailment change)
+2026-12-09 20:37:19,340 | INFO    | slot 00 executed | load 61.7 MW | curtail 0.00 MWh | emis 923.7 t | AC before(maxL 0.788) after(maxL 0.788) | iters 1 | budget left None
+2026-12-09 20:37:23,421 | INFO    | slot 1: AC violations cleared by generator voltage set-point adjustment {1: 1.01, 2: 1.01, 3: 1.0} (no load/curtailment change)
+2026-12-09 20:37:24,335 | INFO    | slot 01 executed | load 135.0 MW | curtail 0.00 MWh | emis 642.2 t | AC before(maxL 0.926) after(maxL 0.926) | iters 1 | budget left None
+2026-12-09 20:37:35,194 | INFO    | slot 2: AC violations cleared by generator voltage set-point adjustment {2: 1.01, 3: 1.0, 4: 1.01} (no load/curtailment change)
+2026-12-09 20:37:36,112 | INFO    | slot 02 executed | load 230.2 MW | curtail 0.00 MWh | emis 573.7 t | AC before(maxL 0.953) after(maxL 0.953) | iters 1 | budget left None
+2026-12-09 20:37:46,990 | INFO    | slot 3: AC violations cleared by generator voltage set-point adjustment {3: 1.0, 4: 1.01, 5: 1.01} (no load/curtailment change)
+2026-12-09 20:37:47,647 | INFO    | slot 03 executed | load 249.5 MW | curtail 0.00 MWh | emis 534.9 t | AC before(maxL 0.930) after(maxL 0.930) | iters 1 | budget left None
+2026-12-09 20:37:56,696 | INFO    | slot 4: AC violations cleared by generator voltage set-point adjustment {4: 1.01, 5: 1.01, 6: 1.02} (no load/curtailment change)
+2026-12-09 20:37:58,052 | INFO    | slot 04 executed | load 259.7 MW | curtail 0.00 MWh | emis 596.9 t | AC before(maxL 0.934) after(maxL 0.934) | iters 1 | budget left None
+2026-12-09 20:38:03,765 | INFO    | slot 5: AC violations cleared by generator voltage set-point adjustment {5: 1.01, 6: 1.02} (no load/curtailment change)
+2026-12-09 20:38:04,438 | INFO    | slot 05 executed | load 184.1 MW | curtail 0.00 MWh | emis 768.6 t | AC before(maxL 0.922) after(maxL 0.922) | iters 1 | budget left None
+2026-12-09 20:38:07,678 | INFO    | slot 6: AC violations cleared by generator voltage set-point adjustment {6: 1.02} (no load/curtailment change)
+2026-12-09 20:38:08,694 | INFO    | slot 06 executed | load 222.0 MW | curtail 0.00 MWh | emis 1319.5 t | AC before(maxL 0.936) after(maxL 0.936) | iters 1 | budget left None
+2026-12-09 20:38:12,295 | INFO    | slot 07 executed | load 208.9 MW | curtail 0.00 MWh | emis 1750.7 t | AC before(maxL 0.826) after(maxL 0.826) | iters 1 | budget left None
+2026-12-09 20:38:17,277 | INFO    | slot 8: AC violations cleared by generator voltage set-point adjustment {10: 0.99} (no load/curtailment change)
+2026-12-09 20:38:17,833 | INFO    | slot 08 executed | load 183.6 MW | curtail 0.00 MWh | emis 1917.3 t | AC before(maxL 0.810) after(maxL 0.810) | iters 1 | budget left None
+2026-12-09 20:38:37,798 | INFO    | slot 9 iter 1: 2 violation slot(s); feedback bounds: load=3 ren=1 derated=3
+2026-12-09 20:38:40,683 | INFO    | slot 09 executed | load 201.3 MW | curtail 0.00 MWh | emis 1912.7 t | AC before(maxL 0.913) after(maxL 0.913) | iters 2 | budget left None
+2026-12-09 20:39:09,045 | INFO    | slot 10 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=1 derated=4
+2026-12-09 20:39:12,161 | INFO    | slot 10: AC violations cleared by generator voltage set-point adjustment {12: 1.02} (no load/curtailment change)
+2026-12-09 20:39:12,622 | INFO    | slot 10 executed | load 242.2 MW | curtail 0.00 MWh | emis 1788.3 t | AC before(maxL 0.992) after(maxL 0.992) | iters 2 | budget left None
+2026-12-09 20:39:42,881 | INFO    | slot 11 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=1 derated=4
+2026-12-09 20:39:47,311 | INFO    | slot 11: AC violations cleared by generator voltage set-point adjustment {12: 1.02, 13: 1.02} (no load/curtailment change)
+2026-12-09 20:39:48,068 | INFO    | slot 11 executed | load 220.8 MW | curtail 2.92 MWh | emis 1482.1 t | AC before(maxL 0.989) after(maxL 0.989) | iters 2 | budget left None
+2026-12-09 20:39:57,591 | INFO    | slot 12: AC violations cleared by generator voltage set-point adjustment {12: 1.01, 13: 0.99, 14: 0.99} (no load/curtailment change)
+2026-12-09 20:39:58,020 | INFO    | slot 12 executed | load 360.7 MW | curtail 0.00 MWh | emis 1265.1 t | AC before(maxL 1.000) after(maxL 1.000) | iters 1 | budget left None
+2026-12-09 20:40:37,707 | INFO    | slot 13 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=0 derated=3
+2026-12-09 20:40:41,975 | INFO    | slot 13: AC violations cleared by generator voltage set-point adjustment {13: 1.02, 14: 1.02} (no load/curtailment change)
+2026-12-09 20:40:42,831 | INFO    | slot 13 executed | load 375.5 MW | curtail 0.00 MWh | emis 1115.2 t | AC before(maxL 0.985) after(maxL 0.985) | iters 2 | budget left None
+2026-12-09 20:41:05,076 | INFO    | slot 14 iter 1: 2 violation slot(s); feedback bounds: load=2 ren=0 derated=2
+2026-12-09 20:41:08,378 | INFO    | slot 14: AC violations cleared by generator voltage set-point adjustment {14: 1.02} (no load/curtailment change)
+2026-12-09 20:41:09,356 | INFO    | slot 14 executed | load 423.7 MW | curtail 0.00 MWh | emis 1146.9 t | AC before(maxL 0.984) after(maxL 0.984) | iters 2 | budget left None
+2026-12-09 20:41:26,003 | INFO    | slot 15 iter 1: 1 violation slot(s); feedback bounds: load=1 ren=0 derated=1
+2026-12-09 20:41:28,756 | INFO    | slot 15 executed | load 362.9 MW | curtail 0.00 MWh | emis 1269.1 t | AC before(maxL 1.000) after(maxL 1.000) | iters 2 | budget left None
+2026-12-09 20:41:30,674 | INFO    | slot 16 executed | load 321.1 MW | curtail 0.00 MWh | emis 1658.0 t | AC before(maxL 0.926) after(maxL 0.926) | iters 1 | budget left None
+2026-12-09 20:41:31,816 | INFO    | slot 17 executed | load 218.3 MW | curtail 0.00 MWh | emis 2033.3 t | AC before(maxL 0.835) after(maxL 0.835) | iters 1 | budget left None
+2026-12-09 20:41:33,339 | INFO    | slot 18 executed | load 159.2 MW | curtail 0.00 MWh | emis 2106.2 t | AC before(maxL 0.813) after(maxL 0.813) | iters 1 | budget left None
+2026-12-09 20:41:36,805 | INFO    | slot 19: AC violations cleared by generator voltage set-point adjustment {21: 0.99} (no load/curtailment change)
+2026-12-09 20:41:37,492 | INFO    | slot 19 executed | load 179.3 MW | curtail 0.00 MWh | emis 1988.7 t | AC before(maxL 0.808) after(maxL 0.808) | iters 1 | budget left None
+2026-12-09 20:41:41,325 | INFO    | slot 20: AC violations cleared by generator voltage set-point adjustment {21: 1.0, 22: 1.02} (no load/curtailment change)
+2026-12-09 20:41:41,947 | INFO    | slot 20 executed | load 245.5 MW | curtail 0.00 MWh | emis 1679.0 t | AC before(maxL 0.883) after(maxL 0.883) | iters 1 | budget left None
+2026-12-09 20:41:46,805 | INFO    | slot 21: AC violations cleared by generator voltage set-point adjustment {21: 1.0, 22: 1.02, 23: 1.02} (no load/curtailment change)
+2026-12-09 20:41:47,212 | INFO    | slot 21 executed | load 224.2 MW | curtail 0.00 MWh | emis 1328.3 t | AC before(maxL 1.000) after(maxL 1.000) | iters 1 | budget left None
+2026-12-09 20:41:49,168 | INFO    | slot 22: AC violations cleared by generator voltage set-point adjustment {22: 1.02, 23: 1.02} (no load/curtailment change)
+2026-12-09 20:41:50,152 | INFO    | slot 22 executed | load 246.4 MW | curtail 0.00 MWh | emis 1153.8 t | AC before(maxL 0.940) after(maxL 0.940) | iters 1 | budget left None
+2026-12-09 20:41:51,273 | INFO    | slot 23: AC violations cleared by generator voltage set-point adjustment {23: 1.02} (no load/curtailment change)
+2026-12-09 20:41:51,997 | INFO    | slot 23 executed | load 278.3 MW | curtail 0.00 MWh | emis 1043.7 t | AC before(maxL 0.899) after(maxL 0.899) | iters 1 | budget left None
+2026-12-09 20:41:52,000 | INFO    | ARM M1_fixed_task results: curtail 2.9 MWh (0.01%), emissions 31997.8 t, cost 3942010.5 CNY, DC carbon 1836.5 t, green 26.7%, drop 0.00 MWh, fallbacks 0, AC violations before/after 0/0
+2026-12-09 20:41:52,048 | INFO    | MODE M3_no_ac_fb | migration and dynamic nodal carbon signal on; AC sensitivity feedback off, only the execution-period safety fallback is kept | cap=None | lambda_c=150.00 | scope=system_plus_dc
+2026-12-09 20:41:52,048 | INFO    | ==============================================================================
+2026-12-09 20:41:52,048 | INFO    | ARM M3_no_ac_fb | carbon_signal=True carbon_price=150.00 cap=None | line_feedback=False | fixed_tasks=False | risk_aware=False
+2026-12-09 20:42:01,216 | INFO    | DA iteration 1: OPTIMAL obj=9.825 curtail=0.0 MWh emissions=37315.6 t signal_change=0.9500 tCO2/MWh
+2026-12-09 20:42:03,891 | INFO    | DA iteration 2: OPTIMAL obj=9.942 curtail=0.0 MWh emissions=37354.4 t signal_change=0.7479 tCO2/MWh
+2026-12-09 20:42:06,415 | INFO    | DA iteration 3: OPTIMAL obj=9.999 curtail=0.0 MWh emissions=37362.4 t signal_change=0.4796 tCO2/MWh
+2026-12-09 20:42:21,031 | WARNING | slot 0: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.790, violations=0)
+2026-12-09 20:42:21,038 | INFO    | slot 00 executed | load 51.9 MW | curtail 0.00 MWh | emis 919.9 t | AC before(maxL 0.796) after(maxL 0.790) | iters 1 | budget left None
+2026-12-09 20:42:25,459 | WARNING | slot 1: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.945, violations=0)
+2026-12-09 20:42:25,464 | INFO    | slot 01 executed | load 124.4 MW | curtail 0.00 MWh | emis 638.2 t | AC before(maxL 0.950) after(maxL 0.945) | iters 1 | budget left None
+2026-12-09 20:42:29,409 | WARNING | slot 2: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.978, violations=0)
+2026-12-09 20:42:29,416 | INFO    | slot 02 executed | load 249.8 MW | curtail 0.00 MWh | emis 582.4 t | AC before(maxL 0.982) after(maxL 0.978) | iters 1 | budget left None
+2026-12-09 20:42:33,848 | WARNING | slot 3: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.950, violations=0)
+2026-12-09 20:42:33,853 | INFO    | slot 03 executed | load 252.9 MW | curtail 0.00 MWh | emis 536.7 t | AC before(maxL 0.957) after(maxL 0.950) | iters 1 | budget left None
+2026-12-09 20:42:39,472 | WARNING | slot 4: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.948, violations=0)
+2026-12-09 20:42:39,501 | INFO    | slot 04 executed | load 220.3 MW | curtail 0.00 MWh | emis 580.3 t | AC before(maxL 0.953) after(maxL 0.948) | iters 1 | budget left None
+2026-12-09 20:42:42,889 | WARNING | slot 5: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.939, violations=0)
+2026-12-09 20:42:42,896 | INFO    | slot 05 executed | load 145.3 MW | curtail 0.00 MWh | emis 751.6 t | AC before(maxL 0.945) after(maxL 0.939) | iters 1 | budget left None
+2026-12-09 20:42:45,449 | WARNING | slot 6: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.898, violations=0)
+2026-12-09 20:42:45,453 | INFO    | slot 06 executed | load 198.5 MW | curtail 0.00 MWh | emis 1296.5 t | AC before(maxL 0.901) after(maxL 0.898) | iters 1 | budget left None
+2026-12-09 20:42:47,531 | INFO    | slot 07 executed | load 209.5 MW | curtail 0.00 MWh | emis 1750.5 t | AC before(maxL 0.808) after(maxL 0.808) | iters 1 | budget left None
+2026-12-09 20:42:49,134 | INFO    | slot 08 executed | load 155.0 MW | curtail 0.00 MWh | emis 1889.5 t | AC before(maxL 0.809) after(maxL 0.809) | iters 1 | budget left None
+2026-12-09 20:42:50,506 | INFO    | slot 09 executed | load 176.2 MW | curtail 0.00 MWh | emis 1888.7 t | AC before(maxL 0.908) after(maxL 0.908) | iters 1 | budget left None
+2026-12-09 20:42:52,910 | WARNING | slot 10: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.999, violations=0)
+2026-12-09 20:42:52,915 | INFO    | slot 10 executed | load 205.6 MW | curtail 0.00 MWh | emis 1757.3 t | AC before(maxL 1.012) after(maxL 0.999) | iters 1 | budget left None
+2026-12-09 20:43:07,272 | WARNING | slot 11: security fallback used (shed batch 16.17 MWh, interactive 45.30 MWh, renewable 41.86 MWh, steps=2, grid_redispatch=False, final max loading 0.993, violations=0)
+2026-12-09 20:43:07,279 | INFO    | slot 11 executed | load 229.0 MW | curtail 41.86 MWh | emis 1518.0 t | AC before(maxL 1.009) after(maxL 0.993) | iters 1 | budget left None
+2026-12-09 20:43:08,365 | WARNING | slot 12 iteration 1: ID infeasible, recovered by relaxing drop
+2026-12-09 20:43:10,747 | WARNING | slot 12: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.900, violations=0)
+2026-12-09 20:43:10,754 | INFO    | slot 12 executed | load 446.5 MW | curtail 0.00 MWh | emis 1584.2 t | AC before(maxL 0.908) after(maxL 0.900) | iters 1 | budget left None
+2026-12-09 20:43:11,813 | WARNING | slot 13 iteration 1: ID infeasible, recovered by relaxing drop
+2026-12-09 20:43:14,579 | WARNING | slot 13: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.813, violations=0)
+2026-12-09 20:43:14,584 | INFO    | slot 13 executed | load 427.3 MW | curtail 0.00 MWh | emis 1536.1 t | AC before(maxL 0.820) after(maxL 0.813) | iters 1 | budget left None
+2026-12-09 20:43:15,451 | WARNING | slot 14 iteration 1: ID infeasible, recovered by relaxing drop
+2026-12-09 20:43:18,749 | WARNING | slot 14: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.755, violations=0)
+2026-12-09 20:43:18,785 | INFO    | slot 14 executed | load 403.7 MW | curtail 0.00 MWh | emis 1533.8 t | AC before(maxL 0.763) after(maxL 0.755) | iters 1 | budget left None
+2026-12-09 20:43:19,426 | WARNING | slot 15 iteration 1: ID infeasible, recovered by relaxing drop
+2026-12-09 20:43:21,350 | WARNING | slot 15: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.728, violations=0)
+2026-12-09 20:43:21,370 | INFO    | slot 15 executed | load 344.0 MW | curtail 0.00 MWh | emis 1582.6 t | AC before(maxL 0.738) after(maxL 0.728) | iters 1 | budget left None
+2026-12-09 20:43:21,971 | WARNING | slot 16 iteration 1: ID infeasible, recovered by relaxing drop
+2026-12-09 20:43:23,240 | INFO    | slot 16 executed | load 318.5 MW | curtail 0.00 MWh | emis 1783.9 t | AC before(maxL 0.789) after(maxL 0.789) | iters 1 | budget left None
+2026-12-09 20:43:25,012 | INFO    | slot 17 executed | load 210.4 MW | curtail 0.00 MWh | emis 2025.2 t | AC before(maxL 0.835) after(maxL 0.835) | iters 1 | budget left None
+2026-12-09 20:43:26,448 | INFO    | slot 18 executed | load 72.2 MW | curtail 0.00 MWh | emis 2022.9 t | AC before(maxL 0.812) after(maxL 0.812) | iters 1 | budget left None
+2026-12-09 20:43:28,267 | INFO    | slot 19 executed | load 127.2 MW | curtail 0.00 MWh | emis 1939.5 t | AC before(maxL 0.807) after(maxL 0.807) | iters 1 | budget left None
+2026-12-09 20:43:29,793 | INFO    | slot 20 executed | load 205.9 MW | curtail 0.00 MWh | emis 1641.8 t | AC before(maxL 0.875) after(maxL 0.875) | iters 1 | budget left None
+2026-12-09 20:43:32,681 | WARNING | slot 21: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.995, violations=0)
+2026-12-09 20:43:32,714 | INFO    | slot 21 executed | load 195.4 MW | curtail 0.00 MWh | emis 1299.1 t | AC before(maxL 0.997) after(maxL 0.995) | iters 1 | budget left None
+2026-12-09 20:43:35,552 | WARNING | slot 22: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.921, violations=0)
+2026-12-09 20:43:35,558 | INFO    | slot 22 executed | load 207.1 MW | curtail 0.00 MWh | emis 1116.1 t | AC before(maxL 0.925) after(maxL 0.921) | iters 1 | budget left None
+2026-12-09 20:43:37,312 | WARNING | slot 23: security fallback used (shed batch 0.00 MWh, interactive 0.00 MWh, renewable 0.00 MWh, steps=0, grid_redispatch=False, final max loading 0.907, violations=0)
+2026-12-09 20:43:37,317 | INFO    | slot 23 executed | load 262.5 MW | curtail 0.00 MWh | emis 1028.9 t | AC before(maxL 0.910) after(maxL 0.907) | iters 1 | budget left None
+2026-12-09 20:43:37,319 | INFO    | ARM M3_no_ac_fb results: curtail 41.9 MWh (0.12%), emissions 33203.7 t, cost 3822390.9 CNY, DC carbon 1751.4 t, green 25.8%, drop 16.15 MWh, fallbacks 16, AC violations before/after 16/0
+2026-12-09 20:43:37,352 | INFO    | MODE M4_linked | full deterministic linkage: compute migration + dynamic nodal carbon signal + AC sensitivity feedback | cap=None | lambda_c=150.00 | scope=system_plus_dc
+2026-12-09 20:43:37,352 | INFO    | ==============================================================================
+2026-12-09 20:43:37,352 | INFO    | ARM M4_linked | carbon_signal=True carbon_price=150.00 cap=None | line_feedback=True | fixed_tasks=False | risk_aware=False
+2026-12-09 20:43:44,740 | INFO    | DA iteration 1: OPTIMAL obj=9.825 curtail=0.0 MWh emissions=37315.6 t signal_change=0.9500 tCO2/MWh
+2026-12-09 20:43:46,959 | INFO    | DA iteration 2: OPTIMAL obj=9.942 curtail=0.0 MWh emissions=37354.4 t signal_change=0.7479 tCO2/MWh
+2026-12-09 20:43:48,971 | INFO    | DA iteration 3: OPTIMAL obj=9.999 curtail=0.0 MWh emissions=37362.4 t signal_change=0.4796 tCO2/MWh
+2026-12-09 20:44:03,561 | INFO    | slot 0: AC violations cleared by generator voltage set-point adjustment {0: 1.01, 1: 1.01, 2: 1.01} (no load/curtailment change)
+2026-12-09 20:44:03,950 | INFO    | slot 00 executed | load 51.9 MW | curtail 0.00 MWh | emis 919.9 t | AC before(maxL 0.790) after(maxL 0.790) | iters 1 | budget left None
+2026-12-09 20:44:09,991 | INFO    | slot 1: AC violations cleared by generator voltage set-point adjustment {1: 1.01, 2: 1.01, 3: 1.0} (no load/curtailment change)
+2026-12-09 20:44:10,497 | INFO    | slot 01 executed | load 124.4 MW | curtail 0.00 MWh | emis 638.2 t | AC before(maxL 0.945) after(maxL 0.945) | iters 1 | budget left None
+2026-12-09 20:44:16,291 | INFO    | slot 2: AC violations cleared by generator voltage set-point adjustment {2: 1.01, 3: 1.0, 4: 1.01} (no load/curtailment change)
+2026-12-09 20:44:16,952 | INFO    | slot 02 executed | load 249.8 MW | curtail 0.00 MWh | emis 582.4 t | AC before(maxL 0.978) after(maxL 0.978) | iters 1 | budget left None
+2026-12-09 20:44:22,358 | INFO    | slot 3: AC violations cleared by generator voltage set-point adjustment {3: 1.0, 4: 1.01, 5: 1.01} (no load/curtailment change)
+2026-12-09 20:44:22,795 | INFO    | slot 03 executed | load 252.9 MW | curtail 0.00 MWh | emis 536.7 t | AC before(maxL 0.950) after(maxL 0.950) | iters 1 | budget left None
+2026-12-09 20:44:28,391 | INFO    | slot 4: AC violations cleared by generator voltage set-point adjustment {4: 1.01, 5: 1.01, 6: 1.02} (no load/curtailment change)
+2026-12-09 20:44:28,791 | INFO    | slot 04 executed | load 220.3 MW | curtail 0.00 MWh | emis 580.3 t | AC before(maxL 0.948) after(maxL 0.948) | iters 1 | budget left None
+2026-12-09 20:44:32,562 | INFO    | slot 5: AC violations cleared by generator voltage set-point adjustment {5: 1.01, 6: 1.02} (no load/curtailment change)
+2026-12-09 20:44:33,460 | INFO    | slot 05 executed | load 145.3 MW | curtail 0.00 MWh | emis 751.6 t | AC before(maxL 0.939) after(maxL 0.939) | iters 1 | budget left None
+2026-12-09 20:44:35,582 | INFO    | slot 6: AC violations cleared by generator voltage set-point adjustment {6: 1.02} (no load/curtailment change)
+2026-12-09 20:44:35,993 | INFO    | slot 06 executed | load 198.5 MW | curtail 0.00 MWh | emis 1296.5 t | AC before(maxL 0.898) after(maxL 0.898) | iters 1 | budget left None
+2026-12-09 20:44:37,863 | INFO    | slot 07 executed | load 209.5 MW | curtail 0.00 MWh | emis 1750.5 t | AC before(maxL 0.808) after(maxL 0.808) | iters 1 | budget left None
+2026-12-09 20:44:40,896 | INFO    | slot 8: AC violations cleared by generator voltage set-point adjustment {10: 0.99} (no load/curtailment change)
+2026-12-09 20:44:41,192 | INFO    | slot 08 executed | load 155.0 MW | curtail 0.00 MWh | emis 1889.5 t | AC before(maxL 0.809) after(maxL 0.809) | iters 1 | budget left None
+2026-12-09 20:44:55,647 | INFO    | slot 9 iter 1: 2 violation slot(s); feedback bounds: load=5 ren=2 derated=3
+2026-12-09 20:44:57,356 | INFO    | slot 09 executed | load 186.2 MW | curtail 0.00 MWh | emis 1898.1 t | AC before(maxL 0.907) after(maxL 0.907) | iters 2 | budget left None
+2026-12-09 20:45:14,191 | INFO    | slot 10 iter 1: 3 violation slot(s); feedback bounds: load=5 ren=2 derated=4
+2026-12-09 20:45:15,228 | INFO    | slot 10 executed | load 198.8 MW | curtail 1.53 MWh | emis 1748.5 t | AC before(maxL 0.991) after(maxL 0.991) | iters 2 | budget left None
+2026-12-09 20:45:29,288 | INFO    | slot 11 iter 1: 3 violation slot(s); feedback bounds: load=4 ren=1 derated=4
+2026-12-09 20:45:30,876 | INFO    | slot 11: AC violations cleared by generator voltage set-point adjustment {13: 1.02} (no load/curtailment change)
+2026-12-09 20:45:31,067 | INFO    | slot 11 executed | load 242.8 MW | curtail 3.37 MWh | emis 1502.4 t | AC before(maxL 0.989) after(maxL 0.989) | iters 2 | budget left None
+2026-12-09 20:45:36,348 | INFO    | slot 12: AC violations cleared by generator voltage set-point adjustment {12: 1.0, 13: 0.99, 14: 0.99} (no load/curtailment change)
+2026-12-09 20:45:36,567 | INFO    | slot 12 executed | load 398.8 MW | curtail 0.00 MWh | emis 1299.8 t | AC before(maxL 0.999) after(maxL 0.999) | iters 1 | budget left None
+2026-12-09 20:45:56,884 | INFO    | slot 13 iter 1: 3 violation slot(s); feedback bounds: load=3 ren=0 derated=3
+2026-12-09 20:45:59,015 | INFO    | slot 13: AC violations cleared by generator voltage set-point adjustment {13: 1.02, 14: 1.02} (no load/curtailment change)
+2026-12-09 20:45:59,399 | INFO    | slot 13 executed | load 393.1 MW | curtail 0.00 MWh | emis 1125.4 t | AC before(maxL 0.985) after(maxL 0.985) | iters 2 | budget left None
+2026-12-09 20:46:14,061 | INFO    | slot 14 iter 1: 2 violation slot(s); feedback bounds: load=2 ren=0 derated=2
+2026-12-09 20:46:16,042 | INFO    | slot 14: AC violations cleared by generator voltage set-point adjustment {14: 1.02} (no load/curtailment change)
+2026-12-09 20:46:16,615 | INFO    | slot 14 executed | load 441.4 MW | curtail 0.00 MWh | emis 1163.1 t | AC before(maxL 0.984) after(maxL 0.984) | iters 2 | budget left None
+2026-12-09 20:46:25,614 | INFO    | slot 15 iter 1: 1 violation slot(s); feedback bounds: load=1 ren=0 derated=1
+2026-12-09 20:46:27,793 | INFO    | slot 15 executed | load 351.1 MW | curtail 0.00 MWh | emis 1256.9 t | AC before(maxL 0.999) after(maxL 0.999) | iters 2 | budget left None
+2026-12-09 20:46:29,070 | INFO    | slot 16 executed | load 342.5 MW | curtail 0.00 MWh | emis 1677.4 t | AC before(maxL 0.937) after(maxL 0.937) | iters 1 | budget left None
+2026-12-09 20:46:30,875 | INFO    | slot 17 executed | load 210.4 MW | curtail 0.00 MWh | emis 2025.2 t | AC before(maxL 0.835) after(maxL 0.835) | iters 1 | budget left None
+2026-12-09 20:46:32,708 | INFO    | slot 18 executed | load 96.2 MW | curtail 0.00 MWh | emis 2045.9 t | AC before(maxL 0.812) after(maxL 0.812) | iters 1 | budget left None
+2026-12-09 20:46:34,838 | INFO    | slot 19: AC violations cleared by generator voltage set-point adjustment {21: 1.02} (no load/curtailment change)
+2026-12-09 20:46:35,235 | INFO    | slot 19 executed | load 142.1 MW | curtail 0.00 MWh | emis 1953.7 t | AC before(maxL 0.808) after(maxL 0.808) | iters 1 | budget left None
+2026-12-09 20:46:37,691 | INFO    | slot 20: AC violations cleared by generator voltage set-point adjustment {21: 1.02, 22: 1.02} (no load/curtailment change)
+2026-12-09 20:46:38,082 | INFO    | slot 20 executed | load 205.9 MW | curtail 0.00 MWh | emis 1641.8 t | AC before(maxL 0.875) after(maxL 0.875) | iters 1 | budget left None
+2026-12-09 20:46:41,679 | INFO    | slot 21: AC violations cleared by generator voltage set-point adjustment {21: 1.02, 22: 1.02, 23: 1.02} (no load/curtailment change)
+2026-12-09 20:46:41,921 | INFO    | slot 21 executed | load 195.4 MW | curtail 0.00 MWh | emis 1299.1 t | AC before(maxL 0.995) after(maxL 0.995) | iters 1 | budget left None
+2026-12-09 20:46:44,251 | INFO    | slot 22: AC violations cleared by generator voltage set-point adjustment {22: 1.02, 23: 1.02} (no load/curtailment change)
+2026-12-09 20:46:44,721 | INFO    | slot 22 executed | load 223.5 MW | curtail 0.00 MWh | emis 1132.0 t | AC before(maxL 0.931) after(maxL 0.931) | iters 1 | budget left None
+2026-12-09 20:46:45,905 | INFO    | slot 23: AC violations cleared by generator voltage set-point adjustment {23: 1.02} (no load/curtailment change)
+2026-12-09 20:46:46,548 | INFO    | slot 23 executed | load 273.8 MW | curtail 0.00 MWh | emis 1039.6 t | AC before(maxL 0.901) after(maxL 0.901) | iters 1 | budget left None
+2026-12-09 20:46:46,550 | INFO    | ARM M4_linked results: curtail 4.9 MWh (0.01%), emissions 31754.4 t, cost 3881789.3 CNY, DC carbon 1605.2 t, green 26.8%, drop 0.00 MWh, fallbacks 0, AC violations before/after 0/0
+2026-12-09 20:46:46,583 | INFO    | Stage 3/4: paired ablations
+2026-12-09 20:46:46,597 | INFO    | Stage 4/4: report + manifest
+2026-12-09 20:46:46,643 | INFO    | study finished in 597.6 s -> R:\支撑绿电消纳的电-算-碳协同联动机制\results\paper_final\exp4_ieee39\base

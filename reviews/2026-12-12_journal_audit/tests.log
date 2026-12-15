@@ -1,0 +1,22 @@
+........................................................................ [ 50%]
+.......................................................................  [100%]
+============================== warnings summary ===============================
+D:\Anaconda\lib\site-packages\pandas\core\computation\expressions.py:21
+  D:\Anaconda\lib\site-packages\pandas\core\computation\expressions.py:21: UserWarning: Pandas requires version '2.8.4' or newer of 'numexpr' (version '2.8.3' currently installed).
+    from pandas.core.computation.check import NUMEXPR_INSTALLED
+
+D:\Anaconda\lib\site-packages\pandas\core\arrays\masked.py:61
+  D:\Anaconda\lib\site-packages\pandas\core\arrays\masked.py:61: UserWarning: Pandas requires version '1.3.6' or newer of 'bottleneck' (version '1.3.5' currently installed).
+    from pandas.core import (
+
+v70_lcc_v4/tests/test_5dc_paper.py::FiveDCFigureBuildTests::test_builders_emit_non_empty_png_and_pdf
+  D:\Anaconda\lib\site-packages\fontTools\misc\py23.py:11: DeprecationWarning: The py23 module has been deprecated and will be removed in a future release. Please update your code.
+    warnings.warn(
+
+v70_lcc_v4/tests/test_5dc_paper.py::FiveDCFigureBuildTests::test_builders_emit_non_empty_png_and_pdf
+v70_lcc_v4/tests/test_5dc_paper.py::FiveDCFigureBuildTests::test_english_builders_leave_no_cjk_text
+  R:\支撑绿电消纳的电-算-碳协同联动机制--5\v70_lcc_v4\plot_paper_figs_5dc.py:460: MatplotlibDeprecationWarning: Auto-removal of grids by pcolor() and pcolormesh() is deprecated since 3.5 and will be removed two minor releases later; please call grid(False) first.
+    fig.colorbar(im, ax=axes[1, 0], fraction=0.046, pad=0.03)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+143 passed, 5 warnings in 109.44s (0:01:49)

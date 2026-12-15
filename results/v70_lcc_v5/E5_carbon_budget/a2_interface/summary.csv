@@ -1,0 +1,3 @@
+﻿case,arm,failed,carbon_budget_enabled,curtailment_mwh,curtailment_candidate_mwh,curtailment_feedback_mwh,emissions_t,budget_overrun_t,carbon_cap_t,carbon_cap_status,batch_completion_rate,tasks_on_time_rate,ac_feasible,fallback_count,total_cost_cny,E_ref_t,runtime_s
+a2_interface,budget_on,False,True,290.2228901764186,51.89503962375075,280.50289017641853,1567.0934417202188,5.865782979209598,1561.2276587410092,over,1.0,1.0,True,0,192672.12898801264,1609.513050248463,67.74046230316162
+a2_interface,budget_off,False,False,270.1339608290832,51.89503962375074,260.4139608290832,1611.5041245308666,0.0,,not_applicable,1.0,1.0,True,0,186871.60390215775,1609.513050248463,61.47861337661743

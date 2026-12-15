@@ -1,0 +1,28 @@
+{
+  "arm": "S3",
+  "mode": "S3",
+  "runtime_s": 76.26114583015442,
+  "day_ahead_time_s": 4.177550792694092,
+  "intraday_time_s": 71.46867966651917,
+  "milp_time_s": 39.57748794555664,
+  "gurobi_time_s": 30.395000457763672,
+  "da_milp_time_s": 3.9931557178497314,
+  "id_milp_time_s": 35.58433222770691,
+  "milp_solves": 55,
+  "da_solves": 3,
+  "id_solves": 52,
+  "ac_feedback_rounds": 28,
+  "ac_feedback_rounds_max": 2,
+  "ac_audit_rounds": 52,
+  "ac_feedback_iterations_mean": 2.1666666666666665,
+  "fallback_count": 0,
+  "failure_fallback_slots": 0,
+  "infeasible_solves": 0,
+  "solver_status_counts": {
+    "OPTIMAL": 55
+  },
+  "carbon_price_cny_per_t": 150.0,
+  "carbon_scope": "system_plus_dc",
+  "carbon_cap_t": null,
+  "risk_aware": false
+}

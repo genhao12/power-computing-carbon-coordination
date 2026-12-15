@@ -134,8 +134,7 @@ def build_era5_scenario(cfg, date, tasks_csv="data_processed/alibaba_v2020_24h.c
             ren.forecast_mw = fc
         else:
             ren.forecast_mw = actual.copy()
-    tasks = _load_tasks(tasks_csv, energy_scale=energy_scale, slots=T,
-                        site_buses=[int(s["bus"]) for s in sc.sites])
+    tasks = _load_tasks(tasks_csv, energy_scale=energy_scale, slots=T, sites=sc.sites)
     sc.tasks = tasks
     sc.metadata.update({
         "data_source": "ERA5 via Open-Meteo archive (ERA5/ERA5-Land reanalysis)",
@@ -143,6 +142,8 @@ def build_era5_scenario(cfg, date, tasks_csv="data_processed/alibaba_v2020_24h.c
         "renewable_source": "ERA5 wind100/GHI/temp2m at design-document coordinates",
         "task_source": "Alibaba cluster-trace-gpu-v2020 30-job sample",
         "task_energy_scale": float(energy_scale),
+        "task_origin_buses": {s["name"]: int(s["bus"]) for s in sc.sites},
+        "total_renewable_available_mwh": float(sum(r.available_mw.sum() for r in sc.renewables) * sc.dt),
         "renewable_forecast_error": bool(forecast_error),
         "renewable_forecast_error_cfg": dict(err_cfg) if forecast_error else {},
         "n_tasks": len(tasks),

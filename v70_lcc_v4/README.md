@@ -49,7 +49,7 @@
 cd "R:\支撑绿电消纳的电-算-碳协同联动机制"
 $py = "D:\Anaconda\python.exe"
 
-# 单元测试（24 项原有 + 18 项 M0–M5/碳机制/碳价作用域新增 = 42 项）
+# 单元测试（24 项原有 + 18 项 M0–M5/碳机制/碳价作用域新增 + 22 项 5-DC 新增 = 67 项）
 & $py -m pytest v70_lcc_v4/tests -q
 
 # 主算例：M0–M5 六模式（M0 写入 benchmark/，M1–M5 写入同名目录）
@@ -76,8 +76,9 @@ $py = "D:\Anaconda\python.exe"
 | `config.py` | 默认配置、`PACKAGE_VERSION="v70_lcc_v4"`、`MODE_SPECS`（M0–M5 唯一事实来源）、碳机制、参数来源登记 |
 | `network14.py` | MATPOWER case14 网架、Newton–Raphson AC 潮流、与 PYPOWER 的校核 |
 | `network39.py` | MATPOWER case39（IEEE 39 节点 New England）网架 + 同一套 AC/DC 计算核；内嵌 PYPOWER runpf 参考解，`validate_standard_pf` 校验（Vm 误差 < 1e-9 pu） |
-| `run_paper_experiments.py` | Milestone-2 批量实验入口：exp1_main / exp2_sensitivity / exp3_risk_50d / exp4_ieee39，多进程并行 + 可配置 MIPGap |
+| `run_paper_experiments.py` | Milestone-2 批量实验入口：exp1_main / exp2_sensitivity / exp3_risk_50d / exp4_ieee39 / exp5_ieee14_5dc，多进程并行 + 可配置 MIPGap；`--experiments` 与 `--exp` 等价 |
 | `plot_paper_figs.py` | Milestone-3 论文图（Fig.1–5，PDF+PNG 300 dpi）与表（Table 1–3，Markdown+CSV），只读取 exp1–exp4，含图表 QA |
+| `plot_paper_figs_pro.py` | 英文期刊版 Fig.1–5 重绘（17.5 cm 双栏、Times New Roman（新罗马）8 pt、600 dpi、统一色板、数值标注），复用上面同一份 exp1–exp4 数据与 QA，输出到 `results/paper_final/figures_en/` |
 | `verify_paper_results.py` | 结果门禁校验：exp2/exp3 gate、exp1/exp4 acceptance、图表非空与表格 QA（供 `run_all.ps1` 调用） |
 | `carbon.py` | 碳排放流、节点碳强度、绿电归属、负荷碳责任 |
 | `scenario.py` | 负荷/风光/任务/站点/储能/冰蓄冷场景生成（种子固定）；全局 `heat.enabled` 开关 |
@@ -89,8 +90,11 @@ $py = "D:\Anaconda\python.exe"
 | `acceptance.py` | 验收校核：按持久化逐时/逐任务表重算弃电、排放、成本、AC、碳机制、SLA、`runtime_metrics.json` 覆盖 |
 | `analysis.py` | 逐时弃电/任务未完成/线路越限/后续负荷回补分析；按任务 ID 与时隙比较日前计划与实际执行，区分“提前调度”和“回退后补做” |
 | `rebuild_report.py` | 从已有结果目录重建 `report.md`（不重新求解） |
-| `tests/` | 45 个单元测试（AC 潮流、CEF、场景、MILP、反馈/回退、固定负荷 AC 安全基准、M0–M5/碳机制/碳价作用域、IEEE39 扩展） |
+| `tests/` | 67 个单元测试（AC 潮流、CEF、场景、MILP、反馈/回退、固定负荷 AC 安全基准、M0–M5/碳机制/碳价作用域、IEEE39 扩展、5-DC 配置总量守恒/WAN 矩阵/模型构建） |
 | `configs/base.json`、`configs/stress.json` | 主算例与压力算例配置（均强制 `heat.enabled=false`、`carbon.mechanism=price_driven`） |
+| `configs/base_5dc.json`、`configs/stress_5dc.json` | IEEE14 五数据中心（DC-NW/DC-N/DC-C/DC-S/DC-E）总量守恒拆分配置；网架、机组、新能源、λ_c、heat 开关与 3-DC 完全一致，仅站点粒度不同；`config.build_5dc_config(stress=False)` 为代码侧入口，并复核 stress 边界与 3-DC 逐项相同 |
+| `configs/stress_5dc_matched.json` | 21 任务工作量严格对齐的拥堵对照：除站点级 `task_count`（4/5/4/4/4 = 21）外与 `stress_5dc.json` 逐字段相同（`build_5dc_config(stress=True, matched_stress=True)` / `build_5dc_matched_stress_config()` 会复核任务数与随机流前提）；用于把 3-DC stress 的 21 任务与 5-DC 的 21 任务按绝对量对齐，剥离规模效应 |
+| `export_5dc_comparison.py` | 3-DC（exp1_main）vs 5-DC（exp5_ieee14_5dc）对比导出：`comparison_3dc_vs_5dc.csv`、`.md`、300 dpi `fig_5dc_comparison_en.png/.pdf` 与文字重叠/越界 QA（`qa_5dc_figure.json`，要求 overlaps=0、outside=0）；只读两个结果目录，不改动 fig1–fig5/table1–table3 |
 
 ## 4. 模型要点
 
@@ -132,18 +136,22 @@ $py = "D:\Anaconda\python.exe"
 
 ```powershell
 $py = "D:\Anaconda\python.exe"
-# 全部实验（exp1/exp2/exp3/exp4），按 CPU 数配置并行度
+# 全部实验（exp1/exp2/exp3/exp4/exp5），按 CPU 数配置并行度
 & $py -m v70_lcc_v4.run_paper_experiments --experiments all --workers 8 --mip-gap 1e-3
-# 单独运行
+# 单独运行（--experiments 与 --exp 等价，接受简称与全名）
 & $py -m v70_lcc_v4.run_paper_experiments --experiments exp1 --workers 2
 & $py -m v70_lcc_v4.run_paper_experiments --experiments exp3 --workers 8 --mip-gap 1e-3
+& $py -m v70_lcc_v4.run_paper_experiments --exp exp5_ieee14_5dc --workers 2
+# 只跑新增的 21 任务对齐拥堵工况（复用已发布的 base/stress，不覆盖它们）
+& $py -m v70_lcc_v4.run_paper_experiments --exp exp5_stress_matched --workers 1
 ```
 
 - `exp1_main`：IEEE14 base + stress，M0–M4 完整消融；每个算例是一个完整 study 目录（manifest/summary/runtime/report），并自动调用 `acceptance.py` 校验。
 - `exp2_sensitivity`：IEEE14 base，M1/M3/M4；35 个扫描点 = 南部走廊容量 ×[1.0,0.9,0.8,0.7,0.6] + 碳价 [0,50,100,150,200,300] + 最大延迟 [2,4,6,8] h × 可迁移比例 [0,0.2,0.5,0.8,1.0] + 风光渗透率 [0.2,0.4,0.6,0.8]。0/1 h 的零窗口在冻结的服务器容量模板下 DA 不可行，作为 `infeasibility_probes` 如实记录，不伪造数据。
 - `exp3_risk_50d`：50 个冻结 ERA5 日期（`data_io/era5.py` 的 `DATE_LIST`），M1/M2/M4/M5；ERA5 场景启用与 base 相同的 AR(1) 风光预测误差，M5 的 risk-aware reserve 只作用于日前预测；统计 mean/median/P95/CVaR95、完成率、AC 越限天数。
 - `exp4_ieee39`：IEEE39 base + stress（南通道 ×0.65），M1/M3/M4；`threads=1`、`mip_gap=1e-3`，每个算例为完整 study 目录并自动 acceptance 校验（`network39.validate_standard_pf` 对 PYPOWER 的 Vm 误差 < 1e-9 pu）。
-- 所有实验目录写入 `results/paper_final/`：`<experiment>/summary.csv`、`runtime_metrics.json`、`batch_manifest.json`、`gate.json`（扫描点/统计门禁），exp1/exp4 另含完整 study 输出。
+- `exp5_ieee14_5dc`：IEEE14 **五数据中心**版本（3-DC 的严格总量守恒拆分：交互式 150 MWh/day、30 个批任务、服务器上限 6400、EES 19 MW/76 MWh、ISAC 9.5 MW/57 MWh）；base 跑 M0–M4、stress 跑 M1/M3/M4、stress_matched 跑 M1/M3/M4；`threads=1`、`mip_gap=1e-3`。stress 与 stress_matched 均沿用 `exp1_main/stress` 的南部走廊收紧参数与 `load.scale=1.0`，与 3-DC 同一物理网架边界；其中 **stress_matched 只跑 21 个批任务（4/5/4/4/4）**，与冻结的 3-DC stress（`task_count_override=7`）任务数严格一致，因此拥堵工况的绝对量可以逐项对比。三个 study 均自动 `acceptance.py` 验收（最终 AC 越限 0、无 NaN）；单独重跑某个 study 时实验级 `summary.csv`/`gate.json` 按 run 标签合并，已发布的 base/stress 记录不会被覆盖。
+- 所有实验目录写入 `results/paper_final/`：`<experiment>/summary.csv`、`runtime_metrics.json`、`batch_manifest.json`、`gate.json`（扫描点/统计门禁），exp1/exp4/exp5 另含完整 study 输出；`milestone2_gate.json` 按实验名逐项合并，单独重跑某个实验不会删除其它实验的通过记录。
 
 ## 9. 论文图表与一键流水线（Milestone 3）
 
@@ -151,6 +159,8 @@ $py = "D:\Anaconda\python.exe"
 # 由已提交的 exp1–exp4 结果生成论文图与表（只读这四个实验目录，不混用 m1_smoke）
 & $py -m v70_lcc_v4.plot_paper_figs --verify                 # 中文（默认）
 & $py -m v70_lcc_v4.plot_paper_figs --lang en --verify       # 英文投稿版
+# 英文期刊版重绘（17.5 cm 双栏 / Times New Roman / 600 dpi / 统一色板），写入 figures_en/
+& $py -m v70_lcc_v4.plot_paper_figs_pro --verify
 # 一键流水线：pytest(45) -> exp1..exp4 -> acceptance -> 图表；-SkipHeavy 复用已有结果
 .\run_all.ps1 -SkipHeavy
 .\run_all.ps1 -Workers 8            # 全量重算（约 2.5-3 小时，24 核）
@@ -160,4 +170,22 @@ $py = "D:\Anaconda\python.exe"
 - 表：`results/paper_final/tables/table1`（IEEE14 base+stress M0–M4 消融）、`table2`（50 日 mean/median/P95/CVaR95）、`table3`（IEEE14 vs IEEE39 规模/AC 反馈/耗时/核心指标），各 `.md` + `.csv`。
 - 自动 QA：`figures/qa_report.json` 记录每张图的文字框重叠/越界检查与表格数值回读校验（与 `summary.csv` 误差为 0，CSV 保存全精度字段）。
 - 数据唯一来源约束：Fig.1/Fig.2/Table1 读 `exp1_main`，Fig.3 读 `exp2_sensitivity`，Fig.4/Table2 读 `exp3_risk_50d`，Fig.5/Table3 读 `exp4_ieee39`（统一的 MIPGap 口径，其中 exp3/exp4 为 1e-3）。
+
+## 10. 3-DC vs 5-DC 对比导出（exp5）
+
+```powershell
+# 由已冻结的 exp1_main（3-DC）与 exp5_ieee14_5dc（5-DC）生成对比表与图，并跑 QA
+& $py -m v70_lcc_v4.export_5dc_comparison --verify
+```
+
+- 输出（全部在 `results/paper_final/exp5_ieee14_5dc/` 下，不改动 fig1–fig5 / table1–table3）：
+  `comparison_3dc_vs_5dc.csv`（case×mode×metric 长表，含 3DC/5DC/Δabs/Δ%）、
+  `comparison_3dc_vs_5dc.md`（完整对比表 + 站点级分布 + 机理分析）、
+  `fig_5dc_comparison_en.png/.pdf`（300 dpi：面板 (a) 相对变化，面板 (b)(c)(d) 5 站跨站迁移分布）、
+  `qa_5dc_figure.json`（文字重叠/越界 QA，要求 `overlaps=0, outside=0`）。
+- 跨站迁移电量由 `task_schedule.csv`（逐任务逐站点执行电量）与 `tasks.csv`（`origin_site`）
+  重算，3-DC 与 5-DC 用同一算法；报告中同时给出单位电量强度指标（tCO2/MWh、CNY/MWh），
+  用于把「粒度效应」与「工作量差异」分开。三个对照的口径：
+  `base`（30 vs 30，同口径）、`stress`（21 vs 30，强度对照）、
+  `stress_matched`（**21 vs 21**，绝对量严格对齐，报告 §2.3/§2.4 给出与 30 任务工况的结论差异）。
 

@@ -1,0 +1,44 @@
+Independent replay 20/149 cases
+Independent replay 40/149 cases
+Independent replay 60/149 cases
+Independent replay 80/149 cases
+Independent replay 100/149 cases
+Independent replay 120/149 cases
+Independent replay 140/149 cases
+{
+  "evidence_valid": true,
+  "scope": "five_site",
+  "protocol": "9f83eed09b0e479852bcc6da368b3c1a1bbca8645a86f471cae36705d7fbc4f9",
+  "public_cases": 85,
+  "public_jobs": 30,
+  "public_mwh": 0.03539991713888887,
+  "rows": 562,
+  "counts": {
+    "executed": 542,
+    "no_fixed_reference": 20
+  },
+  "eligible": 542,
+  "jobs": 16260,
+  "complete_jobs": 16260,
+  "hours": 13008,
+  "certified_hours": 13008,
+  "unresolved_hours": 0,
+  "max_observed": {
+    "p_excess_mw": 1.8474111129762605e-13,
+    "q_excess_mvar": 3.787903324337094e-11,
+    "ramp_excess_mw": 0.0,
+    "voltage_excess_pu": 0.0,
+    "loading_excess": 0.0,
+    "max_nodal_error_mva": 1.1367484034625897e-06,
+    "balance_error_mw": 1.260240637179777e-06,
+    "max_job_gap_mwh": 1.1013412404281553e-13
+  },
+  "frontier_counts": null,
+  "separate_extension_rows": 0,
+  "sha256": {
+    "summary.csv": "ce52f82f05c10dc1d32c840b5c4ba20c4df6ecc4dd9df6850efb362daf7555e1",
+    "verified_summary.csv": "21bbff5036290de55bd7642cfefe87fba373ac175eb6edf244c08e46a706384d",
+    "power_check.csv": "54fce647fecda9857af922e15dd8437d5f87c48bd0da0f728c70e273f5714698",
+    "power_hourly.csv": "82c09b156cbed36675066f2a94b1125ab7d1b437131fb7ee8806c17b3f647167"
+  }
+}

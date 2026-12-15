@@ -2,7 +2,7 @@
   "lang": "en",
   "figures": [
     {
-      "n_texts": 81,
+      "n_texts": 80,
       "n_text_overlaps": 0,
       "text_overlaps": [],
       "n_text_outside": 0,
@@ -12,12 +12,12 @@
       "name": "fig1_ieee14_regular",
       "png": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig1_ieee14_regular.png",
       "pdf": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig1_ieee14_regular.pdf",
-      "png_bytes": 524807,
-      "pdf_bytes": 20551,
+      "png_bytes": 639326,
+      "pdf_bytes": 57533,
       "ok": true
     },
     {
-      "n_texts": 75,
+      "n_texts": 78,
       "n_text_overlaps": 0,
       "text_overlaps": [],
       "n_text_outside": 0,
@@ -27,12 +27,12 @@
       "name": "fig2_ieee14_congested",
       "png": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig2_ieee14_congested.png",
       "pdf": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig2_ieee14_congested.pdf",
-      "png_bytes": 377322,
-      "pdf_bytes": 19405,
+      "png_bytes": 411118,
+      "pdf_bytes": 53658,
       "ok": true
     },
     {
-      "n_texts": 93,
+      "n_texts": 98,
       "n_text_overlaps": 0,
       "text_overlaps": [],
       "n_text_outside": 0,
@@ -42,12 +42,12 @@
       "name": "fig3_sensitivity",
       "png": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig3_sensitivity.png",
       "pdf": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig3_sensitivity.pdf",
-      "png_bytes": 479702,
-      "pdf_bytes": 38842,
+      "png_bytes": 619095,
+      "pdf_bytes": 76778,
       "ok": true
     },
     {
-      "n_texts": 52,
+      "n_texts": 58,
       "n_text_overlaps": 0,
       "text_overlaps": [],
       "n_text_outside": 0,
@@ -57,12 +57,12 @@
       "name": "fig4_risk_50d",
       "png": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig4_risk_50d.png",
       "pdf": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig4_risk_50d.pdf",
-      "png_bytes": 251566,
-      "pdf_bytes": 19760,
+      "png_bytes": 392389,
+      "pdf_bytes": 69655,
       "ok": true
     },
     {
-      "n_texts": 51,
+      "n_texts": 69,
       "n_text_overlaps": 0,
       "text_overlaps": [],
       "n_text_outside": 0,
@@ -72,8 +72,8 @@
       "name": "fig5_ieee39",
       "png": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig5_ieee39.png",
       "pdf": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\paper_final\\figures_en\\fig5_ieee39.pdf",
-      "png_bytes": 255623,
-      "pdf_bytes": 17729,
+      "png_bytes": 297492,
+      "pdf_bytes": 54156,
       "ok": true
     }
   ],
@@ -82,6 +82,13 @@
     "issues": [],
     "max_abs_error": 0.0,
     "ok": true
+  },
+  "style": {
+    "canvas_cm": 17.5,
+    "font": "Times New Roman",
+    "dpi": 600,
+    "palette": "pastel fill + same-hue accent (SCI 科研配色 reference sheets)",
+    "generator": "v70_lcc_v4/plot_paper_figs_pro.py"
   },
   "ok": true
 }

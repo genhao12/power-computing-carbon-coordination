@@ -1,0 +1,5 @@
+﻿case,max_wait_h,failed,error,budget_reduction,carbon_cap_t,E_ref_t,curtailment_mwh,curtailment_candidate_mwh,curtailment_feedback_mwh,emissions_t,batch_completion_rate,tasks_on_time_rate,batch_dropped_mwh,ac_feasible,ac_final_insecure_slots,fallback_count,carbon_cap_status,scheduling_feasible,total_cost_cny,runtime_s
+a2_interface,0,True,day-ahead infeasible,,,,,,,,,,,,,,,,,
+a2_interface,1,False,,0.03,1571.0593691808815,1619.6488342070943,283.35712330307825,51.89503962375074,273.6371233030783,1572.689467113315,1.0,1.0,0,True,0,0,over,True,197215.01021511256,124.99384260177612
+a2_interface,2,False,,0.03,1558.8935227481604,1607.1067244826397,268.414774902646,51.89503962375075,258.6947749026459,1560.5510040228096,1.0,1.0,0,True,0,0,over,True,194525.79941735428,67.11818838119507
+a2_interface,4,False,,0.03,1561.461712036805,1609.7543423059847,258.77931180873594,51.89503962375075,249.05931180873597,1564.6508089940185,1.0,1.0,0,True,0,0,over,True,193266.20440846522,84.89814901351929

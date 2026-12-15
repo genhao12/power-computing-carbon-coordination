@@ -1,0 +1,6897 @@
+{
+  "total": 1378,
+  "passed": 1378,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "E1 results exist",
+      "passed": true,
+      "detail": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\v70_lcc_v5\\E1_2023-03-27"
+    },
+    {
+      "check": "E1_2023-03-27 reference finite",
+      "passed": true,
+      "detail": "E_ref=2542.418586166447 cap=2466.1460285814533"
+    },
+    {
+      "check": "E1_2023-03-27 group A_fixed_task cap",
+      "passed": true,
+      "detail": "cap=2466.1460285814533"
+    },
+    {
+      "check": "E1_2023-03-27/A_fixed_task metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E1_2023-03-27/A_fixed_task slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E1_2023-03-27/A_fixed_task per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=137.060634 total=137.060634"
+    },
+    {
+      "check": "E1_2023-03-27/A_fixed_task staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E1_2023-03-27/A_fixed_task executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E1_2023-03-27/A_fixed_task tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E1_2023-03-27 group B_flexible_locked_schedule cap",
+      "passed": true,
+      "detail": "cap=2466.1460285814533"
+    },
+    {
+      "check": "E1_2023-03-27/B_flexible_locked_schedule metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E1_2023-03-27/B_flexible_locked_schedule slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E1_2023-03-27/B_flexible_locked_schedule per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=153.385071 total=153.385071"
+    },
+    {
+      "check": "E1_2023-03-27/B_flexible_locked_schedule staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E1_2023-03-27/B_flexible_locked_schedule executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E1_2023-03-27/B_flexible_locked_schedule tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E1_2023-03-27 group C_full_linkage cap",
+      "passed": true,
+      "detail": "cap=2466.1460285814533"
+    },
+    {
+      "check": "E1_2023-03-27/C_full_linkage metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E1_2023-03-27/C_full_linkage slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E1_2023-03-27/C_full_linkage per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=174.200022 total=174.200022"
+    },
+    {
+      "check": "E1_2023-03-27/C_full_linkage staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E1_2023-03-27/C_full_linkage executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E1_2023-03-27/C_full_linkage tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E1_2023-03-27 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2466.146, 2466.146, 2466.146]"
+    },
+    {
+      "check": "E2 results exist",
+      "passed": true,
+      "detail": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\results\\v70_lcc_v5\\E2_2023-12-19"
+    },
+    {
+      "check": "E2_2023-12-19 reference finite",
+      "passed": true,
+      "detail": "E_ref=2416.1412607207594 cap=2343.657022899137"
+    },
+    {
+      "check": "E2_2023-12-19 group A_fixed_task cap",
+      "passed": true,
+      "detail": "cap=2343.657022899137"
+    },
+    {
+      "check": "E2_2023-12-19/A_fixed_task metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E2_2023-12-19/A_fixed_task slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E2_2023-12-19/A_fixed_task per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=34.850179 total=34.850179"
+    },
+    {
+      "check": "E2_2023-12-19/A_fixed_task staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E2_2023-12-19/A_fixed_task executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E2_2023-12-19/A_fixed_task tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E2_2023-12-19 group B_flexible_locked_schedule cap",
+      "passed": true,
+      "detail": "cap=2343.657022899137"
+    },
+    {
+      "check": "E2_2023-12-19/B_flexible_locked_schedule metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E2_2023-12-19/B_flexible_locked_schedule slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E2_2023-12-19/B_flexible_locked_schedule per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=35.046252 total=35.046252"
+    },
+    {
+      "check": "E2_2023-12-19/B_flexible_locked_schedule staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E2_2023-12-19/B_flexible_locked_schedule executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E2_2023-12-19/B_flexible_locked_schedule tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E2_2023-12-19 group C_full_linkage cap",
+      "passed": true,
+      "detail": "cap=2343.657022899137"
+    },
+    {
+      "check": "E2_2023-12-19/C_full_linkage metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E2_2023-12-19/C_full_linkage slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E2_2023-12-19/C_full_linkage per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=30.768411 total=30.768411"
+    },
+    {
+      "check": "E2_2023-12-19/C_full_linkage staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E2_2023-12-19/C_full_linkage executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E2_2023-12-19/C_full_linkage tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E2_2023-12-19 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2343.657, 2343.657, 2343.657]"
+    },
+    {
+      "check": "E3 50-day directories",
+      "passed": true,
+      "detail": "found=50"
+    },
+    {
+      "check": "2023-01-04 reference finite",
+      "passed": true,
+      "detail": "E_ref=2529.797172806851 cap=2453.9032576226455"
+    },
+    {
+      "check": "2023-01-04 group A cap",
+      "passed": true,
+      "detail": "cap=2453.9032576226455"
+    },
+    {
+      "check": "2023-01-04/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-04/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-04/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.433777 total=4.433777"
+    },
+    {
+      "check": "2023-01-04/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-04/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-04/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-04 group B cap",
+      "passed": true,
+      "detail": "cap=2453.9032576226455"
+    },
+    {
+      "check": "2023-01-04/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-04/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-04/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.474363 total=4.474363"
+    },
+    {
+      "check": "2023-01-04/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-04/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-04/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-04 group C cap",
+      "passed": true,
+      "detail": "cap=2453.9032576226455"
+    },
+    {
+      "check": "2023-01-04/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-04/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-04/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.535757 total=4.535757"
+    },
+    {
+      "check": "2023-01-04/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-04/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-04/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-04 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2453.903, 2453.903, 2453.903]"
+    },
+    {
+      "check": "2023-01-11 reference finite",
+      "passed": true,
+      "detail": "E_ref=2490.430770011455 cap=2415.7178469111113"
+    },
+    {
+      "check": "2023-01-11 group A cap",
+      "passed": true,
+      "detail": "cap=2415.7178469111113"
+    },
+    {
+      "check": "2023-01-11/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-11/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-11/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=49.398295 total=49.398295"
+    },
+    {
+      "check": "2023-01-11/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-11/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-11/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-11 group B cap",
+      "passed": true,
+      "detail": "cap=2415.7178469111113"
+    },
+    {
+      "check": "2023-01-11/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-11/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-11/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=48.059288 total=48.059288"
+    },
+    {
+      "check": "2023-01-11/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-11/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-11/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-11 group C cap",
+      "passed": true,
+      "detail": "cap=2415.7178469111113"
+    },
+    {
+      "check": "2023-01-11/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-11/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-11/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=56.813950 total=56.813950"
+    },
+    {
+      "check": "2023-01-11/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-11/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-11/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-11 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2415.718, 2415.718, 2415.718]"
+    },
+    {
+      "check": "2023-01-14 reference finite",
+      "passed": true,
+      "detail": "E_ref=2578.5223816624775 cap=2501.166710212603"
+    },
+    {
+      "check": "2023-01-14 group A cap",
+      "passed": true,
+      "detail": "cap=2501.166710212603"
+    },
+    {
+      "check": "2023-01-14/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-14/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-14/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=38.712022 total=38.712022"
+    },
+    {
+      "check": "2023-01-14/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-14/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-14/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-14 group B cap",
+      "passed": true,
+      "detail": "cap=2501.166710212603"
+    },
+    {
+      "check": "2023-01-14/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-14/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-14/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=38.663696 total=38.663696"
+    },
+    {
+      "check": "2023-01-14/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-14/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-14/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-14 group C cap",
+      "passed": true,
+      "detail": "cap=2501.166710212603"
+    },
+    {
+      "check": "2023-01-14/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-14/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-14/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=36.353466 total=36.353466"
+    },
+    {
+      "check": "2023-01-14/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-14/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-14/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-14 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2501.167, 2501.167, 2501.167]"
+    },
+    {
+      "check": "2023-01-19 reference finite",
+      "passed": true,
+      "detail": "E_ref=1492.907445640897 cap=1448.1202222716702"
+    },
+    {
+      "check": "2023-01-19 group A cap",
+      "passed": true,
+      "detail": "cap=1448.1202222716702"
+    },
+    {
+      "check": "2023-01-19/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-19/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-19/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=26.624282 total=26.624282"
+    },
+    {
+      "check": "2023-01-19/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-19/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-19/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-19 group B cap",
+      "passed": true,
+      "detail": "cap=1448.1202222716702"
+    },
+    {
+      "check": "2023-01-19/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-19/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-19/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=26.539202 total=26.539202"
+    },
+    {
+      "check": "2023-01-19/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-19/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-19/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-19 group C cap",
+      "passed": true,
+      "detail": "cap=1448.1202222716702"
+    },
+    {
+      "check": "2023-01-19/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-19/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-19/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=26.796651 total=26.796651"
+    },
+    {
+      "check": "2023-01-19/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-19/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-19/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-19 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[1448.12, 1448.12, 1448.12]"
+    },
+    {
+      "check": "2023-01-20 reference finite",
+      "passed": true,
+      "detail": "E_ref=2070.863966094587 cap=2008.7380471117492"
+    },
+    {
+      "check": "2023-01-20 group A cap",
+      "passed": true,
+      "detail": "cap=2008.7380471117492"
+    },
+    {
+      "check": "2023-01-20/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-20/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-20/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=5.891483 total=5.891483"
+    },
+    {
+      "check": "2023-01-20/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-20/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-20/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-20 group B cap",
+      "passed": true,
+      "detail": "cap=2008.7380471117492"
+    },
+    {
+      "check": "2023-01-20/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-20/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-20/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=5.837669 total=5.837669"
+    },
+    {
+      "check": "2023-01-20/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-20/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-20/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-20 group C cap",
+      "passed": true,
+      "detail": "cap=2008.7380471117492"
+    },
+    {
+      "check": "2023-01-20/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-20/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-01-20/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=5.799876 total=5.799876"
+    },
+    {
+      "check": "2023-01-20/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-20/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-01-20/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-01-20 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2008.738, 2008.738, 2008.738]"
+    },
+    {
+      "check": "2023-02-08 reference finite",
+      "passed": true,
+      "detail": "E_ref=2794.687208036489 cap=2710.8465917953945"
+    },
+    {
+      "check": "2023-02-08 group A cap",
+      "passed": true,
+      "detail": "cap=2710.8465917953945"
+    },
+    {
+      "check": "2023-02-08/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-08/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-02-08/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=61.473667 total=61.473667"
+    },
+    {
+      "check": "2023-02-08/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-08/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-08/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-02-08 group B cap",
+      "passed": true,
+      "detail": "cap=2710.8465917953945"
+    },
+    {
+      "check": "2023-02-08/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-08/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-02-08/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=56.080179 total=56.080179"
+    },
+    {
+      "check": "2023-02-08/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-08/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-08/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-02-08 group C cap",
+      "passed": true,
+      "detail": "cap=2710.8465917953945"
+    },
+    {
+      "check": "2023-02-08/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-08/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-02-08/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=68.996080 total=68.996080"
+    },
+    {
+      "check": "2023-02-08/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-08/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-08/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-02-08 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2710.847, 2710.847, 2710.847]"
+    },
+    {
+      "check": "2023-02-09 reference finite",
+      "passed": true,
+      "detail": "E_ref=2693.9216894978313 cap=2613.1040388128963"
+    },
+    {
+      "check": "2023-02-09 group A cap",
+      "passed": true,
+      "detail": "cap=2613.1040388128963"
+    },
+    {
+      "check": "2023-02-09/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-09/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-02-09/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.606964 total=3.606964"
+    },
+    {
+      "check": "2023-02-09/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-09/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-09/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-02-09 group B cap",
+      "passed": true,
+      "detail": "cap=2613.1040388128963"
+    },
+    {
+      "check": "2023-02-09/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-09/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-02-09/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.648422 total=3.648422"
+    },
+    {
+      "check": "2023-02-09/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-09/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-09/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-02-09 group C cap",
+      "passed": true,
+      "detail": "cap=2613.1040388128963"
+    },
+    {
+      "check": "2023-02-09/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-09/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-02-09/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.689923 total=3.689923"
+    },
+    {
+      "check": "2023-02-09/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-09/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-09/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-02-09 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2613.104, 2613.104, 2613.104]"
+    },
+    {
+      "check": "2023-02-12 reference finite",
+      "passed": true,
+      "detail": "E_ref=2403.4941024613972 cap=2331.3892793875552"
+    },
+    {
+      "check": "2023-02-12 group A cap",
+      "passed": true,
+      "detail": "cap=2331.3892793875552"
+    },
+    {
+      "check": "2023-02-12/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-12/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-02-12/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=2.883066 total=2.883066"
+    },
+    {
+      "check": "2023-02-12/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-12/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-12/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-02-12 group B cap",
+      "passed": true,
+      "detail": "cap=2331.3892793875552"
+    },
+    {
+      "check": "2023-02-12/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-12/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-02-12/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=2.863052 total=2.863052"
+    },
+    {
+      "check": "2023-02-12/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-12/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-12/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-02-12 group C cap",
+      "passed": true,
+      "detail": "cap=2331.3892793875552"
+    },
+    {
+      "check": "2023-02-12/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-12/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-02-12/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=2.864780 total=2.864780"
+    },
+    {
+      "check": "2023-02-12/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-12/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-02-12/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-02-12 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2331.389, 2331.389, 2331.389]"
+    },
+    {
+      "check": "2023-12-17 reference finite",
+      "passed": true,
+      "detail": "E_ref=2217.2073229685575 cap=2150.6911032795006"
+    },
+    {
+      "check": "2023-12-17 group A cap",
+      "passed": true,
+      "detail": "cap=2150.6911032795006"
+    },
+    {
+      "check": "2023-12-17/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-17/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-17/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.398636 total=3.398636"
+    },
+    {
+      "check": "2023-12-17/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-17/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-17/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-17 group B cap",
+      "passed": true,
+      "detail": "cap=2150.6911032795006"
+    },
+    {
+      "check": "2023-12-17/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-17/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-17/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.324321 total=3.324321"
+    },
+    {
+      "check": "2023-12-17/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-17/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-17/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-17 group C cap",
+      "passed": true,
+      "detail": "cap=2150.6911032795006"
+    },
+    {
+      "check": "2023-12-17/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-17/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-17/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.501494 total=3.501494"
+    },
+    {
+      "check": "2023-12-17/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-17/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-17/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-17 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2150.691, 2150.691, 2150.691]"
+    },
+    {
+      "check": "2023-12-19 reference finite",
+      "passed": true,
+      "detail": "E_ref=2416.1412607207594 cap=2343.657022899137"
+    },
+    {
+      "check": "2023-12-19 group A cap",
+      "passed": true,
+      "detail": "cap=2343.657022899137"
+    },
+    {
+      "check": "2023-12-19/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-19/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-19/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=34.850179 total=34.850179"
+    },
+    {
+      "check": "2023-12-19/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-19/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-19/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-19 group B cap",
+      "passed": true,
+      "detail": "cap=2343.657022899137"
+    },
+    {
+      "check": "2023-12-19/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-19/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-19/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=35.046252 total=35.046252"
+    },
+    {
+      "check": "2023-12-19/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-19/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-19/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-19 group C cap",
+      "passed": true,
+      "detail": "cap=2343.657022899137"
+    },
+    {
+      "check": "2023-12-19/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-19/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-19/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=30.768411 total=30.768411"
+    },
+    {
+      "check": "2023-12-19/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-19/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-19/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-19 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2343.657, 2343.657, 2343.657]"
+    },
+    {
+      "check": "2023-12-24 reference finite",
+      "passed": true,
+      "detail": "E_ref=1990.9420973312533 cap=1931.2138344113157"
+    },
+    {
+      "check": "2023-12-24 group A cap",
+      "passed": true,
+      "detail": "cap=1931.2138344113157"
+    },
+    {
+      "check": "2023-12-24/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-24/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-24/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.786591 total=3.786591"
+    },
+    {
+      "check": "2023-12-24/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-24/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-24/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-24 group B cap",
+      "passed": true,
+      "detail": "cap=1931.2138344113157"
+    },
+    {
+      "check": "2023-12-24/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-24/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-24/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.814830 total=3.814830"
+    },
+    {
+      "check": "2023-12-24/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-24/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-24/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-24 group C cap",
+      "passed": true,
+      "detail": "cap=1931.2138344113157"
+    },
+    {
+      "check": "2023-12-24/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-24/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-24/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.811802 total=3.811802"
+    },
+    {
+      "check": "2023-12-24/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-24/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-24/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-24 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[1931.214, 1931.214, 1931.214]"
+    },
+    {
+      "check": "2023-12-31 reference finite",
+      "passed": true,
+      "detail": "E_ref=2353.133084589536 cap=2282.53909205185"
+    },
+    {
+      "check": "2023-12-31 group A cap",
+      "passed": true,
+      "detail": "cap=2282.53909205185"
+    },
+    {
+      "check": "2023-12-31/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-31/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-31/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=77.078256 total=77.078256"
+    },
+    {
+      "check": "2023-12-31/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-31/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-31/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-31 group B cap",
+      "passed": true,
+      "detail": "cap=2282.53909205185"
+    },
+    {
+      "check": "2023-12-31/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-31/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-31/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=80.640849 total=80.640849"
+    },
+    {
+      "check": "2023-12-31/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-31/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-31/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-31 group C cap",
+      "passed": true,
+      "detail": "cap=2282.53909205185"
+    },
+    {
+      "check": "2023-12-31/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-31/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-12-31/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=85.272802 total=85.272802"
+    },
+    {
+      "check": "2023-12-31/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-31/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-12-31/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-12-31 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2282.539, 2282.539, 2282.539]"
+    },
+    {
+      "check": "2023-03-02 reference finite",
+      "passed": true,
+      "detail": "E_ref=1824.3287205508436 cap=1769.5988589343183"
+    },
+    {
+      "check": "2023-03-02 group A cap",
+      "passed": true,
+      "detail": "cap=1769.5988589343183"
+    },
+    {
+      "check": "2023-03-02/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-02/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-02/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.388699 total=4.388699"
+    },
+    {
+      "check": "2023-03-02/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-02/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-02/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-02 group B cap",
+      "passed": true,
+      "detail": "cap=1769.5988589343183"
+    },
+    {
+      "check": "2023-03-02/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-02/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-02/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.441787 total=4.441787"
+    },
+    {
+      "check": "2023-03-02/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-02/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-02/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-02 group C cap",
+      "passed": true,
+      "detail": "cap=1769.5988589343183"
+    },
+    {
+      "check": "2023-03-02/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-02/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-02/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.551800 total=4.551800"
+    },
+    {
+      "check": "2023-03-02/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-02/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-02/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-02 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[1769.599, 1769.599, 1769.599]"
+    },
+    {
+      "check": "2023-03-17 reference finite",
+      "passed": true,
+      "detail": "E_ref=2623.8450468973415 cap=2545.129695490421"
+    },
+    {
+      "check": "2023-03-17 group A cap",
+      "passed": true,
+      "detail": "cap=2545.129695490421"
+    },
+    {
+      "check": "2023-03-17/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-17/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-17/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.316192 total=4.316192"
+    },
+    {
+      "check": "2023-03-17/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-17/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-17/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-17 group B cap",
+      "passed": true,
+      "detail": "cap=2545.129695490421"
+    },
+    {
+      "check": "2023-03-17/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-17/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-17/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.158174 total=4.158174"
+    },
+    {
+      "check": "2023-03-17/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-17/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-17/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-17 group C cap",
+      "passed": true,
+      "detail": "cap=2545.129695490421"
+    },
+    {
+      "check": "2023-03-17/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-17/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-17/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.334307 total=4.334307"
+    },
+    {
+      "check": "2023-03-17/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-17/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-17/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-17 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2545.13, 2545.13, 2545.13]"
+    },
+    {
+      "check": "2023-03-19 reference finite",
+      "passed": true,
+      "detail": "E_ref=2748.3792963789506 cap=2665.927917487582"
+    },
+    {
+      "check": "2023-03-19 group A cap",
+      "passed": true,
+      "detail": "cap=2665.927917487582"
+    },
+    {
+      "check": "2023-03-19/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-19/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-19/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=55.322535 total=55.322535"
+    },
+    {
+      "check": "2023-03-19/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-19/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-19/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-19 group B cap",
+      "passed": true,
+      "detail": "cap=2665.927917487582"
+    },
+    {
+      "check": "2023-03-19/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-19/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-19/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=55.486339 total=55.486339"
+    },
+    {
+      "check": "2023-03-19/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-19/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-19/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-19 group C cap",
+      "passed": true,
+      "detail": "cap=2665.927917487582"
+    },
+    {
+      "check": "2023-03-19/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-19/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-19/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=58.440184 total=58.440184"
+    },
+    {
+      "check": "2023-03-19/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-19/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-19/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-19 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2665.928, 2665.928, 2665.928]"
+    },
+    {
+      "check": "2023-03-26 reference finite",
+      "passed": true,
+      "detail": "E_ref=2491.2595685117726 cap=2416.5217814564194"
+    },
+    {
+      "check": "2023-03-26 group A cap",
+      "passed": true,
+      "detail": "cap=2416.5217814564194"
+    },
+    {
+      "check": "2023-03-26/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-26/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-26/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.406273 total=4.406273"
+    },
+    {
+      "check": "2023-03-26/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-26/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-26/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-26 group B cap",
+      "passed": true,
+      "detail": "cap=2416.5217814564194"
+    },
+    {
+      "check": "2023-03-26/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-26/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-26/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.411651 total=4.411651"
+    },
+    {
+      "check": "2023-03-26/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-26/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-26/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-26 group C cap",
+      "passed": true,
+      "detail": "cap=2416.5217814564194"
+    },
+    {
+      "check": "2023-03-26/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-26/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-26/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.640735 total=4.640735"
+    },
+    {
+      "check": "2023-03-26/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-26/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-26/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-26 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2416.522, 2416.522, 2416.522]"
+    },
+    {
+      "check": "2023-03-27 reference finite",
+      "passed": true,
+      "detail": "E_ref=2542.418586166447 cap=2466.1460285814533"
+    },
+    {
+      "check": "2023-03-27 group A cap",
+      "passed": true,
+      "detail": "cap=2466.1460285814533"
+    },
+    {
+      "check": "2023-03-27/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-27/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-27/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=137.060634 total=137.060634"
+    },
+    {
+      "check": "2023-03-27/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-27/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-27/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-27 group B cap",
+      "passed": true,
+      "detail": "cap=2466.1460285814533"
+    },
+    {
+      "check": "2023-03-27/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-27/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-27/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=153.385071 total=153.385071"
+    },
+    {
+      "check": "2023-03-27/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-27/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-27/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-27 group C cap",
+      "passed": true,
+      "detail": "cap=2466.1460285814533"
+    },
+    {
+      "check": "2023-03-27/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-27/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-27/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=174.200022 total=174.200022"
+    },
+    {
+      "check": "2023-03-27/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-27/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-27/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-27 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2466.146, 2466.146, 2466.146]"
+    },
+    {
+      "check": "2023-03-30 reference finite",
+      "passed": true,
+      "detail": "E_ref=2669.1676758451144 cap=2589.092645569761"
+    },
+    {
+      "check": "2023-03-30 group A cap",
+      "passed": true,
+      "detail": "cap=2589.092645569761"
+    },
+    {
+      "check": "2023-03-30/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-30/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-30/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=137.017284 total=137.017284"
+    },
+    {
+      "check": "2023-03-30/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-30/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-30/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-30 group B cap",
+      "passed": true,
+      "detail": "cap=2589.092645569761"
+    },
+    {
+      "check": "2023-03-30/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-30/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-30/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=135.868038 total=135.868038"
+    },
+    {
+      "check": "2023-03-30/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-30/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-30/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-30 group C cap",
+      "passed": true,
+      "detail": "cap=2589.092645569761"
+    },
+    {
+      "check": "2023-03-30/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-30/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-03-30/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=146.945575 total=146.945575"
+    },
+    {
+      "check": "2023-03-30/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-30/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-03-30/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-03-30 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2589.093, 2589.093, 2589.093]"
+    },
+    {
+      "check": "2023-04-10 reference finite",
+      "passed": true,
+      "detail": "E_ref=826.060516241523 cap=801.2787007542773"
+    },
+    {
+      "check": "2023-04-10 group A cap",
+      "passed": true,
+      "detail": "cap=801.2787007542773"
+    },
+    {
+      "check": "2023-04-10/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-10/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-04-10/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=155.513665 total=155.513665"
+    },
+    {
+      "check": "2023-04-10/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-10/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-10/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-04-10 group B cap",
+      "passed": true,
+      "detail": "cap=801.2787007542773"
+    },
+    {
+      "check": "2023-04-10/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-10/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-04-10/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=157.825971 total=157.825971"
+    },
+    {
+      "check": "2023-04-10/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-10/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-10/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-04-10 group C cap",
+      "passed": true,
+      "detail": "cap=801.2787007542773"
+    },
+    {
+      "check": "2023-04-10/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-10/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-04-10/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=155.568536 total=155.568536"
+    },
+    {
+      "check": "2023-04-10/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-10/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-10/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-04-10 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[801.279, 801.279, 801.279]"
+    },
+    {
+      "check": "2023-04-21 reference finite",
+      "passed": true,
+      "detail": "E_ref=2708.837860831755 cap=2627.572725006802"
+    },
+    {
+      "check": "2023-04-21 group A cap",
+      "passed": true,
+      "detail": "cap=2627.572725006802"
+    },
+    {
+      "check": "2023-04-21/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-21/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-04-21/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=45.630362 total=45.630362"
+    },
+    {
+      "check": "2023-04-21/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-21/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-21/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-04-21 group B cap",
+      "passed": true,
+      "detail": "cap=2627.572725006802"
+    },
+    {
+      "check": "2023-04-21/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-21/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-04-21/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=45.611570 total=45.611570"
+    },
+    {
+      "check": "2023-04-21/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-21/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-21/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-04-21 group C cap",
+      "passed": true,
+      "detail": "cap=2627.572725006802"
+    },
+    {
+      "check": "2023-04-21/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-21/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-04-21/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=45.930574 total=45.930574"
+    },
+    {
+      "check": "2023-04-21/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-21/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-21/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-04-21 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2627.573, 2627.573, 2627.573]"
+    },
+    {
+      "check": "2023-04-25 reference finite",
+      "passed": true,
+      "detail": "E_ref=1720.4064284125377 cap=1668.7942355601615"
+    },
+    {
+      "check": "2023-04-25 group A cap",
+      "passed": true,
+      "detail": "cap=1668.7942355601615"
+    },
+    {
+      "check": "2023-04-25/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-25/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-04-25/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=37.130746 total=37.130746"
+    },
+    {
+      "check": "2023-04-25/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-25/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-25/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-04-25 group B cap",
+      "passed": true,
+      "detail": "cap=1668.7942355601615"
+    },
+    {
+      "check": "2023-04-25/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-25/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-04-25/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=37.042945 total=37.042945"
+    },
+    {
+      "check": "2023-04-25/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-25/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-25/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-04-25 group C cap",
+      "passed": true,
+      "detail": "cap=1668.7942355601615"
+    },
+    {
+      "check": "2023-04-25/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-25/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-04-25/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=37.255500 total=37.255500"
+    },
+    {
+      "check": "2023-04-25/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-25/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-04-25/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-04-25 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[1668.794, 1668.794, 1668.794]"
+    },
+    {
+      "check": "2023-05-08 reference finite",
+      "passed": true,
+      "detail": "E_ref=2790.1898620122047 cap=2706.4841661518385"
+    },
+    {
+      "check": "2023-05-08 group A cap",
+      "passed": true,
+      "detail": "cap=2706.4841661518385"
+    },
+    {
+      "check": "2023-05-08/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-08/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-08/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=194.388147 total=194.388147"
+    },
+    {
+      "check": "2023-05-08/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-08/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-08/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-08 group B cap",
+      "passed": true,
+      "detail": "cap=2706.4841661518385"
+    },
+    {
+      "check": "2023-05-08/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-08/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-08/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=196.068795 total=196.068795"
+    },
+    {
+      "check": "2023-05-08/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-08/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-08/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-08 group C cap",
+      "passed": true,
+      "detail": "cap=2706.4841661518385"
+    },
+    {
+      "check": "2023-05-08/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-08/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-08/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=205.571741 total=205.571741"
+    },
+    {
+      "check": "2023-05-08/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-08/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-08/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-08 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2706.484, 2706.484, 2706.484]"
+    },
+    {
+      "check": "2023-05-21 reference finite",
+      "passed": true,
+      "detail": "E_ref=2462.6875657381142 cap=2388.8069387659707"
+    },
+    {
+      "check": "2023-05-21 group A cap",
+      "passed": true,
+      "detail": "cap=2388.8069387659707"
+    },
+    {
+      "check": "2023-05-21/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-21/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-21/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.439068 total=4.439068"
+    },
+    {
+      "check": "2023-05-21/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-21/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-21/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-21 group B cap",
+      "passed": true,
+      "detail": "cap=2388.8069387659707"
+    },
+    {
+      "check": "2023-05-21/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-21/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-21/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.285214 total=4.285214"
+    },
+    {
+      "check": "2023-05-21/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-21/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-21/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-21 group C cap",
+      "passed": true,
+      "detail": "cap=2388.8069387659707"
+    },
+    {
+      "check": "2023-05-21/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-21/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-21/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.418395 total=4.418395"
+    },
+    {
+      "check": "2023-05-21/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-21/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-21/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-21 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2388.807, 2388.807, 2388.807]"
+    },
+    {
+      "check": "2023-05-22 reference finite",
+      "passed": true,
+      "detail": "E_ref=2493.5198799165473 cap=2418.7142835190507"
+    },
+    {
+      "check": "2023-05-22 group A cap",
+      "passed": true,
+      "detail": "cap=2418.7142835190507"
+    },
+    {
+      "check": "2023-05-22/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-22/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-22/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=19.606552 total=19.606552"
+    },
+    {
+      "check": "2023-05-22/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-22/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-22/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-22 group B cap",
+      "passed": true,
+      "detail": "cap=2418.7142835190507"
+    },
+    {
+      "check": "2023-05-22/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-22/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-22/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=26.408595 total=26.408595"
+    },
+    {
+      "check": "2023-05-22/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-22/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-22/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-22 group C cap",
+      "passed": true,
+      "detail": "cap=2418.7142835190507"
+    },
+    {
+      "check": "2023-05-22/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-22/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-22/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=26.894297 total=26.894297"
+    },
+    {
+      "check": "2023-05-22/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-22/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-22/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-22 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2418.714, 2418.714, 2418.714]"
+    },
+    {
+      "check": "2023-05-25 reference finite",
+      "passed": true,
+      "detail": "E_ref=1975.5451363735851 cap=1916.2787822823775"
+    },
+    {
+      "check": "2023-05-25 group A cap",
+      "passed": true,
+      "detail": "cap=1916.2787822823775"
+    },
+    {
+      "check": "2023-05-25/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-25/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-25/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=18.878826 total=18.878826"
+    },
+    {
+      "check": "2023-05-25/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-25/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-25/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-25 group B cap",
+      "passed": true,
+      "detail": "cap=1916.2787822823775"
+    },
+    {
+      "check": "2023-05-25/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-25/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-25/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=16.311572 total=16.311572"
+    },
+    {
+      "check": "2023-05-25/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-25/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-25/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-25 group C cap",
+      "passed": true,
+      "detail": "cap=1916.2787822823775"
+    },
+    {
+      "check": "2023-05-25/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-25/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-05-25/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=16.616989 total=16.616989"
+    },
+    {
+      "check": "2023-05-25/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-25/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-05-25/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-05-25 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[1916.279, 1916.279, 1916.279]"
+    },
+    {
+      "check": "2023-06-17 reference finite",
+      "passed": true,
+      "detail": "E_ref=2340.242475292076 cap=2270.0352010333136"
+    },
+    {
+      "check": "2023-06-17 group A cap",
+      "passed": true,
+      "detail": "cap=2270.0352010333136"
+    },
+    {
+      "check": "2023-06-17/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-17/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-06-17/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=16.430680 total=16.430680"
+    },
+    {
+      "check": "2023-06-17/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-17/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-17/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-06-17 group B cap",
+      "passed": true,
+      "detail": "cap=2270.0352010333136"
+    },
+    {
+      "check": "2023-06-17/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-17/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-06-17/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=16.421563 total=16.421563"
+    },
+    {
+      "check": "2023-06-17/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-17/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-17/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-06-17 group C cap",
+      "passed": true,
+      "detail": "cap=2270.0352010333136"
+    },
+    {
+      "check": "2023-06-17/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-17/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-06-17/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=16.501090 total=16.501090"
+    },
+    {
+      "check": "2023-06-17/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-17/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-17/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-06-17 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2270.035, 2270.035, 2270.035]"
+    },
+    {
+      "check": "2023-06-27 reference finite",
+      "passed": true,
+      "detail": "E_ref=2195.2930452046603 cap=2129.4342538485203"
+    },
+    {
+      "check": "2023-06-27 group A cap",
+      "passed": true,
+      "detail": "cap=2129.4342538485203"
+    },
+    {
+      "check": "2023-06-27/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-27/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-06-27/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.569137 total=4.569137"
+    },
+    {
+      "check": "2023-06-27/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-27/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-27/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-06-27 group B cap",
+      "passed": true,
+      "detail": "cap=2129.4342538485203"
+    },
+    {
+      "check": "2023-06-27/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-27/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-06-27/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.612339 total=4.612339"
+    },
+    {
+      "check": "2023-06-27/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-27/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-27/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-06-27 group C cap",
+      "passed": true,
+      "detail": "cap=2129.4342538485203"
+    },
+    {
+      "check": "2023-06-27/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-27/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-06-27/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.818523 total=4.818523"
+    },
+    {
+      "check": "2023-06-27/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-27/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-06-27/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-06-27 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2129.434, 2129.434, 2129.434]"
+    },
+    {
+      "check": "2023-07-01 reference finite",
+      "passed": true,
+      "detail": "E_ref=2118.3285464732985 cap=2054.7786900790993"
+    },
+    {
+      "check": "2023-07-01 group A cap",
+      "passed": true,
+      "detail": "cap=2054.7786900790993"
+    },
+    {
+      "check": "2023-07-01/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-01/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-01/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=5.201434 total=5.201434"
+    },
+    {
+      "check": "2023-07-01/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-01/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-01/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-01 group B cap",
+      "passed": true,
+      "detail": "cap=2054.7786900790993"
+    },
+    {
+      "check": "2023-07-01/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-01/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-01/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=5.053699 total=5.053699"
+    },
+    {
+      "check": "2023-07-01/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-01/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-01/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-01 group C cap",
+      "passed": true,
+      "detail": "cap=2054.7786900790993"
+    },
+    {
+      "check": "2023-07-01/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-01/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-01/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=5.146542 total=5.146542"
+    },
+    {
+      "check": "2023-07-01/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-01/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-01/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-01 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2054.779, 2054.779, 2054.779]"
+    },
+    {
+      "check": "2023-07-04 reference finite",
+      "passed": true,
+      "detail": "E_ref=2055.9887050375346 cap=1994.3090438864085"
+    },
+    {
+      "check": "2023-07-04 group A cap",
+      "passed": true,
+      "detail": "cap=1994.3090438864085"
+    },
+    {
+      "check": "2023-07-04/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-04/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-04/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.918820 total=4.918820"
+    },
+    {
+      "check": "2023-07-04/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-04/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-04/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-04 group B cap",
+      "passed": true,
+      "detail": "cap=1994.3090438864085"
+    },
+    {
+      "check": "2023-07-04/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-04/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-04/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=5.004561 total=5.004561"
+    },
+    {
+      "check": "2023-07-04/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-04/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-04/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-04 group C cap",
+      "passed": true,
+      "detail": "cap=1994.3090438864085"
+    },
+    {
+      "check": "2023-07-04/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-04/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-04/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=5.157343 total=5.157343"
+    },
+    {
+      "check": "2023-07-04/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-04/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-04/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-04 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[1994.309, 1994.309, 1994.309]"
+    },
+    {
+      "check": "2023-07-06 reference finite",
+      "passed": true,
+      "detail": "E_ref=2116.4440908541774 cap=2052.9507681285518"
+    },
+    {
+      "check": "2023-07-06 group A cap",
+      "passed": true,
+      "detail": "cap=2052.9507681285518"
+    },
+    {
+      "check": "2023-07-06/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-06/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-06/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=15.086358 total=15.086358"
+    },
+    {
+      "check": "2023-07-06/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-06/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-06/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-06 group B cap",
+      "passed": true,
+      "detail": "cap=2052.9507681285518"
+    },
+    {
+      "check": "2023-07-06/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-06/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-06/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=15.059922 total=15.059922"
+    },
+    {
+      "check": "2023-07-06/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-06/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-06/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-06 group C cap",
+      "passed": true,
+      "detail": "cap=2052.9507681285518"
+    },
+    {
+      "check": "2023-07-06/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-06/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-06/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=15.237384 total=15.237384"
+    },
+    {
+      "check": "2023-07-06/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-06/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-06/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-06 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2052.951, 2052.951, 2052.951]"
+    },
+    {
+      "check": "2023-07-19 reference finite",
+      "passed": true,
+      "detail": "E_ref=2513.7142973277773 cap=2438.302868407944"
+    },
+    {
+      "check": "2023-07-19 group A cap",
+      "passed": true,
+      "detail": "cap=2438.302868407944"
+    },
+    {
+      "check": "2023-07-19/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-19/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-19/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=112.114424 total=112.114424"
+    },
+    {
+      "check": "2023-07-19/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-19/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-19/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-19 group B cap",
+      "passed": true,
+      "detail": "cap=2438.302868407944"
+    },
+    {
+      "check": "2023-07-19/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-19/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-19/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=115.475775 total=115.475775"
+    },
+    {
+      "check": "2023-07-19/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-19/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-19/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-19 group C cap",
+      "passed": true,
+      "detail": "cap=2438.302868407944"
+    },
+    {
+      "check": "2023-07-19/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-19/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-19/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=109.437319 total=109.437319"
+    },
+    {
+      "check": "2023-07-19/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-19/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-19/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-19 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2438.303, 2438.303, 2438.303]"
+    },
+    {
+      "check": "2023-07-22 reference finite",
+      "passed": true,
+      "detail": "E_ref=2703.620747022794 cap=2622.5121246121103"
+    },
+    {
+      "check": "2023-07-22 group A cap",
+      "passed": true,
+      "detail": "cap=2622.5121246121103"
+    },
+    {
+      "check": "2023-07-22/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-22/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-22/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=205.734596 total=205.734596"
+    },
+    {
+      "check": "2023-07-22/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-22/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-22/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-22 group B cap",
+      "passed": true,
+      "detail": "cap=2622.5121246121103"
+    },
+    {
+      "check": "2023-07-22/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-22/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-22/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=197.889170 total=197.889170"
+    },
+    {
+      "check": "2023-07-22/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-22/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-22/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-22 group C cap",
+      "passed": true,
+      "detail": "cap=2622.5121246121103"
+    },
+    {
+      "check": "2023-07-22/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-22/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-22/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=216.344252 total=216.344252"
+    },
+    {
+      "check": "2023-07-22/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-22/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-22/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-22 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2622.512, 2622.512, 2622.512]"
+    },
+    {
+      "check": "2023-07-31 reference finite",
+      "passed": true,
+      "detail": "E_ref=2232.885885334449 cap=2165.8993087744157"
+    },
+    {
+      "check": "2023-07-31 group A cap",
+      "passed": true,
+      "detail": "cap=2165.8993087744157"
+    },
+    {
+      "check": "2023-07-31/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-31/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-31/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.447594 total=4.447594"
+    },
+    {
+      "check": "2023-07-31/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-31/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-31/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-31 group B cap",
+      "passed": true,
+      "detail": "cap=2165.8993087744157"
+    },
+    {
+      "check": "2023-07-31/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-31/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-31/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.459073 total=4.459073"
+    },
+    {
+      "check": "2023-07-31/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-31/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-31/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-31 group C cap",
+      "passed": true,
+      "detail": "cap=2165.8993087744157"
+    },
+    {
+      "check": "2023-07-31/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-31/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-07-31/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.687082 total=4.687082"
+    },
+    {
+      "check": "2023-07-31/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-31/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-07-31/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-07-31 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2165.899, 2165.899, 2165.899]"
+    },
+    {
+      "check": "2023-08-02 reference finite",
+      "passed": true,
+      "detail": "E_ref=2061.710905726072 cap=1999.8595785542896"
+    },
+    {
+      "check": "2023-08-02 group A cap",
+      "passed": true,
+      "detail": "cap=1999.8595785542896"
+    },
+    {
+      "check": "2023-08-02/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-02/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-02/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.829894 total=4.829894"
+    },
+    {
+      "check": "2023-08-02/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-02/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-02/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-02 group B cap",
+      "passed": true,
+      "detail": "cap=1999.8595785542896"
+    },
+    {
+      "check": "2023-08-02/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-02/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-02/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.797240 total=4.797240"
+    },
+    {
+      "check": "2023-08-02/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-02/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-02/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-02 group C cap",
+      "passed": true,
+      "detail": "cap=1999.8595785542896"
+    },
+    {
+      "check": "2023-08-02/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-02/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-02/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.934359 total=4.934359"
+    },
+    {
+      "check": "2023-08-02/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-02/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-02/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-02 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[1999.86, 1999.86, 1999.86]"
+    },
+    {
+      "check": "2023-08-16 reference finite",
+      "passed": true,
+      "detail": "E_ref=2701.5468376002627 cap=2620.500432472255"
+    },
+    {
+      "check": "2023-08-16 group A cap",
+      "passed": true,
+      "detail": "cap=2620.500432472255"
+    },
+    {
+      "check": "2023-08-16/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-16/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-16/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=270.567018 total=270.567018"
+    },
+    {
+      "check": "2023-08-16/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-16/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-16/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-16 group B cap",
+      "passed": true,
+      "detail": "cap=2620.500432472255"
+    },
+    {
+      "check": "2023-08-16/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-16/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-16/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=285.006569 total=285.006569"
+    },
+    {
+      "check": "2023-08-16/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-16/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-16/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-16 group C cap",
+      "passed": true,
+      "detail": "cap=2620.500432472255"
+    },
+    {
+      "check": "2023-08-16/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-16/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-16/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=299.790391 total=299.790391"
+    },
+    {
+      "check": "2023-08-16/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-16/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-16/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-16 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2620.5, 2620.5, 2620.5]"
+    },
+    {
+      "check": "2023-08-18 reference finite",
+      "passed": true,
+      "detail": "E_ref=2684.29093790962 cap=2603.7622097723315"
+    },
+    {
+      "check": "2023-08-18 group A cap",
+      "passed": true,
+      "detail": "cap=2603.7622097723315"
+    },
+    {
+      "check": "2023-08-18/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-18/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-18/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=134.200782 total=134.200782"
+    },
+    {
+      "check": "2023-08-18/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-18/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-18/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-18 group B cap",
+      "passed": true,
+      "detail": "cap=2603.7622097723315"
+    },
+    {
+      "check": "2023-08-18/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-18/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-18/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=143.591276 total=143.591276"
+    },
+    {
+      "check": "2023-08-18/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-18/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-18/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-18 group C cap",
+      "passed": true,
+      "detail": "cap=2603.7622097723315"
+    },
+    {
+      "check": "2023-08-18/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-18/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-18/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=144.529797 total=144.529797"
+    },
+    {
+      "check": "2023-08-18/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-18/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-18/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-18 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2603.762, 2603.762, 2603.762]"
+    },
+    {
+      "check": "2023-08-21 reference finite",
+      "passed": true,
+      "detail": "E_ref=2232.098404244344 cap=2165.1354521170133"
+    },
+    {
+      "check": "2023-08-21 group A cap",
+      "passed": true,
+      "detail": "cap=2165.1354521170133"
+    },
+    {
+      "check": "2023-08-21/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-21/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-21/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=23.807511 total=23.807511"
+    },
+    {
+      "check": "2023-08-21/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-21/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-21/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-21 group B cap",
+      "passed": true,
+      "detail": "cap=2165.1354521170133"
+    },
+    {
+      "check": "2023-08-21/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-21/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-21/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=23.857849 total=23.857849"
+    },
+    {
+      "check": "2023-08-21/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-21/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-21/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-21 group C cap",
+      "passed": true,
+      "detail": "cap=2165.1354521170133"
+    },
+    {
+      "check": "2023-08-21/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-21/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-21/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=24.065190 total=24.065190"
+    },
+    {
+      "check": "2023-08-21/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-21/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-21/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-21 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2165.135, 2165.135, 2165.135]"
+    },
+    {
+      "check": "2023-08-22 reference finite",
+      "passed": true,
+      "detail": "E_ref=2649.2706122928403 cap=2569.792493924055"
+    },
+    {
+      "check": "2023-08-22 group A cap",
+      "passed": true,
+      "detail": "cap=2569.792493924055"
+    },
+    {
+      "check": "2023-08-22/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-22/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-22/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=192.664423 total=192.664423"
+    },
+    {
+      "check": "2023-08-22/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-22/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-22/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-22 group B cap",
+      "passed": true,
+      "detail": "cap=2569.792493924055"
+    },
+    {
+      "check": "2023-08-22/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-22/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-22/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=191.597974 total=191.597974"
+    },
+    {
+      "check": "2023-08-22/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-22/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-22/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-22 group C cap",
+      "passed": true,
+      "detail": "cap=2569.792493924055"
+    },
+    {
+      "check": "2023-08-22/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-22/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-08-22/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=195.971967 total=195.971967"
+    },
+    {
+      "check": "2023-08-22/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-22/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-08-22/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-08-22 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2569.792, 2569.792, 2569.792]"
+    },
+    {
+      "check": "2023-09-04 reference finite",
+      "passed": true,
+      "detail": "E_ref=2458.252559678915 cap=2384.5049828885476"
+    },
+    {
+      "check": "2023-09-04 group A cap",
+      "passed": true,
+      "detail": "cap=2384.5049828885476"
+    },
+    {
+      "check": "2023-09-04/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-04/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-04/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=157.487230 total=157.487230"
+    },
+    {
+      "check": "2023-09-04/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-04/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-04/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-04 group B cap",
+      "passed": true,
+      "detail": "cap=2384.5049828885476"
+    },
+    {
+      "check": "2023-09-04/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-04/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-04/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=163.049876 total=163.049876"
+    },
+    {
+      "check": "2023-09-04/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-04/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-04/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-04 group C cap",
+      "passed": true,
+      "detail": "cap=2384.5049828885476"
+    },
+    {
+      "check": "2023-09-04/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-04/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-04/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=181.784451 total=181.784451"
+    },
+    {
+      "check": "2023-09-04/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-04/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-04/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-04 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2384.505, 2384.505, 2384.505]"
+    },
+    {
+      "check": "2023-09-07 reference finite",
+      "passed": true,
+      "detail": "E_ref=2257.1841859647907 cap=2189.4686603858468"
+    },
+    {
+      "check": "2023-09-07 group A cap",
+      "passed": true,
+      "detail": "cap=2189.4686603858468"
+    },
+    {
+      "check": "2023-09-07/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-07/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-07/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.351907 total=3.351907"
+    },
+    {
+      "check": "2023-09-07/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-07/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-07/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-07 group B cap",
+      "passed": true,
+      "detail": "cap=2189.4686603858468"
+    },
+    {
+      "check": "2023-09-07/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-07/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-07/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.096434 total=3.096434"
+    },
+    {
+      "check": "2023-09-07/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-07/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-07/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-07 group C cap",
+      "passed": true,
+      "detail": "cap=2189.4686603858468"
+    },
+    {
+      "check": "2023-09-07/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-07/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-07/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.316535 total=3.316535"
+    },
+    {
+      "check": "2023-09-07/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-07/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-07/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-07 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2189.469, 2189.469, 2189.469]"
+    },
+    {
+      "check": "2023-09-13 reference finite",
+      "passed": true,
+      "detail": "E_ref=2518.7643403508287 cap=2443.201410140304"
+    },
+    {
+      "check": "2023-09-13 group A cap",
+      "passed": true,
+      "detail": "cap=2443.201410140304"
+    },
+    {
+      "check": "2023-09-13/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-13/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-13/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=23.139215 total=23.139215"
+    },
+    {
+      "check": "2023-09-13/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-13/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-13/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-13 group B cap",
+      "passed": true,
+      "detail": "cap=2443.201410140304"
+    },
+    {
+      "check": "2023-09-13/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-13/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-13/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=23.195182 total=23.195182"
+    },
+    {
+      "check": "2023-09-13/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-13/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-13/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-13 group C cap",
+      "passed": true,
+      "detail": "cap=2443.201410140304"
+    },
+    {
+      "check": "2023-09-13/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-13/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-13/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=23.182562 total=23.182562"
+    },
+    {
+      "check": "2023-09-13/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-13/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-13/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-13 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2443.201, 2443.201, 2443.201]"
+    },
+    {
+      "check": "2023-09-14 reference finite",
+      "passed": true,
+      "detail": "E_ref=2231.6839083752448 cap=2164.7333911239875"
+    },
+    {
+      "check": "2023-09-14 group A cap",
+      "passed": true,
+      "detail": "cap=2164.7333911239875"
+    },
+    {
+      "check": "2023-09-14/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-14/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-14/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.465852 total=4.465852"
+    },
+    {
+      "check": "2023-09-14/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-14/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-14/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-14 group B cap",
+      "passed": true,
+      "detail": "cap=2164.7333911239875"
+    },
+    {
+      "check": "2023-09-14/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-14/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-14/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.423397 total=4.423397"
+    },
+    {
+      "check": "2023-09-14/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-14/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-14/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-14 group C cap",
+      "passed": true,
+      "detail": "cap=2164.7333911239875"
+    },
+    {
+      "check": "2023-09-14/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-14/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-14/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.450222 total=4.450222"
+    },
+    {
+      "check": "2023-09-14/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-14/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-14/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-14 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2164.733, 2164.733, 2164.733]"
+    },
+    {
+      "check": "2023-09-22 reference finite",
+      "passed": true,
+      "detail": "E_ref=2690.3335003869083 cap=2609.623495375301"
+    },
+    {
+      "check": "2023-09-22 group A cap",
+      "passed": true,
+      "detail": "cap=2609.623495375301"
+    },
+    {
+      "check": "2023-09-22/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-22/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-22/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=117.930470 total=117.930470"
+    },
+    {
+      "check": "2023-09-22/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-22/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-22/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-22 group B cap",
+      "passed": true,
+      "detail": "cap=2609.623495375301"
+    },
+    {
+      "check": "2023-09-22/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-22/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-22/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=126.040104 total=126.040104"
+    },
+    {
+      "check": "2023-09-22/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-22/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-22/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-22 group C cap",
+      "passed": true,
+      "detail": "cap=2609.623495375301"
+    },
+    {
+      "check": "2023-09-22/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-22/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-09-22/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=144.594663 total=144.594663"
+    },
+    {
+      "check": "2023-09-22/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-22/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-09-22/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-09-22 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2609.623, 2609.623, 2609.623]"
+    },
+    {
+      "check": "2023-10-03 reference finite",
+      "passed": true,
+      "detail": "E_ref=1680.4532541114313 cap=1630.0396564880882"
+    },
+    {
+      "check": "2023-10-03 group A cap",
+      "passed": true,
+      "detail": "cap=1630.0396564880882"
+    },
+    {
+      "check": "2023-10-03/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-03/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-10-03/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=59.917899 total=59.917899"
+    },
+    {
+      "check": "2023-10-03/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-03/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-03/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-10-03 group B cap",
+      "passed": true,
+      "detail": "cap=1630.0396564880882"
+    },
+    {
+      "check": "2023-10-03/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-03/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-10-03/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=59.873497 total=59.873497"
+    },
+    {
+      "check": "2023-10-03/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-03/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-03/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-10-03 group C cap",
+      "passed": true,
+      "detail": "cap=1630.0396564880882"
+    },
+    {
+      "check": "2023-10-03/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-03/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-10-03/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=59.982308 total=59.982308"
+    },
+    {
+      "check": "2023-10-03/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-03/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-03/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-10-03 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[1630.04, 1630.04, 1630.04]"
+    },
+    {
+      "check": "2023-10-08 reference finite",
+      "passed": true,
+      "detail": "E_ref=2268.3615167178054 cap=2200.310671216271"
+    },
+    {
+      "check": "2023-10-08 group A cap",
+      "passed": true,
+      "detail": "cap=2200.310671216271"
+    },
+    {
+      "check": "2023-10-08/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-08/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-10-08/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.199298 total=4.199298"
+    },
+    {
+      "check": "2023-10-08/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-08/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-08/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-10-08 group B cap",
+      "passed": true,
+      "detail": "cap=2200.310671216271"
+    },
+    {
+      "check": "2023-10-08/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-08/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-10-08/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.111050 total=4.111050"
+    },
+    {
+      "check": "2023-10-08/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-08/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-08/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-10-08 group C cap",
+      "passed": true,
+      "detail": "cap=2200.310671216271"
+    },
+    {
+      "check": "2023-10-08/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-08/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-10-08/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.159564 total=4.159564"
+    },
+    {
+      "check": "2023-10-08/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-08/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-10-08/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-10-08 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2200.311, 2200.311, 2200.311]"
+    },
+    {
+      "check": "2023-11-13 reference finite",
+      "passed": true,
+      "detail": "E_ref=2707.3783497915233 cap=2626.1569992977775"
+    },
+    {
+      "check": "2023-11-13 group A cap",
+      "passed": true,
+      "detail": "cap=2626.1569992977775"
+    },
+    {
+      "check": "2023-11-13/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-13/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-13/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=83.768244 total=83.768244"
+    },
+    {
+      "check": "2023-11-13/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-13/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-13/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-13 group B cap",
+      "passed": true,
+      "detail": "cap=2626.1569992977775"
+    },
+    {
+      "check": "2023-11-13/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-13/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-13/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=84.690634 total=84.690634"
+    },
+    {
+      "check": "2023-11-13/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-13/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-13/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-13 group C cap",
+      "passed": true,
+      "detail": "cap=2626.1569992977775"
+    },
+    {
+      "check": "2023-11-13/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-13/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-13/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=92.468206 total=92.468206"
+    },
+    {
+      "check": "2023-11-13/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-13/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-13/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-13 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2626.157, 2626.157, 2626.157]"
+    },
+    {
+      "check": "2023-11-19 reference finite",
+      "passed": true,
+      "detail": "E_ref=2286.5366580780797 cap=2217.940558335737"
+    },
+    {
+      "check": "2023-11-19 group A cap",
+      "passed": true,
+      "detail": "cap=2217.940558335737"
+    },
+    {
+      "check": "2023-11-19/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-19/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-19/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=79.463834 total=79.463834"
+    },
+    {
+      "check": "2023-11-19/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-19/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-19/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-19 group B cap",
+      "passed": true,
+      "detail": "cap=2217.940558335737"
+    },
+    {
+      "check": "2023-11-19/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-19/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-19/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=79.780550 total=79.780550"
+    },
+    {
+      "check": "2023-11-19/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-19/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-19/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-19 group C cap",
+      "passed": true,
+      "detail": "cap=2217.940558335737"
+    },
+    {
+      "check": "2023-11-19/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-19/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-19/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=85.352068 total=85.352068"
+    },
+    {
+      "check": "2023-11-19/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-19/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-19/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-19 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2217.941, 2217.941, 2217.941]"
+    },
+    {
+      "check": "2023-11-21 reference finite",
+      "passed": true,
+      "detail": "E_ref=2084.784762644722 cap=2022.2412197653803"
+    },
+    {
+      "check": "2023-11-21 group A cap",
+      "passed": true,
+      "detail": "cap=2022.2412197653803"
+    },
+    {
+      "check": "2023-11-21/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-21/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-21/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=77.022562 total=77.022562"
+    },
+    {
+      "check": "2023-11-21/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-21/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-21/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-21 group B cap",
+      "passed": true,
+      "detail": "cap=2022.2412197653803"
+    },
+    {
+      "check": "2023-11-21/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-21/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-21/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=79.401317 total=79.401317"
+    },
+    {
+      "check": "2023-11-21/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-21/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-21/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-21 group C cap",
+      "passed": true,
+      "detail": "cap=2022.2412197653803"
+    },
+    {
+      "check": "2023-11-21/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-21/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-21/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=84.397495 total=84.397495"
+    },
+    {
+      "check": "2023-11-21/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-21/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-21/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-21 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2022.241, 2022.241, 2022.241]"
+    },
+    {
+      "check": "2023-11-23 reference finite",
+      "passed": true,
+      "detail": "E_ref=1391.4679272959847 cap=1349.723889477105"
+    },
+    {
+      "check": "2023-11-23 group A cap",
+      "passed": true,
+      "detail": "cap=1349.723889477105"
+    },
+    {
+      "check": "2023-11-23/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-23/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-23/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=70.820073 total=70.820073"
+    },
+    {
+      "check": "2023-11-23/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-23/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-23/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-23 group B cap",
+      "passed": true,
+      "detail": "cap=1349.723889477105"
+    },
+    {
+      "check": "2023-11-23/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-23/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-23/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=70.756607 total=70.756607"
+    },
+    {
+      "check": "2023-11-23/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-23/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-23/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-23 group C cap",
+      "passed": true,
+      "detail": "cap=1349.723889477105"
+    },
+    {
+      "check": "2023-11-23/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-23/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-23/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=70.846603 total=70.846603"
+    },
+    {
+      "check": "2023-11-23/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-23/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-23/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-23 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[1349.724, 1349.724, 1349.724]"
+    },
+    {
+      "check": "2023-11-24 reference finite",
+      "passed": true,
+      "detail": "E_ref=2690.043687927671 cap=2609.3423772898404"
+    },
+    {
+      "check": "2023-11-24 group A cap",
+      "passed": true,
+      "detail": "cap=2609.3423772898404"
+    },
+    {
+      "check": "2023-11-24/A metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-24/A slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-24/A per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=51.665779 total=51.665779"
+    },
+    {
+      "check": "2023-11-24/A staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-24/A executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-24/A tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-24 group B cap",
+      "passed": true,
+      "detail": "cap=2609.3423772898404"
+    },
+    {
+      "check": "2023-11-24/B metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-24/B slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-24/B per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=51.749855 total=51.749855"
+    },
+    {
+      "check": "2023-11-24/B staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-24/B executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-24/B tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-24 group C cap",
+      "passed": true,
+      "detail": "cap=2609.3423772898404"
+    },
+    {
+      "check": "2023-11-24/C metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-24/C slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "2023-11-24/C per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=47.980737 total=47.980737"
+    },
+    {
+      "check": "2023-11-24/C staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-24/C executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "2023-11-24/C tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "2023-11-24 common carbon budget across groups",
+      "passed": true,
+      "detail": "caps=[2609.342, 2609.342, 2609.342]"
+    },
+    {
+      "check": "E3 A/B pairs usable",
+      "passed": true,
+      "detail": "usable=50"
+    },
+    {
+      "check": "E3 paired statistics written",
+      "passed": true,
+      "detail": "rows=3"
+    },
+    {
+      "check": "E4/a2_interface_L110/on metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L110/on slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/a2_interface_L110/on per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=289.190810 total=289.190810"
+    },
+    {
+      "check": "E4/a2_interface_L110/on staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L110/on executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L110/on tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4/a2_interface_L110/off metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L110/off slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/a2_interface_L110/off per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=483.176251 total=483.176251"
+    },
+    {
+      "check": "E4/a2_interface_L110/off staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L110/off executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L110/off tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4 a2_interface_L110 common cap",
+      "passed": true,
+      "detail": "1522.0596071761397 vs 1522.0596071761397"
+    },
+    {
+      "check": "E4/a2_interface_L100/on metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L100/on slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/a2_interface_L100/on per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=290.222890 total=290.222890"
+    },
+    {
+      "check": "E4/a2_interface_L100/on staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L100/on executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L100/on tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4/a2_interface_L100/off metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L100/off slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/a2_interface_L100/off per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=497.169389 total=497.169389"
+    },
+    {
+      "check": "E4/a2_interface_L100/off staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L100/off executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L100/off tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4 a2_interface_L100 common cap",
+      "passed": true,
+      "detail": "1561.2276587410092 vs 1561.2276587410092"
+    },
+    {
+      "check": "E4/a2_interface_L095/on metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L095/on slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/a2_interface_L095/on per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=269.441451 total=269.441451"
+    },
+    {
+      "check": "E4/a2_interface_L095/on staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L095/on executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L095/on tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4/a2_interface_L095/off metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L095/off slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/a2_interface_L095/off per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=561.760526 total=561.760526"
+    },
+    {
+      "check": "E4/a2_interface_L095/off staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L095/off executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L095/off tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4 a2_interface_L095 common cap",
+      "passed": true,
+      "detail": "1584.9532839132594 vs 1584.9532839132594"
+    },
+    {
+      "check": "E4/a2_interface_L090/on metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L090/on slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/a2_interface_L090/on per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=318.110905 total=318.110905"
+    },
+    {
+      "check": "E4/a2_interface_L090/on staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L090/on executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L090/on tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4/a2_interface_L090/off metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L090/off slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/a2_interface_L090/off per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=542.766151 total=542.766151"
+    },
+    {
+      "check": "E4/a2_interface_L090/off staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L090/off executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L090/off tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4 a2_interface_L090 common cap",
+      "passed": true,
+      "detail": "1610.8485002619336 vs 1610.8485002619336"
+    },
+    {
+      "check": "E4/a2_interface_L085/on metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L085/on slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/a2_interface_L085/on per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=340.090654 total=340.090654"
+    },
+    {
+      "check": "E4/a2_interface_L085/on staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L085/on executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L085/on tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4/a2_interface_L085/off metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L085/off slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/a2_interface_L085/off per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=551.195271 total=551.195271"
+    },
+    {
+      "check": "E4/a2_interface_L085/off staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L085/off executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/a2_interface_L085/off tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4 a2_interface_L085 common cap",
+      "passed": true,
+      "detail": "1646.2983372072633 vs 1646.2983372072633"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/on metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/on slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/on per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=3.837131 total=3.837131"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/on staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/on executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/on tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/off metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/off slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/off per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=93.678418 total=93.678418"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/off staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/off executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L110/off tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4 era5_2023-01-04_L110 common cap",
+      "passed": true,
+      "detail": "2418.7866214198766 vs 2418.7866214198766"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/on metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/on slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/on per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=4.535757 total=4.535757"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/on staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/on executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/on tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/off metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/off slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/off per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=105.715711 total=105.715711"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/off staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/off executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L100/off tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4 era5_2023-01-04_L100 common cap",
+      "passed": true,
+      "detail": "2453.9032576226455 vs 2453.9032576226455"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/on metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/on slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/on per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=5.053967 total=5.053967"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/on staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/on executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/on tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/off metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/off slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/off per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=105.628140 total=105.628140"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/off staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/off executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L095/off tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4 era5_2023-01-04_L095 common cap",
+      "passed": true,
+      "detail": "2366.2136134433576 vs 2366.2136134433576"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/on metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/on slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/on per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=5.561716 total=5.561716"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/on staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/on executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/on tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/off metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/off slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/off per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=93.885861 total=93.885861"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/off staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/off executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L090/off tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4 era5_2023-01-04_L090 common cap",
+      "passed": true,
+      "detail": "2389.0896757046626 vs 2389.0896757046626"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/on metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/on slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/on per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=5.635322 total=5.635322"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/on staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/on executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/on tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/off metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/off slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/off per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=97.238543 total=97.238543"
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/off staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/off executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E4/era5_2023-01-04_L085/off tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E4 era5_2023-01-04_L085 common cap",
+      "passed": true,
+      "detail": "2411.65884698934 vs 2411.65884698934"
+    },
+    {
+      "check": "E5/budget_on metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E5/budget_on slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E5/budget_on per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=290.222890 total=290.222890"
+    },
+    {
+      "check": "E5/budget_on staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E5/budget_on executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E5/budget_on tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E5/budget_off metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E5/budget_off slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E5/budget_off per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=270.133961 total=270.133961"
+    },
+    {
+      "check": "E5/budget_off staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E5/budget_off executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E5/budget_off tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E5 budget on/off differ",
+      "passed": true,
+      "detail": "on=1567.0934417202188 off=1611.5041245308666"
+    },
+    {
+      "check": "E6 waiter list covered",
+      "passed": true,
+      "detail": "covered=[0, 1, 2, 4]"
+    },
+    {
+      "check": "E6/wait1h metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E6/wait1h slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E6/wait1h per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=283.357123 total=283.357123"
+    },
+    {
+      "check": "E6/wait1h staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E6/wait1h executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E6/wait1h tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E6/wait2h metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E6/wait2h slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E6/wait2h per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=268.414775 total=268.414775"
+    },
+    {
+      "check": "E6/wait2h staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E6/wait2h executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E6/wait2h tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E6/wait4h metrics finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E6/wait4h slots.csv has 24 rows",
+      "passed": true,
+      "detail": "rows=24"
+    },
+    {
+      "check": "E6/wait4h per-slot curtailment sums to total",
+      "passed": true,
+      "detail": "sum=258.779312 total=258.779312"
+    },
+    {
+      "check": "E6/wait4h staged curtailment columns present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E6/wait4h executed curtailment non-negative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "E6/wait4h tasks.csv present",
+      "passed": true,
+      "detail": "rows=30"
+    },
+    {
+      "check": "E6 at least one feasible wait",
+      "passed": true,
+      "detail": "feasible=[1, 2, 4]"
+    },
+    {
+      "check": "analysis/E1E2_groups.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "analysis/E1E2_stages.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "analysis/E3_daily.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "analysis/E3_pair_AB.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "analysis/E3_summary.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "analysis/E3_paired_stats.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "analysis/E3_stage1_corridor.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "analysis/E4_line_feedback.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "analysis/E4b_feedback_50d.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "analysis/E5_carbon_budget.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "analysis/E6_wait.csv",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "supplementary 50-day feedback-off arms",
+      "passed": true,
+      "detail": "found=50"
+    },
+    {
+      "check": "implementation report exists",
+      "passed": true,
+      "detail": "R:\\支撑绿电消纳的电-算-碳协同联动机制\\docs_v5\\实验实施报告_v5.md"
+    },
+    {
+      "check": "figures written",
+      "passed": true,
+      "detail": "n=4"
+    }
+  ]
+}

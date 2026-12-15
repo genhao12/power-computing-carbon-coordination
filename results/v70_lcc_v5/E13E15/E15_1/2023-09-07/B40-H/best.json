@@ -1,0 +1,18 @@
+{
+  "row": {
+    "day": "2023-09-07",
+    "group": "B40-H",
+    "attempt": 2,
+    "cap_t": 2210.0940158184435,
+    "failed": false,
+    "reason": null,
+    "curtail": 3.1286594585406506,
+    "emissions": 2258.5876103660958,
+    "completion": 1.0,
+    "ac": true,
+    "hard_accept": false,
+    "fail_reason": "carbon_overrun",
+    "overrun": 48.493594547652265
+  },
+  "attempts": 2
+}

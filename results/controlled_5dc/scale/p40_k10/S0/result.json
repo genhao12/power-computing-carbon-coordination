@@ -1,0 +1,11 @@
+{
+  "group": "scale",
+  "case": "p40_k10",
+  "treatment": "S0",
+  "protocol": "ea78676173bd3373ae2aae38f542045e8ee22ad828ffd08850b321af7a78e847",
+  "input_hash": "b2e4b4b393d6cd3a59702afb8b0229ad772a1785727293c9b4e39ac69e79b1ff",
+  "non_grid_hash": "a314b42bb3e1126c19253bb91f077c5417b278635b3358b276373755556ef2ee",
+  "requested_mwh": 353.9991713888889,
+  "gurobi": "10.0.1",
+  "status": "no_fixed_reference"
+}

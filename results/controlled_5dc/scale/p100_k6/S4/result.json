@@ -1,0 +1,11 @@
+{
+  "group": "scale",
+  "case": "p100_k6",
+  "treatment": "S4",
+  "protocol": "ea78676173bd3373ae2aae38f542045e8ee22ad828ffd08850b321af7a78e847",
+  "input_hash": "7f9d040b0a8ec32e1e3d8a64ef59aa295f46ff56ee205cc670a30f0ef08cca2f",
+  "non_grid_hash": "c3571a904ed3848b949b0a35bceae3dce2d705003ea5e1753fca3f0e325b372a",
+  "requested_mwh": 212.3995028333333,
+  "gurobi": "10.0.1",
+  "status": "no_fixed_reference"
+}

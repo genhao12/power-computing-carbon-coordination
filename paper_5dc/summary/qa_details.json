@@ -1,0 +1,517 @@
+{
+  "generated_by": "v70_lcc_v4/export_computing_details_5dc.py",
+  "reference": "v70_lcc_v4/export_computing_details.py (3-DC version)",
+  "source": "results/paper_5dc/exp1_5dc/{base,stress}",
+  "figure_dir": "results/paper_5dc/figures_en",
+  "dpi": 300,
+  "figures": [
+    {
+      "name": "fig6_5dc_spatiotemporal_dispatch",
+      "png": "results\\paper_5dc\\figures_en\\fig6_5dc_spatiotemporal_dispatch.png",
+      "pdf": "results\\paper_5dc\\figures_en\\fig6_5dc_spatiotemporal_dispatch.pdf",
+      "dpi_requested": 300,
+      "png_dpi": [
+        300.0,
+        300.0
+      ],
+      "png_px": [
+        2060,
+        2724
+      ],
+      "png_bytes": 753960,
+      "pdf_bytes": 38448,
+      "n_texts": 170,
+      "n_text_overlaps": 0,
+      "text_overlaps": [],
+      "n_text_outside": 0,
+      "text_outside": [],
+      "n_cjk_texts": 0,
+      "cjk_texts": [],
+      "ok": true
+    },
+    {
+      "name": "fig7_5dc_nodal_carbon_migration",
+      "png": "results\\paper_5dc\\figures_en\\fig7_5dc_nodal_carbon_migration.png",
+      "pdf": "results\\paper_5dc\\figures_en\\fig7_5dc_nodal_carbon_migration.pdf",
+      "dpi_requested": 300,
+      "png_dpi": [
+        300.0,
+        300.0
+      ],
+      "png_px": [
+        2022,
+        1811
+      ],
+      "png_bytes": 392713,
+      "pdf_bytes": 45575,
+      "n_texts": 89,
+      "n_text_overlaps": 0,
+      "text_overlaps": [],
+      "n_text_outside": 0,
+      "text_outside": [],
+      "n_cjk_texts": 0,
+      "cjk_texts": [],
+      "ok": true
+    }
+  ],
+  "validation": [
+    {
+      "check": "carbon_responsibility[base/M1_fixed_task]",
+      "value": 140.5412371518143,
+      "expected": 140.54123715181433,
+      "abs_error": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(nodal CI x site net purchase) vs slots.dc_carbon_t"
+    },
+    {
+      "check": "green_attribution[base/M1_fixed_task]",
+      "value": 439.4209123960221,
+      "expected": 439.42091239602223,
+      "abs_error": 1.1368683772161603e-13,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(green_matching x net purchase) vs metrics.dc_green_energy_mwh"
+    },
+    {
+      "check": "server_hours[base/M1_fixed_task]",
+      "value": 99006.0,
+      "expected": 99006.0,
+      "abs_error": 0.0,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(active servers) vs metrics.da_capacity_total_server_h"
+    },
+    {
+      "check": "migration_matrix_rows[base/M1_fixed_task]",
+      "value": 2.842170943040401e-14,
+      "expected": 0.0,
+      "abs_error": 2.842170943040401e-14,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "row sums vs tasks.executed_mwh by origin"
+    },
+    {
+      "check": "migration_matrix_cols[base/M1_fixed_task]",
+      "value": 2.842170943040401e-14,
+      "expected": 0.0,
+      "abs_error": 2.842170943040401e-14,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "column sums vs task_schedule.executed_mwh by site"
+    },
+    {
+      "check": "batch_executed[base/M1_fixed_task]",
+      "value": 356.44849999999985,
+      "expected": 356.44849999999974,
+      "abs_error": 1.1368683772161603e-13,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "tasks.executed_mwh vs metrics.batch_executed_mwh"
+    },
+    {
+      "check": "nodal_grid_shape[base/M1_fixed_task]",
+      "value": 336.0,
+      "expected": 336.0,
+      "abs_error": 0.0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": "nodal_ci.csv covers every bus and slot"
+    },
+    {
+      "check": "carbon_responsibility[base/M3_no_ac_fb]",
+      "value": 112.11876581857952,
+      "expected": 112.11876581857956,
+      "abs_error": 4.263256414560601e-14,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(nodal CI x site net purchase) vs slots.dc_carbon_t"
+    },
+    {
+      "check": "green_attribution[base/M3_no_ac_fb]",
+      "value": 393.48030046817826,
+      "expected": 393.4803004681782,
+      "abs_error": 5.684341886080802e-14,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(green_matching x net purchase) vs metrics.dc_green_energy_mwh"
+    },
+    {
+      "check": "server_hours[base/M3_no_ac_fb]",
+      "value": 71484.0,
+      "expected": 71484.0,
+      "abs_error": 0.0,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(active servers) vs metrics.da_capacity_total_server_h"
+    },
+    {
+      "check": "migration_matrix_rows[base/M3_no_ac_fb]",
+      "value": 1.4210854715202004e-14,
+      "expected": 0.0,
+      "abs_error": 1.4210854715202004e-14,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "row sums vs tasks.executed_mwh by origin"
+    },
+    {
+      "check": "migration_matrix_cols[base/M3_no_ac_fb]",
+      "value": 7.105427357601002e-15,
+      "expected": 0.0,
+      "abs_error": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "column sums vs task_schedule.executed_mwh by site"
+    },
+    {
+      "check": "batch_executed[base/M3_no_ac_fb]",
+      "value": 341.6051558732972,
+      "expected": 341.6051558732971,
+      "abs_error": 5.684341886080802e-14,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "tasks.executed_mwh vs metrics.batch_executed_mwh"
+    },
+    {
+      "check": "nodal_grid_shape[base/M3_no_ac_fb]",
+      "value": 336.0,
+      "expected": 336.0,
+      "abs_error": 0.0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": "nodal_ci.csv covers every bus and slot"
+    },
+    {
+      "check": "carbon_responsibility[base/M4_linked]",
+      "value": 117.21512449356243,
+      "expected": 117.21512449356246,
+      "abs_error": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(nodal CI x site net purchase) vs slots.dc_carbon_t"
+    },
+    {
+      "check": "green_attribution[base/M4_linked]",
+      "value": 407.13502719385303,
+      "expected": 407.1350271938529,
+      "abs_error": 1.1368683772161603e-13,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(green_matching x net purchase) vs metrics.dc_green_energy_mwh"
+    },
+    {
+      "check": "server_hours[base/M4_linked]",
+      "value": 71484.0,
+      "expected": 71484.0,
+      "abs_error": 0.0,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(active servers) vs metrics.da_capacity_total_server_h"
+    },
+    {
+      "check": "migration_matrix_rows[base/M4_linked]",
+      "value": 1.4210854715202004e-14,
+      "expected": 0.0,
+      "abs_error": 1.4210854715202004e-14,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "row sums vs tasks.executed_mwh by origin"
+    },
+    {
+      "check": "migration_matrix_cols[base/M4_linked]",
+      "value": 1.4210854715202004e-14,
+      "expected": 0.0,
+      "abs_error": 1.4210854715202004e-14,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "column sums vs task_schedule.executed_mwh by site"
+    },
+    {
+      "check": "batch_executed[base/M4_linked]",
+      "value": 356.44849999999997,
+      "expected": 356.4484999999999,
+      "abs_error": 5.684341886080802e-14,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "tasks.executed_mwh vs metrics.batch_executed_mwh"
+    },
+    {
+      "check": "nodal_grid_shape[base/M4_linked]",
+      "value": 336.0,
+      "expected": 336.0,
+      "abs_error": 0.0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": "nodal_ci.csv covers every bus and slot"
+    },
+    {
+      "check": "cost_identity[base/M0_benchmark]",
+      "value": 152272.75855814404,
+      "expected": 152272.7585581441,
+      "abs_error": 5.820766091346741e-11,
+      "tolerance": 0.001,
+      "ok": true,
+      "detail": "generation + server + storage + migration vs total_cost_cny"
+    },
+    {
+      "check": "cost_identity[base/M1_fixed_task]",
+      "value": 222544.3523202543,
+      "expected": 222544.3523202543,
+      "abs_error": 0.0,
+      "tolerance": 0.001,
+      "ok": true,
+      "detail": "generation + server + storage + migration vs total_cost_cny"
+    },
+    {
+      "check": "cost_identity[base/M2_no_carbon]",
+      "value": 150600.08943936994,
+      "expected": 150600.08943936994,
+      "abs_error": 0.0,
+      "tolerance": 0.001,
+      "ok": true,
+      "detail": "generation + server + storage + migration vs total_cost_cny"
+    },
+    {
+      "check": "cost_identity[base/M3_no_ac_fb]",
+      "value": 200157.11895217822,
+      "expected": 200157.11895217825,
+      "abs_error": 2.9103830456733704e-11,
+      "tolerance": 0.001,
+      "ok": true,
+      "detail": "generation + server + storage + migration vs total_cost_cny"
+    },
+    {
+      "check": "cost_identity[base/M4_linked]",
+      "value": 203868.7363588726,
+      "expected": 203868.7363588726,
+      "abs_error": 0.0,
+      "tolerance": 0.001,
+      "ok": true,
+      "detail": "generation + server + storage + migration vs total_cost_cny"
+    },
+    {
+      "check": "carbon_responsibility[stress/M1_fixed_task]",
+      "value": 139.38290789272276,
+      "expected": 139.38290789272278,
+      "abs_error": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(nodal CI x site net purchase) vs slots.dc_carbon_t"
+    },
+    {
+      "check": "green_attribution[stress/M1_fixed_task]",
+      "value": 399.6486129232363,
+      "expected": 399.6486129232364,
+      "abs_error": 5.684341886080802e-14,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(green_matching x net purchase) vs metrics.dc_green_energy_mwh"
+    },
+    {
+      "check": "server_hours[stress/M1_fixed_task]",
+      "value": 93240.0,
+      "expected": 93240.0,
+      "abs_error": 0.0,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(active servers) vs metrics.da_capacity_total_server_h"
+    },
+    {
+      "check": "migration_matrix_rows[stress/M1_fixed_task]",
+      "value": 1.4210854715202004e-14,
+      "expected": 0.0,
+      "abs_error": 1.4210854715202004e-14,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "row sums vs tasks.executed_mwh by origin"
+    },
+    {
+      "check": "migration_matrix_cols[stress/M1_fixed_task]",
+      "value": 1.4210854715202004e-14,
+      "expected": 0.0,
+      "abs_error": 1.4210854715202004e-14,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "column sums vs task_schedule.executed_mwh by site"
+    },
+    {
+      "check": "batch_executed[stress/M1_fixed_task]",
+      "value": 297.63229999999993,
+      "expected": 297.63230000000004,
+      "abs_error": 1.1368683772161603e-13,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "tasks.executed_mwh vs metrics.batch_executed_mwh"
+    },
+    {
+      "check": "nodal_grid_shape[stress/M1_fixed_task]",
+      "value": 336.0,
+      "expected": 336.0,
+      "abs_error": 0.0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": "nodal_ci.csv covers every bus and slot"
+    },
+    {
+      "check": "carbon_responsibility[stress/M3_no_ac_fb]",
+      "value": 150.16172710468206,
+      "expected": 150.1617271046821,
+      "abs_error": 2.842170943040401e-14,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(nodal CI x site net purchase) vs slots.dc_carbon_t"
+    },
+    {
+      "check": "green_attribution[stress/M3_no_ac_fb]",
+      "value": 351.3920626359786,
+      "expected": 351.3920626359786,
+      "abs_error": 0.0,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(green_matching x net purchase) vs metrics.dc_green_energy_mwh"
+    },
+    {
+      "check": "server_hours[stress/M3_no_ac_fb]",
+      "value": 70266.0,
+      "expected": 70266.0,
+      "abs_error": 0.0,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(active servers) vs metrics.da_capacity_total_server_h"
+    },
+    {
+      "check": "migration_matrix_rows[stress/M3_no_ac_fb]",
+      "value": 7.105427357601002e-15,
+      "expected": 0.0,
+      "abs_error": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "row sums vs tasks.executed_mwh by origin"
+    },
+    {
+      "check": "migration_matrix_cols[stress/M3_no_ac_fb]",
+      "value": 7.105427357601002e-15,
+      "expected": 0.0,
+      "abs_error": 7.105427357601002e-15,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "column sums vs task_schedule.executed_mwh by site"
+    },
+    {
+      "check": "batch_executed[stress/M3_no_ac_fb]",
+      "value": 287.4753058775827,
+      "expected": 287.4753058775826,
+      "abs_error": 5.684341886080802e-14,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "tasks.executed_mwh vs metrics.batch_executed_mwh"
+    },
+    {
+      "check": "nodal_grid_shape[stress/M3_no_ac_fb]",
+      "value": 336.0,
+      "expected": 336.0,
+      "abs_error": 0.0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": "nodal_ci.csv covers every bus and slot"
+    },
+    {
+      "check": "carbon_responsibility[stress/M4_linked]",
+      "value": 139.7599363256366,
+      "expected": 139.75993632563666,
+      "abs_error": 5.684341886080802e-14,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(nodal CI x site net purchase) vs slots.dc_carbon_t"
+    },
+    {
+      "check": "green_attribution[stress/M4_linked]",
+      "value": 359.11685497353113,
+      "expected": 359.11685497353113,
+      "abs_error": 0.0,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(green_matching x net purchase) vs metrics.dc_green_energy_mwh"
+    },
+    {
+      "check": "server_hours[stress/M4_linked]",
+      "value": 70266.0,
+      "expected": 70266.0,
+      "abs_error": 0.0,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "sum(active servers) vs metrics.da_capacity_total_server_h"
+    },
+    {
+      "check": "migration_matrix_rows[stress/M4_linked]",
+      "value": 1.4210854715202004e-14,
+      "expected": 0.0,
+      "abs_error": 1.4210854715202004e-14,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "row sums vs tasks.executed_mwh by origin"
+    },
+    {
+      "check": "migration_matrix_cols[stress/M4_linked]",
+      "value": 1.4210854715202004e-14,
+      "expected": 0.0,
+      "abs_error": 1.4210854715202004e-14,
+      "tolerance": 1e-09,
+      "ok": true,
+      "detail": "column sums vs task_schedule.executed_mwh by site"
+    },
+    {
+      "check": "batch_executed[stress/M4_linked]",
+      "value": 297.63229999999993,
+      "expected": 297.63229999999993,
+      "abs_error": 0.0,
+      "tolerance": 1e-06,
+      "ok": true,
+      "detail": "tasks.executed_mwh vs metrics.batch_executed_mwh"
+    },
+    {
+      "check": "nodal_grid_shape[stress/M4_linked]",
+      "value": 336.0,
+      "expected": 336.0,
+      "abs_error": 0.0,
+      "tolerance": 0.0,
+      "ok": true,
+      "detail": "nodal_ci.csv covers every bus and slot"
+    },
+    {
+      "check": "cost_identity[stress/M1_fixed_task]",
+      "value": 213042.8208824603,
+      "expected": 213042.82088246036,
+      "abs_error": 5.820766091346741e-11,
+      "tolerance": 0.001,
+      "ok": true,
+      "detail": "generation + server + storage + migration vs total_cost_cny"
+    },
+    {
+      "check": "cost_identity[stress/M3_no_ac_fb]",
+      "value": 195174.2271218141,
+      "expected": 195174.2271218141,
+      "abs_error": 0.0,
+      "tolerance": 0.001,
+      "ok": true,
+      "detail": "generation + server + storage + migration vs total_cost_cny"
+    },
+    {
+      "check": "cost_identity[stress/M4_linked]",
+      "value": 197074.22806816237,
+      "expected": 197074.2280681624,
+      "abs_error": 2.9103830456733704e-11,
+      "tolerance": 0.001,
+      "ok": true,
+      "detail": "generation + server + storage + migration vs total_cost_cny"
+    }
+  ],
+  "checks": {
+    "dpi_300": true,
+    "text_overlaps_zero": true,
+    "text_outside_zero": true,
+    "cjk_texts_zero": true,
+    "data_identities": true
+  },
+  "ok": true
+}

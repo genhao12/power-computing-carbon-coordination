@@ -1,0 +1,18 @@
+base S0 executed True
+base S1 executed True
+base S2 executed True
+base S3 executed True
+base S4 executed True
+base NoAC executed False
+slot 6: strict AC still insecure after the safety fallback and grid-side re-dispatch (max loading 0.8136, V [0.9820, 1.0627])
+slot 6: strict AC still insecure after the safety fallback and grid-side re-dispatch (max loading 0.8177, V [0.9820, 1.0618])
+slot 6: strict AC still insecure after the safety fallback and grid-side re-dispatch (max loading 0.8006, V [0.9820, 1.0620])
+slot 6: strict AC still insecure after the safety fallback and grid-side re-dispatch (max loading 0.8177, V [0.9820, 1.0617])
+stress S0 executed False
+stress S1 executed False
+slot 23: strict AC still insecure after the safety fallback and grid-side re-dispatch (max loading 0.9997, V [0.9820, 1.0610])
+stress S2 executed False
+stress S3 executed False
+slot 6: strict AC still insecure after the safety fallback and grid-side re-dispatch (max loading 0.7947, V [0.9820, 1.0615])
+stress S4 executed False
+stress NoAC executed False

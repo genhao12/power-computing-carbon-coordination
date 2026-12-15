@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "errors": [],
+  "n_rows": 105,
+  "failed_points": [],
+  "missing_points": [],
+  "n_points_expected": 35,
+  "n_points_done": 35,
+  "infeasibility_probes": [
+    {
+      "max_delay_h": 0,
+      "feasible": false,
+      "status": "NO_SOLUTION_4",
+      "note": "zero/one-hour deadline slack on the 5-DC split: feasible=False"
+    },
+    {
+      "max_delay_h": 1,
+      "feasible": false,
+      "status": "NO_SOLUTION_4",
+      "note": "zero/one-hour deadline slack on the 5-DC split: feasible=False"
+    }
+  ],
+  "probes_all_infeasible": true,
+  "resumed_points": 35
+}

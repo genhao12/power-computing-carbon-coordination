@@ -1117,17 +1117,36 @@ def build_all(lang="zh"):
     return qa
 
 
+def _load_variant_5dc():
+    """Import the 5-DC builder lazily so the 3-DC path never touches it."""
+    try:
+        from . import plot_paper_figs_5dc  # package context (python -m ...)
+    except ImportError:  # direct script execution (python v70_lcc_v4/...)
+        import plot_paper_figs_5dc  # type: ignore
+    return plot_paper_figs_5dc
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Milestone-3 figures and tables")
     parser.add_argument("--lang", choices=["zh", "en"], default="zh",
                         help="figure/table language: zh (default) or en")
+    parser.add_argument("--variant", choices=["3dc", "5dc"], default="3dc",
+                        help="experiment variant: 3dc (default, results/paper_final) "
+                             "or 5dc (results/paper_5dc)")
     parser.add_argument("--verify", action="store_true",
                         help="fail (exit 1) when figure/text/table QA finds issues")
     args = parser.parse_args(argv)
-    qa = build_all(args.lang)
-    print(json.dumps({"lang": args.lang, "figures": len(qa["figures"]),
-                      "qa_ok": qa["ok"], "table_issues": qa["tables"]["n_issues"]},
-                     ensure_ascii=False))
+    if args.variant == "5dc":
+        qa = _load_variant_5dc().build_all(args.lang)
+        print(json.dumps({"variant": "5dc", "lang": args.lang,
+                          "figures": len(qa["figures"]), "qa_ok": qa["ok"],
+                          "table_issues": qa["tables"]["n_issues"]},
+                         ensure_ascii=False))
+    else:
+        qa = build_all(args.lang)
+        print(json.dumps({"lang": args.lang, "figures": len(qa["figures"]),
+                          "qa_ok": qa["ok"], "table_issues": qa["tables"]["n_issues"]},
+                         ensure_ascii=False))
     if args.verify and not qa["ok"]:
         return 1
     return 0

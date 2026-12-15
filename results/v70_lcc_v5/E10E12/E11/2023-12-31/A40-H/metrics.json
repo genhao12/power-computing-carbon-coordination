@@ -1,0 +1,26 @@
+{
+  "row": {
+    "day": "2023-12-31",
+    "group": "A40-H",
+    "failed": true,
+    "reason": "hard_infeasible_slot_9",
+    "cap_t": 2282.53909205185,
+    "rating": 40.0,
+    "curtailment_mwh": null,
+    "emissions_t": null,
+    "batch_completion_rate": null,
+    "ac_feasible": null,
+    "hard_accept": false,
+    "hard_fail_reason": "slot_infeasible",
+    "hard_overrun_t": null,
+    "budget_relaxed_slots": null,
+    "ac_final_insecure_slots": null
+  },
+  "metrics": {
+    "hard_carbon": true,
+    "hard_accept": false,
+    "hard_fail_reason": "slot_infeasible",
+    "hard_overrun_t": null
+  },
+  "failed": true
+}

@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-10 18:56:20",
+  "expected": {
+    "exp1_5dc/base": 5,
+    "exp1_5dc/stress": 3,
+    "exp2_5dc_sensitivity": 105,
+    "exp3_5dc_risk_50d": 200,
+    "exp4_ieee39/base": 3,
+    "exp4_ieee39/stress": 3
+  },
+  "rows": [
+    {
+      "study": "exp1_5dc/base",
+      "expected_runs": 5,
+      "n_rows": 5,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    },
+    {
+      "study": "exp1_5dc/stress",
+      "expected_runs": 3,
+      "n_rows": 3,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    },
+    {
+      "study": "exp2_5dc_sensitivity",
+      "expected_runs": 105,
+      "n_rows": 105,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    },
+    {
+      "study": "exp3_5dc_risk_50d",
+      "expected_runs": 200,
+      "n_rows": 200,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    },
+    {
+      "study": "exp4_ieee39/base",
+      "expected_runs": 3,
+      "n_rows": 3,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    },
+    {
+      "study": "exp4_ieee39/stress",
+      "expected_runs": 3,
+      "n_rows": 3,
+      "missing_runs": 0,
+      "ac_insecure_sum": 0,
+      "nan_cells": 0,
+      "exists": true
+    }
+  ],
+  "nan_free": true,
+  "passed": true
+}

@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "expected": 562,
+  "checked": 562,
+  "protocol": "7393a34600d95b50f8823afe6a256ce417919c5483f6b23dcc3bce28f10bd976",
+  "statuses": {
+    "executed": 502,
+    "no_fixed_reference": 60
+  },
+  "missing": [],
+  "errors": [],
+  "eligible": 502
+}

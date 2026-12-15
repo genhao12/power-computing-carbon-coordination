@@ -6,6 +6,7 @@ Usage examples
     python -m v70_lcc_v4.run_paper_experiments --experiments exp1 --workers 2
     python -m v70_lcc_v4.run_paper_experiments --experiments exp2,exp3 --workers 6
     python -m v70_lcc_v4.run_paper_experiments --experiments all --workers 6
+    python -m v70_lcc_v4.run_paper_experiments --exp exp5_ieee14_5dc --workers 2
 
 Experiments
 -----------
@@ -19,6 +20,15 @@ exp3_risk_50d    : 50 frozen ERA5 days, M1/M2/M4/M5 (AR(1) renewable forecast
                    mean / median / P95 / CVaR95 / completion.
 exp4_ieee39      : IEEE39 base + stress, M1/M3/M4, threads=1 and MIPGap=1e-3,
                    verified by acceptance.py.
+exp5_ieee14_5dc  : IEEE14 five-data-centre total-conservation split of the
+                   exp1_main 3-DC system; base M0-M4, stress M1/M3/M4 and
+                   stress_matched M1/M3/M4 (the 21-task workload-matched
+                   congested case), all verified by acceptance.py.
+                   ``configs/base_5dc.json``, ``configs/stress_5dc.json`` and
+                   ``configs/stress_5dc_matched.json`` share the exp1_main grid
+                   boundary, so exp1_main vs exp5 isolates data-centre
+                   granularity; ``--exp exp5_stress_matched`` runs only the new
+                   matched study and reuses the published base/stress results.
 
 Every run writes its own metrics/runtime evidence; each experiment writes a
 summary.csv, an acceptance-style check JSON and is subject to the Milestone-2
@@ -56,12 +66,38 @@ CFG14_BASE = ROOT / "v70_lcc_v4" / "configs" / "base.json"
 CFG14_STRESS = ROOT / "v70_lcc_v4" / "configs" / "stress.json"
 CFG39_BASE = ROOT / "v70_lcc_v4" / "configs" / "ieee39_base.json"
 CFG39_STRESS = ROOT / "v70_lcc_v4" / "configs" / "ieee39_stress.json"
+CFG5DC_BASE = ROOT / "v70_lcc_v4" / "configs" / "base_5dc.json"
+CFG5DC_STRESS = ROOT / "v70_lcc_v4" / "configs" / "stress_5dc.json"
+CFG5DC_STRESS_MATCHED = ROOT / "v70_lcc_v4" / "configs" / "stress_5dc_matched.json"
 
 EXP2_MODES = ["M1_fixed_task", "M3_no_ac_fb", "M4_linked"]
 EXP3_MODES = ["M1_fixed_task", "M2_no_carbon", "M4_linked", "M5_risk_aware"]
 EXP4_MODES = ["M1_fixed_task", "M3_no_ac_fb", "M4_linked"]
+EXP5_MODES = ["M0_benchmark", "M1_fixed_task", "M2_no_carbon", "M3_no_ac_fb",
+              "M4_linked"]
+EXP5_STRESS_MODES = ["M1_fixed_task", "M3_no_ac_fb", "M4_linked"]
+# exp5 case -> (config path, modes).  ``stress_matched`` is the 21-task
+# workload-matched congested case (same grid boundary as ``stress``).
+EXP5_STUDIES = {
+    "base": (CFG5DC_BASE, EXP5_MODES),
+    "stress": (CFG5DC_STRESS, EXP5_STRESS_MODES),
+    "stress_matched": (CFG5DC_STRESS_MATCHED, EXP5_STRESS_MODES),
+}
 CASE_LABEL = {"base": "IEEE14-base", "stress": "IEEE14-stress",
-              "ieee39_base": "IEEE39-base", "ieee39_stress": "IEEE39-stress"}
+              "ieee39_base": "IEEE39-base", "ieee39_stress": "IEEE39-stress",
+              "5dc_base": "IEEE14-5DC-base", "5dc_stress": "IEEE14-5DC-stress",
+              "5dc_stress_matched": "IEEE14-5DC-stress-matched"}
+
+# ``--experiments`` names and their shorthand aliases (``--exp`` accepts both).
+EXPERIMENT_ALIASES = {
+    "exp1": "exp1", "exp1_main": "exp1",
+    "exp2": "exp2", "exp2_sensitivity": "exp2",
+    "exp3": "exp3", "exp3_risk_50d": "exp3",
+    "exp4": "exp4", "exp4_ieee39": "exp4",
+    "exp5": "exp5", "exp5_ieee14_5dc": "exp5",
+    "exp5_stress_matched": "exp5_matched",
+    "exp5_5dc_stress_matched": "exp5_matched",
+}
 
 
 # --------------------------------------------------------------------------- #
@@ -208,7 +244,42 @@ def run_exp4(workers):
     return _run_study_jobs(jobs, workers, base_out)
 
 
-def _run_study_jobs(jobs, workers, base_out):
+def run_exp5(workers, cases=None):
+    """IEEE14 five-data-centre split of exp1_main.
+
+    ``cases`` selects which study directories are (re)run; the default is all
+    three.  ``base``     : M0-M4, conserved 30-task split.
+    ``stress``   : M1/M3/M4, tightened south corridor, conserved 30-task split.
+    ``stress_matched`` : M1/M3/M4, same tightened corridor, but the 21 batch
+                   tasks of the frozen 3-DC ``exp1_main/stress`` case
+                   (4/5/4/4/4 per site), so congested 3-DC vs 5-DC compares
+                   equal work volumes.
+
+    The 5-DC configs are the total-conservation re-partition of the frozen
+    3-DC system (see :mod:`v70_lcc_v4.config`), so this experiment changes only
+    data-centre granularity/siting, never the grid boundary.  Solver settings
+    are frozen at MIPGap=1e-3 and threads=1 inside the config files.
+    """
+    wanted = list(EXP5_STUDIES) if cases is None else list(cases)
+    unknown = [c for c in wanted if c not in EXP5_STUDIES]
+    if unknown:
+        raise SystemExit("unknown exp5 case(s) %r; known: %s"
+                         % (unknown, ", ".join(EXP5_STUDIES)))
+    base_out = OUT_ROOT / "exp5_ieee14_5dc"
+    jobs = []
+    for case in wanted:
+        path, modes = EXP5_STUDIES[case]
+        overrides = {"experiment": {"modes": modes},
+                     "solver": {"threads": 1, "mip_gap": 1e-3}}
+        benchmark = "M0_benchmark" in modes
+        jobs.append(("exp5_ieee14_5dc/%s" % case, str(path), overrides,
+                     modes, str(base_out / case), benchmark))
+    # merge_existing keeps the already-published base / stress rows in the
+    # experiment-level summary, runtime table and gate when only one case is run
+    return _run_study_jobs(jobs, workers, base_out, merge_existing=True)
+
+
+def _run_study_jobs(jobs, workers, base_out, merge_existing=False):
     base_out.mkdir(parents=True, exist_ok=True)
     results = []
     with ProcessPoolExecutor(max_workers=max(1, min(workers, len(jobs)))) as pool:
@@ -218,8 +289,15 @@ def _run_study_jobs(jobs, workers, base_out):
             results.append(res)
             print("[study] %-24s ok=%s %s" % (res["tag"], res["ok"],
                                               "; ".join(res["errors"])[:160]))
+    new_tags = {res["tag"] for res in results}
     rows = []
     runtimes = []
+    if merge_existing:
+        rows = [row for row in _load_summary(base_out / "summary.csv")
+                if row.get("run") not in new_tags] if (base_out / "summary.csv").exists() else []
+        rt_csv = base_out / "runtime_metrics.csv"
+        runtimes = [row for row in _load_summary(rt_csv)
+                    if row.get("run") not in new_tags] if rt_csv.exists() else []
     for res in sorted(results, key=lambda r: r["tag"]):
         tdir = Path(res["output_dir"])
         sfile = tdir / "summary.csv"
@@ -234,10 +312,24 @@ def _run_study_jobs(jobs, workers, base_out):
             for t in payload.get("table", []):
                 t["run"] = res["tag"]
                 runtimes.append(t)
+    if merge_existing:
+        rows.sort(key=lambda row: (row.get("run") or "", row.get("mode") or ""))
+        runtimes.sort(key=lambda row: (row.get("run") or "", row.get("mode") or ""))
     _write_summary(base_out, rows, runtimes)
     passed = all(r["ok"] for r in results)
-    write_json(base_out / "gate.json", {"passed": passed, "runs": results})
-    return {"passed": passed, "runs": results}
+    gate_path = base_out / "gate.json"
+    runs = list(results)
+    if merge_existing and gate_path.exists():
+        try:
+            existing = json.loads(gate_path.read_text(encoding="utf-8"))
+            kept = [r for r in existing.get("runs", []) if r.get("tag") not in new_tags]
+            runs = kept + runs
+            runs.sort(key=lambda r: r.get("tag") or "")
+        except (ValueError, OSError):  # pragma: no cover - corrupted file
+            runs = list(results)
+        passed = passed and all(bool(r.get("ok")) for r in runs)
+    write_json(gate_path, {"passed": passed, "runs": runs})
+    return {"passed": passed, "runs": runs}
 
 
 # --------------------------------------------------------------------------- #
@@ -440,7 +532,7 @@ def _write_summary(base_out, rows, runtimes, key="run"):
     cols = list(SUMMARY_COLUMNS)
     extra = [key]
     for name in (key, "run", "point", "day", "sweep", "value", "label"):
-        if name in cols:
+        if name in cols or name in extra:
             continue
         if rows and name in rows[0]:
             extra.append(name)
@@ -492,17 +584,86 @@ def _load_summary(path):
 # --------------------------------------------------------------------------- #
 # CLI
 # --------------------------------------------------------------------------- #
+def _normalize_experiment_names(text):
+    """Map ``--experiments``/``--exp`` values (canonical or shorthand) to keys."""
+    raw = str(text).strip()
+    if raw.lower() == "all":
+        return ["exp1", "exp2", "exp3", "exp4", "exp5"]
+    names = []
+    for chunk in raw.split(","):
+        key = chunk.strip()
+        if not key:
+            continue
+        if key not in EXPERIMENT_ALIASES:
+            raise SystemExit("unknown experiment %r; known: %s (or 'all')"
+                             % (key, ", ".join(sorted(EXPERIMENT_ALIASES))))
+        mapped = EXPERIMENT_ALIASES[key]
+        if mapped not in names:
+            names.append(mapped)
+    return names
+
+
+def merge_gate(base_out, report, names):
+    """Merge one run's report into the experiment-level Milestone-2 gate.
+
+    Running a single experiment (e.g. ``exp5``) must never delete the frozen
+    pass records of the experiment directories that were produced earlier, so
+    the gate file is updated entry-by-entry instead of being replaced.
+    """
+    gate_path = Path(base_out) / "milestone2_gate.json"
+    merged = {}
+    if gate_path.exists():
+        try:
+            existing = json.loads(gate_path.read_text(encoding="utf-8"))
+            if isinstance(existing, dict):
+                merged = dict(existing)
+        except (ValueError, OSError):  # pragma: no cover - corrupted file
+            merged = {}
+    for key, value in report.items():
+        if key in ("passed", "total_runtime_s", "last_run"):
+            continue
+        previous = merged.get(key)
+        if (isinstance(previous, dict) and isinstance(value, dict)
+                and isinstance(previous.get("runs"), list)
+                and isinstance(value.get("runs"), list)):
+            # nested study entries (exp5 base / stress / stress_matched) are
+            # merged per run tag instead of replaced, so running only one case
+            # keeps the pass records of the other cases
+            by_tag = {}
+            for run in previous["runs"]:
+                by_tag[run.get("tag")] = run
+            for run in value["runs"]:
+                by_tag[run.get("tag")] = run
+            runs = [by_tag[tag] for tag in sorted(by_tag)]
+            merged[key] = {"passed": all(bool(r.get("ok")) for r in runs),
+                           "runs": runs}
+        else:
+            merged[key] = value
+    merged["last_run"] = {"experiments": list(names),
+                          "total_runtime_s": report.get("total_runtime_s"),
+                          "passed": report.get("passed")}
+    merged["total_runtime_s"] = (merged.get("total_runtime_s")
+                                 or report.get("total_runtime_s"))
+    merged["passed"] = all(
+        bool(value.get("passed")) for key, value in merged.items()
+        if key not in ("last_run", "total_runtime_s") and isinstance(value, dict)
+        and "passed" in value)
+    write_json(gate_path, merged)
+    return merged
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--experiments", default="exp1",
-                        help="comma list: exp1,exp2,exp3,exp4 or all")
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--experiments", "--exp", dest="experiments",
+                        default="exp1",
+                        help="comma list: exp1,exp2,exp3,exp4,exp5, their full "
+                             "names (exp1_main, exp5_ieee14_5dc, ...) or 'all'")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--mip-gap", type=float, default=1e-3,
-                        help="MIPGap for exp3/exp4 (default 1e-3)")
+                        help="MIPGap for exp3/exp4/exp5 (default 1e-3)")
     args = parser.parse_args(argv)
-    names = ([n.strip() for n in args.experiments.split(",")]
-             if args.experiments != "all"
-             else ["exp1", "exp2", "exp3", "exp4"])
+    names = _normalize_experiment_names(args.experiments)
     started = time.time()
     report = {}
     if "exp1" in names:
@@ -513,12 +674,18 @@ def main(argv=None):
         report["exp3_risk_50d"] = run_exp3(args.workers, mip_gap=args.mip_gap)
     if "exp4" in names:
         report["exp4_ieee39"] = run_exp4(args.workers)
+    if "exp5" in names:
+        report["exp5_ieee14_5dc"] = run_exp5(args.workers)
+    elif "exp5_matched" in names:
+        # only the new 21-task matched study; base / stress results are reused
+        report["exp5_ieee14_5dc"] = run_exp5(args.workers, cases=["stress_matched"])
     report["total_runtime_s"] = time.time() - started
     report["passed"] = all(bool(v.get("passed")) for v in report.values()
                            if isinstance(v, dict))
     OUT_ROOT.mkdir(parents=True, exist_ok=True)
-    write_json(OUT_ROOT / "milestone2_gate.json", report)
+    merged = merge_gate(OUT_ROOT, report, names)
     print(json.dumps({"passed": report["passed"],
+                      "gate_passed": merged["passed"],
                       "total_runtime_s": round(report["total_runtime_s"], 1)},
                      ensure_ascii=False))
     return 0 if report["passed"] else 1

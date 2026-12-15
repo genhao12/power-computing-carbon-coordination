@@ -1,0 +1,18 @@
+{
+  "row": {
+    "day": "2023-05-22",
+    "group": "A48-H",
+    "attempt": 1,
+    "cap_t": 2443.6494823182165,
+    "failed": false,
+    "reason": null,
+    "curtail": 17.937260766367185,
+    "emissions": 2443.1729284172397,
+    "completion": 1.0,
+    "ac": true,
+    "hard_accept": true,
+    "fail_reason": "",
+    "overrun": 0.0
+  },
+  "attempts": 1
+}

@@ -1,0 +1,9 @@
+﻿group,case,treatment,reported,task_table,independently_complete,zero_work,station_mismatch,transfer_gap_MWh,project_audit,eligible
+weather,2023-04-10,S0,30,30,30,,,0.0,passed,True
+weather,2023-04-10,S4,30,29,29,ALI-V2020-002,ALI-V2020-001,2.8984651e-05,"job transfer cost basis mismatch, max absolute difference 2.898465e-05",
+weather,2023-05-22,S0,30,30,30,,,0.0,passed,True
+weather,2023-05-22,S4,30,28,28,ALI-V2020-001 ALI-V2020-002,,0.0,passed,True
+weather,2023-07-19,S0,30,30,30,,,0.0,passed,True
+weather,2023-07-19,S4,30,29,29,ALI-V2020-002,ALI-V2020-001 ALI-V2020-026,2.8984651e-05,"job transfer cost basis mismatch, max absolute difference 2.898465e-05",
+main,regular,S0,30,30,30,,,0.0,passed,True
+main,regular,S4,30,30,30,,,-5.551115123125783e-17,passed,True

@@ -1,0 +1,19 @@
+{
+  "arm": "S4",
+  "mode": "S4",
+  "runtime_s": 50.28905177116394,
+  "day_ahead_time_s": 50.28905177116394,
+  "intraday_time_s": 0.0,
+  "milp_time_s": 49.3161735534668,
+  "gurobi_time_s": 36.9779999256134,
+  "da_solves": 2,
+  "id_solves": 0,
+  "milp_solves": 2,
+  "ac_feedback_rounds": 0,
+  "fallback_count": 0,
+  "solver_status_counts": {
+    "OPTIMAL": 1,
+    "NO_SOLUTION_9": 1
+  },
+  "failed": true
+}

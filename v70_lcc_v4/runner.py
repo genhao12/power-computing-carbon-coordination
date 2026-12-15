@@ -1005,7 +1005,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
             carbon_budget=True, verbose=False, fixed_tasks=False,
             carbon_signal=True, carbon_price_cny_per_t=0.0,
             carbon_scope=None, risk_reserve=False, mode_name=None,
-            carbon_meta=None, flags=None):
+            carbon_meta=None, flags=None, controls=None):
     """Run one day-ahead + intraday arm and return full records.
 
     The M0–M5 protocol is expressed through the keyword switches:
@@ -1060,7 +1060,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
     da_cef_rows = []
     n_da_iter = 3 if carbon_signal else 1
     for da_iter in range(n_da_iter):
-        inp = SolveInputs(mode="da", horizon=list(range(T)),
+        inp = SolveInputs(mode="da", horizon=list(range(T)), controls=controls,
                           task_remaining={t.task_id: t.energy_mwh for t in scenario.tasks},
                           task_earliest={t.task_id: t.arrival for t in scenario.tasks},
                           carbon_budget_remaining=carbon_cap if carbon_budget else None,
@@ -1140,6 +1140,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
     iteration_rows = []
     task_exec = {task.task_id: np.zeros((nsites, T)) for task in scenario.tasks}
     mig_charged = set()
+    assigned_sites = {}
     da_batch_by_slot = np.zeros(T)
     for _arr in da_result.task_energy.values():
         if _arr.shape[1] >= T:
@@ -1164,7 +1165,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
         task_remaining = {}
         task_earliest = {}
         for tid, st in task_state.items():
-            if st["remaining"] > 1e-9 and st["deadline"] >= t:
+            if st["remaining"] > 1e-12 and st["deadline"] >= t:
                 task_remaining[tid] = st["remaining"]
                 task_earliest[tid] = max(st["earliest"], t)
         cap_h = np.asarray(capacity[:, t:], dtype=float)
@@ -1182,10 +1183,12 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
         slot_budget_relaxed = False
         vset_caps = {}
         feedback_log = []
+        candidate_curtail = None
         for it in range(int(cfg["ac_feedback"]["max_iterations"]) + 1):
             iterations = it + 1
             inp = SolveInputs(
                 mode="id", horizon=horizon, capacity=cap_h,
+                controls=controls, assigned_sites=assigned_sites,
                 task_remaining=task_remaining, task_earliest=task_earliest,
                 soc_init=soc, soc_terminal=soc_terminal,
                 carbon_budget_remaining=budget_remaining,
@@ -1223,6 +1226,8 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
                              t, it + 1, res.status, relaxations)
                 feedback_log.append({"iteration": it + 1, "status": res.status})
                 break
+            if candidate_curtail is None:
+                candidate_curtail = float(res.curtail_mwh[:, 0].sum() * dt)
             # AC audit of the current slot (and next audit slots)
             audit_slots = [ts for ts in horizon[:int(cfg["time"]["ac_audit_slots"])]]
             dispatch_by_slot = {}
@@ -1300,7 +1305,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
             if arr is None:
                 continue
             e = float(arr[:, pos0].sum())
-            if e > 1e-9:
+            if e > 1e-12:
                 sidx = int(np.argmax(arr[:, pos0]))
                 batch_tasks[tid] = (sidx, e)
         pg_exec = accepted.pg[:, pos0].astype(float).copy()
@@ -1308,6 +1313,19 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
         ren_exec = accepted.ren[:, pos0].astype(float).copy()
         avail_vec = np.array([ren.available_mw[t] for ren in scenario.renewables], dtype=float)
         ren_exec = np.clip(ren_exec, 0.0, avail_vec)
+        feedback_curtail = float((avail_vec - ren_exec).sum() * dt) if not failure_fallback else None
+        transfer_mwh = 0.0
+        if controls is not None:
+            chosen = da_result.task_site if failure_fallback else accepted.task_site
+            for task in scenario.tasks:
+                if task.arrival == t and task.task_id in chosen:
+                    dest = chosen[task.task_id]
+                    if dest < 0:
+                        raise ValueError("missing destination for %s" % task.task_id)
+                    assigned_sites[task.task_id] = dest
+                    if dest != task.origin_site:
+                        mig_charged.add(task.task_id)
+                        transfer_mwh += task.data_gb * cfg["workload"]["migration_energy_mwh_per_gb"]
         # candidate (pre-feedback) violation count for this slot
         cand_viol = -1
         for row in feedback_log:
@@ -1347,7 +1365,8 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
             batt_ch = fb["batt_ch"]
             ice_ch = fb["ice_ch"]
             ren_exec = np.clip(fb["ren"], 0.0, avail_vec)
-            batch_tasks = fb["batch_energy_by_task"]
+            # Keep the pre-shed amounts here. The state update below deducts
+            # shed_batch_by_task once; fb's batch_energy_by_task is already net.
             interactive = (interactive if fb["interactive_mw"] is None else fb["interactive_mw"])
             audit_exec = fb["final_audit"]
             pg_exec = audit_exec["pg"]
@@ -1481,7 +1500,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
         batch_shed_now = 0.0
         dropped_here = []
         for tid, st in task_state.items():
-            if st["remaining"] <= 1e-9:
+            if st["remaining"] <= 1e-12:
                 continue
             if tid in batch_tasks:
                 sidx, e = batch_tasks[tid]
@@ -1494,7 +1513,13 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
                 st["remaining"] = max(st["remaining"] - e_exec, 0.0)
                 if sidx != st["origin"] and tid not in mig_charged:
                     mig_charged.add(tid)
-            if st["remaining"] <= 1e-9:
+            if controls is not None and controls.fixed_time is not None:
+                future = float(np.sum(controls.fixed_time[tid][t+1:]))
+                missed = max(st["remaining"] - future, 0.0)
+                if missed > 1e-12:
+                    dropped_here.append({"task_id": tid, "dropped_mwh": missed})
+                st["remaining"] = min(st["remaining"], future)
+            if st["remaining"] <= 1e-12:
                 continue
             if st["deadline"] <= t:
                 dropped_here.append({"task_id": tid, "dropped_mwh": st["remaining"]})
@@ -1551,6 +1576,11 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
             "interactive_mwh": interactive,
             "batt_ch": batt_ch, "ice_ch": ice_ch,
             "server_count": accepted.server_count[:, pos0],
+            "curtail_candidate_mwh": candidate_curtail,
+            "curtail_feedback_mwh": feedback_curtail,
+            "migration_mwh": transfer_mwh,
+            "batt_dis": accepted.batt_dis_mw[:, pos0],
+            "ice_dis": accepted.ice_dis_mw[:, pos0],
             "curtail_mwh": curtail_exec,
             "avail_mwh": avail_exec,
             "emissions_t": emis_exec,
@@ -1603,6 +1633,11 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
                             task_exec, mig_charged, carbon_cap, da_plan, t0,
                             mode_name=mode_name, carbon_meta=carbon_meta,
                             flags=flags)
+    for key in ("curtail_candidate_mwh", "curtail_feedback_mwh"):
+        values = [rec[key] for rec in slots_records]
+        metrics[key] = None if None in values else sum(values)
+    if controls is not None:
+        metrics["migration_overhead_mwh"] = sum(r["migration_mwh"] for r in slots_records)
     if risk_reserve:
         metrics["risk_aware_meta"] = dict(scenario.metadata.get("risk_aware") or {})
     id_wall = time.time() - t_id
@@ -1652,6 +1687,7 @@ def run_arm(cfg, scenario, arm_name, carbon_cap=None, line_feedback=True,
                              for task in scenario.tasks},
         "scenario_metadata": dict(scenario.metadata),
         "mig_charged": sorted(mig_charged),
+        "assigned_sites": assigned_sites,
         "iterations": iteration_rows,
         "metrics": metrics,
         "runtime": runtime,
@@ -1700,12 +1736,7 @@ def summarize_arm(cfg, scenario, arm_name, slots, task_state, task_exec,
     mig_cost = 0.0
     for task in scenario.tasks:
         arr = task_exec.get(task.task_id)
-        if arr is None or arr.sum() <= 1e-9:
-            continue
-        if not task.migratable:
-            continue
-        origin_energy = arr[task.origin_site].sum()
-        if task.task_id in mig_charged:
+        if task.migratable and task.task_id in mig_charged:
             mig_cost += task.data_gb * cfg["workload"]["migration_cost_cny_per_gb"]
     dc_energy = sum(float(np.sum(s["site_net"])) for s in slots) * dt
     dc_carbon = sum(s["cef"]["dc_carbon_t_per_h"] for s in slots) * dt
@@ -1727,7 +1758,7 @@ def summarize_arm(cfg, scenario, arm_name, slots, task_state, task_exec,
     incomplete = sum(st["remaining"] for st in task_state.values())
     on_time = sum(1 for task in scenario.tasks
                   if task_exec.get(task.task_id) is not None
-                  and task_exec[task.task_id].sum() >= task.energy_mwh - 1e-6)
+                  and task_exec[task.task_id].sum() >= task.energy_mwh - max(1e-12, min(1e-6, task.energy_mwh * 1e-6)))
     before_viol = sum(1 for s in slots if s["ac_before"]["violation_count"] > 0
                       or not s["ac_before"]["converged"])
     after_viol = sum(1 for s in slots if s["ac_after"]["violation_count"] > 0
@@ -1774,6 +1805,8 @@ def summarize_arm(cfg, scenario, arm_name, slots, task_state, task_exec,
             carbon_source = "exogenous carbon cap; actual executed emissions exceed the cap"
     dc_carbon_cost = carbon_price * dc_carbon
     task_shortfall = max(planned_batch - executed_batch, 0.0)
+    penalty = (task_shortfall * float(cfg["workload"]["drop_penalty_cny_per_mwh"])
+               + shed_int * float(cfg["workload"]["interactive_miss_penalty_cny_per_mwh"]))
     sla_met = bool(on_time == len(scenario.tasks) and incomplete <= 1e-6
                    and task_shortfall <= 1e-6 and shed_int <= 1e-6)
     metrics = {
@@ -1805,10 +1838,9 @@ def summarize_arm(cfg, scenario, arm_name, slots, task_state, task_exec,
         "tasks_on_time": on_time,
         "tasks_total": len(scenario.tasks),
         "interactive_shed_mwh": shed_int,
-        "sla_penalty_cny": (max(planned_batch - executed_batch, 0.0) + shed_int)
-                           * float(cfg["workload"]["drop_penalty_cny_per_mwh"]),
+        "sla_penalty_cny": penalty,
         "total_cost_incl_sla_cny": (gen_cost + server_cost + storage_cost + mig_cost
-                                    + (dropped + shed_int) * float(cfg["workload"]["drop_penalty_cny_per_mwh"])),
+                                    + penalty),
         "cost_basis": "generation+server+storage+migration; SLA penalty separate",
         "fallback_count": len(fallbacks),
         "fallback_shed_batch_mwh": shed_batch,
@@ -2250,6 +2282,9 @@ def _slot_rows(arm):
             "batch_deficit_mwh": s.get("batch_deficit_mwh", 0.0),
             "batch_plan_da_mwh": s.get("batch_plan_da_mwh", 0.0),
             "curtail_mwh": s["curtail_mwh"],
+            "curtail_candidate_mwh": s.get("curtail_candidate_mwh"),
+            "curtail_feedback_mwh": s.get("curtail_feedback_mwh"),
+            "migration_mwh": s.get("migration_mwh", 0.0),
             "emissions_t": s["emissions_t"],
             "gen_cost_cny": s["gen_cost_cny"],
             "server_cost_cny": s["server_cost_cny"],
@@ -2299,7 +2334,7 @@ def task_rows_for(cfg, scenario, task_exec):
         # reported separately (it is still physically consumed in site_net).
         executed = min(raw, float(task.energy_mwh))
         overhead = max(raw - float(task.energy_mwh), 0.0)
-        sites = np.where(arr.sum(axis=1) > 1e-9)[0].tolist() if arr is not None else []
+        sites = np.where(arr.sum(axis=1) > 1e-12)[0].tolist() if arr is not None else []
         completion = executed / task.energy_mwh if task.energy_mwh else 0.0
         rows.append({
             "task_id": task.task_id,
@@ -2314,7 +2349,7 @@ def task_rows_for(cfg, scenario, task_exec):
             "completion_rate": completion,
             "executed_sites": str(sites),
             "migrated": bool(any(s != task.origin_site for s in sites)),
-            "on_time": bool(completion >= 1.0 - 1e-6),
+            "on_time": bool(executed >= task.energy_mwh - max(1e-12, min(1e-6, task.energy_mwh * 1e-6))),
         })
     return rows
 
@@ -2337,7 +2372,7 @@ def _task_schedule_rows(arm):
         for site in range(arr.shape[0]):
             for slot in range(arr.shape[1]):
                 val = float(arr[site, slot])
-                if val <= 1e-9:
+                if val <= 1e-12:
                     continue
                 cap_left = remaining.get(tid, float("inf"))
                 exec_val = min(val, cap_left)
@@ -2357,7 +2392,7 @@ def _da_task_schedule_rows(arm):
         for site in range(arr.shape[0]):
             for slot in range(arr.shape[1]):
                 val = float(arr[site, slot])
-                if val <= 1e-9:
+                if val <= 1e-12:
                     continue
                 rows.append({"task_id": tid, "site": site, "slot": slot,
                              "planned_mwh": val})
